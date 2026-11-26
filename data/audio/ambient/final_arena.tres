@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AmbientData" format=3]
+
+[ext_resource type="Script" path="res://systems/audio/ambient_data.gd" id="1_data"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ambient_wind_soft.wav" id="2_wind"]
+
+[resource]
+script = ExtResource("1_data")
+wind = ExtResource("2_wind")
+wind_volume_db = -20.0
+gust_depth_db = 4.0
+gust_period = 7.0

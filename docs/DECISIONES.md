@@ -1935,3 +1935,11 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Cada estación tiene su color de sendero: tierra en verano, más oscura en otoño y nieve pisada en invierno.
   - Se borran `props/dirt_path.tscn` y `materials/dirt.tres`.
 - **Por qué:** lo pidió el diseñador: los caminitos quedaban feos, como pegados. Pintados en el suelo se ven naturales y no cuestan nada.
+
+## 2026-11-26 · Teclas que se cambian y sonido de fondo
+- **Decisión:**
+  - En Opciones → Controles, cada acción tiene su tecla en un botón: al pulsarlo, la siguiente tecla o botón del ratón es la nueva. Si otra acción la tenía, se cambian, así ninguna se queda sin tecla. Esc (la pausa) y la tecla de depuración no se cambian ni se pueden coger. El clic izquierdo y la rueda tampoco: son los de los menús.
+  - Las teclas cambiadas se guardan en las opciones (solo las cambiadas). Los avisos que dicen una tecla («E», «Mantén Tab», «Reintentar (R)») enseñan la nueva, con nombres en español («Espacio», «Mayús», «Clic derecho»).
+  - Cada mapa tiene su sonido de fondo, sintetizado como los demás: viento en bucle con rachas y llamadas de vez en cuando (pájaros en verano, un cuervo en otoño, el viento que silba en invierno; en la arena final, solo viento). El menú principal suena como el verano.
+  - El ROADMAP tenía pendientes cosas ya hechas: el resumen de partida (los resultados) y los desbloqueos (las misiones). Quedan marcadas.
+- **Por qué:** lo pidió el diseñador: acabar lo que había a medias. Los volúmenes del fondo están puestos a ojo, por debajo de los efectos; se retocan en `data/audio/ambient/`.

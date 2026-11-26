@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AmbientData" format=3]
+
+[ext_resource type="Script" path="res://systems/audio/ambient_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://systems/audio/sound_cue.gd" id="2_cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ambient_wind_soft.wav" id="3_wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ambient_bird_drop.wav" id="4_drop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ambient_crow.wav" id="5_crow"]
+
+[sub_resource type="Resource" id="Cue_drop"]
+script = ExtResource("2_cue")
+stream = ExtResource("4_drop")
+volume_db = -8.0
+pitch_variation = 0.04
+
+[sub_resource type="Resource" id="Cue_crow"]
+script = ExtResource("2_cue")
+stream = ExtResource("5_crow")
+volume_db = -5.0
+pitch_variation = 0.05
+
+[resource]
+script = ExtResource("1_data")
+wind = ExtResource("3_wind")
+wind_volume_db = -18.0
+gust_depth_db = 5.0
+gust_period = 6.0
+calls = Array[ExtResource("2_cue")]([SubResource("Cue_drop"), SubResource("Cue_crow")])
+call_interval = Vector2(5, 13)
+call_repeats = Vector2i(1, 3)
+repeat_spacing = 0.32
+call_pitch_spread = 0.1

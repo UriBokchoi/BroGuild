@@ -1,13 +1,15 @@
 class_name GameSettings
 extends RefCounted
 ## Las opciones del jugador: idioma, volumen, pantalla completa, tamaño de ventana, VSync, límite de
-## FPS, temblor de pantalla, sensibilidad del ratón e invertir el eje vertical. Se guardan en un
-## ConfigFile y se aplican al motor (los controles los lee la cámara); Save las carga al arrancar.
+## FPS, temblor de pantalla, sensibilidad del ratón, invertir el eje vertical y las teclas cambiadas.
+## Se guardan en un ConfigFile y se aplican al motor (la sensibilidad la lee la cámara); Save las
+## carga al arrancar.
 
 const SECTION_AUDIO := "audio"
 const SECTION_DISPLAY := "display"
 const SECTION_GENERAL := "general"
 const SECTION_CONTROLS := "controls"
+const SECTION_BINDINGS := "bindings"
 ## Límites de la sensibilidad del ratón (los mismos que el deslizador de las opciones).
 const MIN_SENSITIVITY := 0.2
 const MAX_SENSITIVITY := 3.0
@@ -29,6 +31,9 @@ var screen_shake: float = 1.0
 var mouse_sensitivity: float = 1.0
 ## Si mover el ratón hacia arriba baja la cámara.
 var invert_y: bool = false
+## Teclas cambiadas: de cada acción, su tecla ([method KeyBindings.code_of]). Las que no están tienen
+## la del proyecto.
+var bindings: Dictionary[StringName, String] = {}
 
 
 ## Opciones de un juego recién estrenado, según [param data].
@@ -77,6 +82,14 @@ func read_from(config: ConfigFile) -> void:
 	var saved_locale: Variant = config.get_value(SECTION_GENERAL, "locale", locale)
 	if saved_locale is String and not (saved_locale as String).is_empty():
 		locale = saved_locale
+	if config.has_section(SECTION_BINDINGS):
+		for action: String in config.get_section_keys(SECTION_BINDINGS):
+			var saved_code: Variant = config.get_value(SECTION_BINDINGS, action)
+			if not saved_code is String or not InputMap.has_action(action):
+				continue
+			var code: String = saved_code
+			if KeyBindings.event_of(code) != null:
+				bindings[StringName(action)] = code
 
 
 ## Escribe las opciones en [param config].
@@ -91,6 +104,8 @@ func write_to(config: ConfigFile) -> void:
 	config.set_value(SECTION_CONTROLS, "mouse_sensitivity", mouse_sensitivity)
 	config.set_value(SECTION_CONTROLS, "invert_y", invert_y)
 	config.set_value(SECTION_GENERAL, "locale", locale)
+	for action: StringName in bindings:
+		config.set_value(SECTION_BINDINGS, String(action), bindings[action])
 
 
 ## Pone el idioma (vacío: deja el del sistema).
@@ -107,6 +122,34 @@ func apply_audio() -> void:
 			continue
 		AudioServer.set_bus_mute(index, volumes[bus] <= 0.0)
 		AudioServer.set_bus_volume_linear(index, volumes[bus])
+
+
+## Pone las teclas: las del proyecto y, encima, las cambiadas.
+func apply_bindings() -> void:
+	InputMap.load_from_project_settings()
+	for action: StringName in bindings:
+		var event := KeyBindings.event_of(bindings[action])
+		if event and InputMap.has_action(action):
+			InputMap.action_erase_events(action)
+			InputMap.action_add_event(action, event)
+
+
+## Da a [param action] la tecla [param event] y lo aplica. Si otra de [param actions] ya la tenía, se
+## queda con la que tenía [param action] (se cambian), para que ninguna se quede sin tecla.
+func bind(action: StringName, event: InputEvent, actions: Array[StringName]) -> void:
+	var code := KeyBindings.code_of(event)
+	var previous := KeyBindings.code_of(KeyBindings.current(action))
+	for other: StringName in actions:
+		if other != action and KeyBindings.code_of(KeyBindings.current(other)) == code:
+			bindings[other] = previous
+	bindings[action] = code
+	apply_bindings()
+
+
+## Vuelve a las teclas del proyecto.
+func reset_bindings() -> void:
+	bindings.clear()
+	apply_bindings()
 
 
 ## Pone el VSync, el límite de FPS y [param window] en pantalla completa o en ventana (con su tamaño,
@@ -137,6 +180,7 @@ func copy() -> GameSettings:
 	other.screen_shake = screen_shake
 	other.mouse_sensitivity = mouse_sensitivity
 	other.invert_y = invert_y
+	other.bindings = bindings.duplicate()
 	return other
 
 

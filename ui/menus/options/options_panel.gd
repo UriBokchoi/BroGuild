@@ -1,23 +1,34 @@
 class_name OptionsPanel
 extends PanelContainer
 ## Las opciones: volumen, pantalla completa, tamaño de ventana, VSync, límite de FPS, temblor y los
-## controles (sensibilidad del ratón e invertir el eje vertical). El volumen, el temblor y los
-## controles se aplican al momento; lo de pantalla espera a «Aplicar». «Volver» o Esc guardan y
+## controles (sensibilidad del ratón, invertir el eje vertical y las teclas). El volumen, el temblor y
+## los controles se aplican al momento; lo de pantalla espera a «Aplicar». «Volver» o Esc guardan y
 ## cierran, descartando lo de pantalla sin aplicar.
+##
+## Cada acción que se puede cambiar ([member SettingsData.remappable_actions]) tiene un botón con su
+## tecla: al pulsarlo espera la siguiente tecla o botón del ratón (Esc o un clic fuera lo dejan). Si
+## otra acción la tenía, se cambian; las teclas de las demás (pausa, depuración) no se pueden coger.
 ##
 ## Dentro del editor la ventana no se puede cambiar: lo dice y desactiva esas opciones.
 
 ## Se cerró (ya guardado).
 signal closed
 
-## Qué buses tienen volumen y qué tamaños de ventana se ofrecen.
+## Qué buses tienen volumen, qué tamaños de ventana se ofrecen y qué teclas se pueden cambiar.
 @export var data: SettingsData
+## Ancho mínimo de los botones de las teclas (para que no bailen al cambiar el texto).
+@export_range(40.0, 400.0, 1.0, "suffix:px") var key_button_width: float = 170.0
 
 var _sliders: Dictionary[StringName, HSlider] = {}
 var _value_labels: Dictionary[StringName, Label] = {}
 var _resolutions: Array[Vector2i] = []
 ## Opciones de pantalla elegidas y aún sin aplicar.
 var _pending: GameSettings
+var _key_buttons: Dictionary[StringName, Button] = {}
+## Acciones cuya tecla no se cambia ni se puede coger para otra.
+var _fixed_actions: Array[StringName] = []
+## Acción que espera su tecla nueva (vacía: ninguna).
+var _rebinding: StringName = &""
 
 @onready var _volumes: VBoxContainer = %Volumes
 @onready var _fullscreen: CheckButton = %Fullscreen
@@ -29,6 +40,8 @@ var _pending: GameSettings
 @onready var _sensitivity: HSlider = %MouseSensitivity
 @onready var _sensitivity_value: Label = %MouseSensitivityValue
 @onready var _invert_y: CheckButton = %InvertY
+@onready var _keys: GridContainer = %Keys
+@onready var _reset_keys: Button = %ResetKeys
 @onready var _window_note: Label = %WindowNote
 @onready var _apply: Button = %Apply
 @onready var _back: Button = %Back
@@ -48,9 +61,32 @@ func _ready() -> void:
 	_sensitivity.max_value = GameSettings.MAX_SENSITIVITY
 	_sensitivity.value_changed.connect(_on_sensitivity_changed)
 	_invert_y.toggled.connect(_on_invert_y_toggled)
+	for action: StringName in data.remappable_actions:
+		_add_key_row(action)
+	_fixed_actions.assign(InputActions.ALL.filter(
+		func(action: StringName) -> bool: return not data.remappable_actions.has(action)))
+	_reset_keys.pressed.connect(reset_keys)
 	_apply.pressed.connect(apply)
 	_back.pressed.connect(close)
 	visible = false
+
+
+## Mientras espera una tecla, se queda con las teclas y los botones del ratón (antes que los menús).
+func _input(event: InputEvent) -> void:
+	if _rebinding.is_empty() or not visible:
+		return
+	if event.is_action_pressed(InputActions.PAUSE):
+		stop_rebinding()
+	elif KeyBindings.is_bindable(event):
+		if not KeyBindings.is_used_by(event, _fixed_actions):
+			rebind(_rebinding, event)
+	elif not event is InputEventKey:
+		# El ratón sigue funcionando: un clic fuera deja de esperar y la rueda mueve la lista.
+		var click := event as InputEventMouseButton
+		if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+			stop_rebinding()
+		return
+	get_viewport().set_input_as_handled()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -79,6 +115,7 @@ func apply() -> void:
 func close() -> void:
 	if not visible:
 		return
+	stop_rebinding()
 	visible = false
 	Save.save_settings()
 	closed.emit()
@@ -87,6 +124,41 @@ func close() -> void:
 ## Deslizador de volumen de [param bus] (o [code]null[/code]).
 func get_volume_slider(bus: StringName) -> HSlider:
 	return _sliders[bus] if _sliders.has(bus) else null
+
+
+## Botón de la tecla de [param action] (o [code]null[/code]).
+func get_key_button(action: StringName) -> Button:
+	return _key_buttons.get(action)
+
+
+## Acción que espera su tecla nueva (vacía: ninguna).
+func get_rebinding() -> StringName:
+	return _rebinding
+
+
+## Da a [param action] la tecla [param event] (si otra acción la tenía, se cambian) y avisa a quien
+## enseña teclas. Se guarda al cerrar.
+func rebind(action: StringName, event: InputEvent) -> void:
+	Save.settings.bind(action, event, data.remappable_actions)
+	_rebinding = &""
+	_show_keys()
+	EventBus.key_bindings_changed.emit()
+
+
+## Vuelve a las teclas de serie.
+func reset_keys() -> void:
+	Save.settings.reset_bindings()
+	_rebinding = &""
+	_show_keys()
+	EventBus.key_bindings_changed.emit()
+
+
+## Deja de esperar una tecla.
+func stop_rebinding() -> void:
+	if _rebinding.is_empty():
+		return
+	_rebinding = &""
+	_show_keys()
 
 
 ## Tamaños de ventana que ofrece, en el orden de la lista.
@@ -118,6 +190,35 @@ func _add_volume_row(bus: StringName) -> void:
 	_volumes.add_child(row)
 
 
+func _add_key_row(action: StringName) -> void:
+	var name_label := Label.new()
+	name_label.text = "ACTION_%s" % String(action).to_upper()
+	name_label.theme_type_variation = &"StatNameLabel"
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_keys.add_child(name_label)
+	var button := Button.new()
+	button.theme_type_variation = &"SmallButton"
+	button.custom_minimum_size.x = key_button_width
+	button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	button.pressed.connect(_start_rebinding.bind(action))
+	_keys.add_child(button)
+	_key_buttons[action] = button
+
+
+func _start_rebinding(action: StringName) -> void:
+	_rebinding = action
+	_show_keys()
+
+
+## Cada botón con su tecla (el que espera, «Pulsa una tecla…»); sin teclas cambiadas, no hay nada que
+## restablecer.
+func _show_keys() -> void:
+	for action: StringName in _key_buttons:
+		var waiting := action == _rebinding
+		_key_buttons[action].text = tr(&"OPTIONS_PRESS_KEY") if waiting else KeyBindings.label(action)
+	_reset_keys.disabled = Save.settings.bindings.is_empty()
+
+
 func _show_settings() -> void:
 	for bus: StringName in _sliders:
 		var volumes := Save.settings.volumes
@@ -131,6 +232,7 @@ func _show_settings() -> void:
 	_sensitivity.set_value_no_signal(Save.settings.mouse_sensitivity)
 	_show_sensitivity()
 	_invert_y.set_pressed_no_signal(Save.settings.invert_y)
+	_show_keys()
 	_fullscreen.set_pressed_no_signal(_pending.fullscreen)
 	_vsync.set_pressed_no_signal(_pending.vsync)
 	_fps_limit.select(data.fps_limits.find(_pending.fps_limit))

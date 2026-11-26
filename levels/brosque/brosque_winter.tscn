@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://entities/breakables/pouch/pouch.tscn" id="8_pouch"]
 [ext_resource type="PackedScene" path="res://levels/brosque/props/snow_pile.tscn" id="9_snow_pile"]
 [ext_resource type="PackedScene" path="res://levels/brosque/props/snowman.tscn" id="18_snowman"]
+[ext_resource type="Resource" path="res://data/audio/ambient/brosque_winter.tres" id="20_ambient"]
 
 [ext_resource type="Material" path="res://levels/brosque/materials/grass.tres" id="10_grass"]
 [ext_resource type="Material" path="res://levels/brosque/materials/grass_winter.tres" id="11_grass_season"]
@@ -110,3 +111,6 @@ entries = Array[ExtResource("6_entry")]([SubResource("Entry_snow_piles"), SubRes
 half_extent = Vector2(136, 136)
 
 [node name="Weather" parent="." instance=ExtResource("5_weather")]
+
+[node name="Ambient" parent="."]
+data = ExtResource("20_ambient")

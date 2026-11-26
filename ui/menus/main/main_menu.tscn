@@ -16,6 +16,8 @@
 [ext_resource type="Script" path="res://levels/common/layout/level_layout.gd" id="13_layout"]
 [ext_resource type="Resource" path="res://data/layouts/main_menu.tres" id="14_layout_data"]
 [ext_resource type="PackedScene" path="res://vfx/weather/falling_leaves.tscn" id="15_leaves"]
+[ext_resource type="Script" path="res://systems/audio/ambient_sound.gd" id="16_ambient_sound"]
+[ext_resource type="Resource" path="res://data/audio/ambient/brosque_summer.tres" id="17_ambient"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 material = ExtResource("12_grass")
@@ -164,3 +166,7 @@ name_key = &"LANGUAGE_NAME"
 [node name="LeaderboardPanel" parent="UI/Margin/Right" instance=ExtResource("9_records")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Ambient" type="Node" parent="."]
+script = ExtResource("16_ambient_sound")
+data = ExtResource("17_ambient")

@@ -105,7 +105,7 @@ func _show(title: String, style: StringName, tint: Color) -> void:
 	_title.theme_type_variation = style
 	_tint_material().set_shader_parameter(&"tint", tint)
 	_fill(recorder.stats if recorder else RunStats.new())
-	_retry.text = tr(&"RESULTS_RETRY") % InteractionPrompt.key_text(InputActions.RETRY)
+	_retry.text = tr(&"RESULTS_RETRY") % KeyBindings.label(InputActions.RETRY)
 	_set_open(true)
 	_retry.grab_focus()
 

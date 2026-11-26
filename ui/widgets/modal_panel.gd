@@ -19,8 +19,7 @@ extends CanvasLayer
 func _ready() -> void:
 	visible = false
 	add_to_group(StatsOverlay.ALLOW_GROUP)
-	if stats_hint:
-		stats_hint.text = tr(&"HUD_STATS_HINT") % InteractionPrompt.key_text(InputActions.SHOW_STATS)
+	_show_stats_hint()
 	if fit_to_screen and appear_root:
 		# Diferido: cuando llega, el contenedor ya tiene su tamaño nuevo.
 		appear_root.resized.connect(_fit_to_screen, CONNECT_DEFERRED)
@@ -46,6 +45,11 @@ func is_open() -> bool:
 	return visible
 
 
+func _show_stats_hint() -> void:
+	if stats_hint:
+		stats_hint.text = tr(&"HUD_STATS_HINT") % KeyBindings.label(InputActions.SHOW_STATS)
+
+
 ## Escala a la que se ve el contenido (1 = cabe entero).
 func get_fit() -> float:
 	var holder: Control = appear_root.get_parent() as Control if appear_root else null
@@ -67,6 +71,9 @@ func _fit_to_screen() -> void:
 
 func _set_open(open_panel: bool) -> void:
 	visible = open_panel
+	if open_panel:
+		# La tecla puede haber cambiado en las opciones desde la última vez.
+		_show_stats_hint()
 	if open_panel and appear_root:
 		UiMotion.appear(appear_root)
 	get_tree().paused = open_panel

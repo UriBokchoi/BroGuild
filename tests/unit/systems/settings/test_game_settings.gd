@@ -1,8 +1,8 @@
 extends GutTest
 ## GameSettings: empieza con los valores de SettingsData, se guarda y se lee de un ConfigFile sin
 ## perder nada, ignora lo que no vale (y limita el volumen entre 0 y 1), pone el volumen de cada bus
-## en el AudioServer (a 0, silenciado), pone el idioma (de serie, el español) y se copia y compara
-## sus opciones de pantalla.
+## en el AudioServer (a 0, silenciado), pone el idioma (de serie, el español), se copia y compara
+## sus opciones de pantalla y guarda las teclas cambiadas (si se repite una, se cambian).
 
 const DATA := preload("res://data/settings/settings.tres")
 
@@ -19,6 +19,8 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	# Las teclas, como las tiene el juego.
+	Save.settings.apply_bindings()
 	for bus: StringName in _saved_audio:
 		var index := AudioServer.get_bus_index(bus)
 		AudioServer.set_bus_volume_linear(index, _saved_audio[bus].x)
@@ -144,3 +146,37 @@ func test_mouse_controls_are_saved_and_clamped() -> void:
 	config.set_value(GameSettings.SECTION_CONTROLS, "mouse_sensitivity", 50.0)
 	loaded.read_from(config)
 	assert_eq(loaded.mouse_sensitivity, GameSettings.MAX_SENSITIVITY, "dentro de sus límites")
+
+
+func test_bindings_are_saved_and_bad_ones_ignored() -> void:
+	_settings.bindings[InputActions.JUMP] = "key:%d" % KEY_Q
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	config.set_value(GameSettings.SECTION_BINDINGS, "no_such_action", "key:%d" % KEY_Z)
+	config.set_value(GameSettings.SECTION_BINDINGS, String(InputActions.DASH), "nonsense")
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_eq(loaded.bindings.size(), 1, "solo la que vale")
+	assert_true(loaded.bindings.has(InputActions.JUMP))
+	if loaded.bindings.has(InputActions.JUMP):
+		assert_eq(loaded.bindings[InputActions.JUMP], "key:%d" % KEY_Q)
+	assert_true(_settings.copy().bindings == _settings.bindings, "la copia, igual")
+
+
+func test_binding_a_key_used_by_another_action_swaps_them() -> void:
+	var actions: Array[StringName] = DATA.remappable_actions
+	var jump_key := KeyBindings.code_of(KeyBindings.current(InputActions.JUMP))
+	_settings.bind(InputActions.DASH, KeyBindings.event_of(jump_key), actions)
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.DASH)), jump_key)
+	assert_ne(KeyBindings.code_of(KeyBindings.current(InputActions.JUMP)), jump_key, "saltar se queda con la del dash")
+	assert_false(KeyBindings.label(InputActions.JUMP).is_empty(), "y sigue teniendo tecla")
+	assert_eq(InputMap.action_get_events(InputActions.DASH).size(), 1, "una tecla por acción")
+
+
+func test_reset_goes_back_to_the_project_keys() -> void:
+	var q := KeyBindings.event_of("key:%d" % KEY_Q)
+	_settings.bind(InputActions.INTERACT, q, DATA.remappable_actions)
+	assert_eq(KeyBindings.label(InputActions.INTERACT), "Q")
+	_settings.reset_bindings()
+	assert_true(_settings.bindings.is_empty())
+	assert_eq(KeyBindings.label(InputActions.INTERACT), "E")

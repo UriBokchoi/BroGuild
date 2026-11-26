@@ -128,7 +128,7 @@ Lo que salió en la segunda tanda de pruebas; va antes que el resto.
 
 ## Hito 6 — Niveles
 - [x] El Brosque más grande: paredes a 110 m (antes 80), casi el doble de área, con más piezas, rompibles y árboles en proporción
-- [ ] El Brosque: más detalle (decoración, variedad del suelo, props de gimnasio, sonido ambiente); la v1 llegó en el Hito 3
+- [x] El Brosque: más detalle (decoración, variedad del suelo, props de gimnasio, sonido ambiente); la v1 llegó en el Hito 3. Lo último, el sonido de fondo de cada estación
 - [x] Brosque: el miniboss Trolleador Cara a los 4:30 (barra propia bajo la del jefe, porrazo en área y salto) y dos trolls de piedra fuera de la pared este (guiño a El Hobbit); los jefes ya trepan por las pesas
 - [ ] La Torre del Mago
 - [ ] La Mazmorra
@@ -151,9 +151,9 @@ Lo que salió en la segunda tanda de pruebas; va antes que el resto.
 - [x] Pasado el minuto 10, con el jefe vencido, morir también cuenta como victoria
 - [ ] Jefes de la Torre del Mago y la Mazmorra (el del Brosque llega en el Hito 3)
 - [ ] ¿Retirarse o seguir? y torneos siguientes
-- [ ] Resumen de partida
-- [ ] Desbloqueos (personajes, armas, ventajas) y condiciones para conseguirlos
-- [ ] Más opciones (sensibilidad, remapeo)
+- [x] Resumen de partida (la pantalla de resultados)
+- [x] Desbloqueos (personajes, armas, ventajas) y condiciones para conseguirlos (las misiones)
+- [x] Más opciones (sensibilidad, remapeo)
 
 ## Mantenimiento (siempre)
 - [x] Repaso del código para que se lea como escrito a mano: comentarios que expliquen el porqué en lo que no se entiende solo, comentarios de documentación más cortos y sin jerga (primera pasada: las cabeceras de clase de 97 scripts; la norma, en CLAUDE.md)

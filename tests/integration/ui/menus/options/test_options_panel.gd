@@ -1,7 +1,9 @@
 extends GutTest
 ## Panel de opciones: un deslizador por bus que cambia el volumen al momento; las opciones de
 ## pantalla esperan a «Aplicar», que las aplica y las guarda, y «Volver» descarta las que no se
-## aplicaron; la pantalla completa desactiva la resolución; al cerrar (Volver o Esc) se guarda.
+## aplicaron; la pantalla completa desactiva la resolución; al cerrar (Volver o Esc) se guarda. Cada
+## acción que se puede cambiar tiene su botón: espera una tecla, la asigna (o lo deja con Esc) y no
+## coge las de la pausa.
 ## Trabaja sobre Save.settings, que aquí es una copia de prueba.
 
 const PanelScene := preload("res://ui/menus/options/options_panel.tscn")
@@ -27,6 +29,7 @@ func after_each() -> void:
 	Save.settings = _real_settings
 	Save.settings_path = _real_path
 	Save.settings.apply_audio()
+	Save.settings.apply_bindings()
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
 
@@ -134,3 +137,58 @@ func test_the_shake_slider_changes_the_setting_at_once() -> void:
 	slider.value = 0.25
 	assert_almost_eq(Save.settings.screen_shake, 0.25, 0.0001)
 	assert_eq((_panel.get_node(^"%ScreenShakeValue") as Label).text, tr(&"OPTIONS_VOLUME_VALUE") % 25)
+
+
+func test_each_remappable_action_shows_its_key() -> void:
+	for action: StringName in DATA.remappable_actions:
+		var button := _panel.get_key_button(action)
+		assert_not_null(button, "falta el botón de %s" % action)
+		if button:
+			assert_eq(button.text, KeyBindings.label(action))
+	assert_null(_panel.get_key_button(InputActions.PAUSE), "la pausa no se cambia")
+	assert_true((_panel.get_node(^"%ResetKeys") as Button).disabled, "nada que restablecer")
+
+
+func test_pressing_a_key_button_waits_and_takes_the_next_key() -> void:
+	watch_signals(EventBus)
+	var button := _panel.get_key_button(InputActions.INTERACT)
+	button.pressed.emit()
+	assert_eq(_panel.get_rebinding(), InputActions.INTERACT)
+	assert_eq(button.text, tr(&"OPTIONS_PRESS_KEY"))
+	_panel._input(_key(KEY_F))
+	assert_eq(_panel.get_rebinding(), &"", "ya no espera")
+	assert_eq(KeyBindings.label(InputActions.INTERACT), "F")
+	assert_eq(button.text, "F")
+	assert_eq(Save.settings.bindings[InputActions.INTERACT], "key:%d" % KEY_F)
+	assert_signal_emitted(EventBus, "key_bindings_changed")
+	assert_false((_panel.get_node(^"%ResetKeys") as Button).disabled)
+
+
+func test_escape_stops_waiting_without_closing() -> void:
+	_panel.get_key_button(InputActions.JUMP).pressed.emit()
+	_panel._input(_key(KEY_ESCAPE))
+	assert_eq(_panel.get_rebinding(), &"")
+	assert_true(_panel.visible, "sigue abierto")
+	assert_eq(KeyBindings.label(InputActions.JUMP), tr(&"KEY_SPACE"), "sin cambios")
+
+
+func test_keys_of_fixed_actions_cannot_be_taken() -> void:
+	_panel.get_key_button(InputActions.JUMP).pressed.emit()
+	var debug_key := KeyBindings.current(InputActions.TOGGLE_DEBUG) as InputEventKey
+	_panel._input(_key(debug_key.physical_keycode))
+	assert_eq(_panel.get_rebinding(), InputActions.JUMP, "sigue esperando otra")
+	assert_eq(KeyBindings.label(InputActions.JUMP), tr(&"KEY_SPACE"))
+
+
+func test_reset_keys_restores_the_defaults() -> void:
+	_panel.rebind(InputActions.INTERACT, _key(KEY_F))
+	(_panel.get_node(^"%ResetKeys") as Button).pressed.emit()
+	assert_eq(KeyBindings.label(InputActions.INTERACT), "E")
+	assert_eq(_panel.get_key_button(InputActions.INTERACT).text, "E")
+
+
+func _key(keycode: Key) -> InputEventKey:
+	var key := InputEventKey.new()
+	key.physical_keycode = keycode
+	key.pressed = true
+	return key

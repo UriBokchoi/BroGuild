@@ -28,3 +28,7 @@ extends Resource
 @export_range(0.0, 1.0, 0.05) var default_screen_shake: float = 0.0
 ## Sensibilidad del ratón al estrenar el juego (multiplica la de la cámara).
 @export_range(0.2, 3.0, 0.05) var default_mouse_sensitivity: float = 0.0
+## Acciones cuya tecla se puede cambiar en las opciones, en el orden en que salen. En las opciones se
+## llaman [code]ACTION_<ACCIÓN>[/code]. Las demás (pausa, depuración) no se cambian ni se pueden
+## asignar a otra.
+@export var remappable_actions: Array[StringName] = []

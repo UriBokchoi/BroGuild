@@ -19,6 +19,8 @@ signal main_menu_requested
 ## Una interfaz pide ([param wants_cursor] = true) o suelta el cursor del ratón. Mientras alguna
 ## lo pida, el ratón no se captura (lo gestiona MouseCapture).
 signal cursor_requested(requester: Object, wants_cursor: bool)
+## Han cambiado las teclas (en las opciones): los avisos que dicen una tecla la vuelven a leer.
+signal key_bindings_changed
 ## Cambió la stamina del jugador (cargas actuales, que pueden ser fraccionarias, y máximo).
 signal player_stamina_changed(charges: float, max_charges: int)
 ## Cambió la vida del jugador (actual y máxima).

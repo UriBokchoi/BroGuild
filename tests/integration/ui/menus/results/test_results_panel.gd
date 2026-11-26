@@ -66,7 +66,7 @@ func test_retry_has_focus_and_shows_its_key() -> void:
 	_panel.open()
 	var retry := _panel.get_node(^"%Retry") as Button
 	assert_true(retry.has_focus())
-	assert_string_contains(retry.text, InteractionPrompt.key_text(InputActions.RETRY))
+	assert_string_contains(retry.text, KeyBindings.label(InputActions.RETRY))
 
 
 func test_escape_does_not_close_it() -> void:

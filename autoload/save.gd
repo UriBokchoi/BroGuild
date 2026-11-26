@@ -39,6 +39,7 @@ func _ready() -> void:
 	settings.apply_locale()
 	settings.apply_audio()
 	settings.apply_display(get_window())
+	settings.apply_bindings()
 	if OS.get_cmdline_user_args().has(NO_SAVE_ARG):
 		use_scratch_files("validate")
 	else:

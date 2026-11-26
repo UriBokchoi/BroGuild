@@ -13,6 +13,7 @@
 [ext_resource type="Material" path="res://levels/brosque/materials/grass_autumn.tres" id="11_grass_season"]
 [ext_resource type="Material" path="res://levels/brosque/materials/moss.tres" id="12_moss"]
 [ext_resource type="Material" path="res://levels/brosque/materials/moss_autumn.tres" id="13_moss_season"]
+[ext_resource type="Resource" path="res://data/audio/ambient/brosque_autumn.tres" id="16_ambient"]
 
 
 [sub_resource type="BoxShape3D" id="Shape_ground"]
@@ -102,3 +103,6 @@ entries = Array[ExtResource("6_entry")]([SubResource("Entry_puddles")])
 half_extent = Vector2(116, 116)
 
 [node name="Weather" parent="." instance=ExtResource("5_weather")]
+
+[node name="Ambient" parent="."]
+data = ExtResource("16_ambient")
