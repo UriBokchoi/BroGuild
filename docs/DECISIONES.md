@@ -1904,3 +1904,11 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - El Guerrero pasa a azul. El Mago se queda lavanda, más claro que el morado del Brujo.
   - Para que la Furia no lo deje morir, la vida acepta un `death_guard` (quien decide si un golpe mortal no mata) y un `floor_health` (de qué vida no baja mientras le quede).
 - **Por qué:** lo pidió el diseñador. Las stats y las pasivas de Paladín y Brujo son mías, a falta de que las pruebe.
+
+## 2026-11-26 · Bro-monedas plateadas que vuelan
+- **Decisión:**
+  - Las bro-monedas son monedas plateadas de verdad. Al morir un élite, jefe o miniboss saltan una a una, vuelan solas hacia el jugador como el oro y cuentan al recogerlas, con su sonido.
+  - Las de cada jefe o miniboss van en su `EnemyData` (5 el Ent-renador y Mr. Brolympia, 3 el Trolleador); las de los élites, en `BroCoinData`.
+  - El HUD las cuenta encima del oro, en plata.
+  - El icono de la bro-moneda (pestaña «Mejoras») también es plateado.
+- **Por qué:** lo pidió el diseñador. Que las suelte el propio enemigo hace que se vean salir de él.

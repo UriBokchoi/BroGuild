@@ -51,9 +51,17 @@ func test_dying_while_appearing_stops_it() -> void:
 	enemy.health.take_damage(DamageInfo.create(1.0e6))
 	await wait_process_frames(2)
 	assert_false(enemy.is_appearing())
+	# Cada fotograma, mientras se encoge: más pequeño o igual. (Si un fotograma va lento puede acabar
+	# de morir y volver al pool, donde recupera su tamaño: eso ya no es su muerte.)
+	var despawned := [false]
+	enemy.despawned.connect(func(_gone: Enemy) -> void: despawned[0] = true)
 	var shrinking := enemy.visual.scale.x
-	await wait_physics_frames(2)
-	assert_lt(enemy.visual.scale.x, shrinking + 1e-4, "encoge, no vuelve a crecer")
+	for _frame: int in 4:
+		await wait_process_frames(1)
+		if despawned[0]:
+			break
+		assert_lt(enemy.visual.scale.x, shrinking + 1e-4, "encoge, no vuelve a crecer")
+		shrinking = enemy.visual.scale.x
 
 
 func _on_spawned(enemy: Enemy) -> void:

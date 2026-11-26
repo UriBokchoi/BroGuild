@@ -8,6 +8,9 @@ const INK := Color("ece6d9")
 const MUTED := Color("a59f92")
 const GOLD := Color("e8b04a")
 const GOLD_DARK := Color("9c7426")
+## Las bro-monedas son plateadas.
+const SILVER := Color("c9d0db")
+const SILVER_DARK := Color("6b7482")
 const SLATE := Color("1b1f29")
 const SLATE_LIGHT := Color("2b313e")
 const SLATE_HOVER := Color("394152")
@@ -209,6 +212,10 @@ func _add_hud(theme: Theme) -> void:
 	theme.set_type_variation(&"CoinIcon", &"PanelContainer")
 	theme.set_stylebox(&"panel", &"CoinIcon", _box(GOLD, 9, Vector2(0, 0), GOLD_DARK, 2, 3))
 	_label_variation(theme, &"GoldLabel", 22, GOLD)
+	# Bro-monedas ganadas en la partida, encima del oro: una moneda plateada y la cantidad.
+	theme.set_type_variation(&"BroCoinIcon", &"PanelContainer")
+	theme.set_stylebox(&"panel", &"BroCoinIcon", _box(SILVER, 9, Vector2(0, 0), SILVER_DARK, 2, 3))
+	_label_variation(theme, &"BroCoinLabel", 22, SILVER)
 	# Reloj de la ronda, arriba en el centro; en rojo pasada la ronda.
 	_label_variation(theme, &"ClockLabel", 28, INK)
 	_label_variation(theme, &"ClockLabelOvertime", 28, HEALTH)

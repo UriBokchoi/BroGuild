@@ -5,7 +5,8 @@ extends GutTest
 ## la moneda de oro de cada enemigo que muere, y el botín de cada rompible en trozos alrededor (más
 ## cuanto mayor es la dificultad) y, con la probabilidad de botín (por el multiplicador de élites y
 ## rompibles), un extra de su tabla. Muchas muertes a la vez sueltan su botín repartido en unos
-## pocos ticks, y los recogibles preparados de antemano esperan ocultos.
+## pocos ticks, y los recogibles preparados de antemano esperan ocultos. Élites, jefes y minibosses
+## sueltan sus bro-monedas plateadas, una a una, que vuelan solas como el oro.
 
 const XP_GEM := preload("res://data/pickups/xp_gem.tres")
 const GOLD_COIN := preload("res://data/pickups/gold_coin.tres")
@@ -13,6 +14,10 @@ const SWARMER := preload("res://data/enemies/swarmer.tres")
 const SKULL := preload("res://data/breakables/skull.tres")
 const BOMB := preload("res://data/pickups/bomb.tres")
 const ELITE := preload("res://data/enemies/elite.tres")
+const BRO_COIN := preload("res://data/pickups/bro_coin.tres")
+const BRO_COINS := preload("res://data/meta/bro_coins.tres")
+const ENT_TRAINER := preload("res://data/enemies/ent_trainer.tres")
+const TROLLEADOR := preload("res://data/enemies/trolleador.tres")
 
 var _collector: Node3D
 var _field: PickupField
@@ -156,6 +161,37 @@ func test_dead_enemies_also_drop_their_gold() -> void:
 	assert_eq(coins.size(), 1)
 	assert_gt(enemy.gold_reward(), 0.0)
 	assert_eq((coins[0] as Pickup).amount, enemy.gold_reward())
+
+
+func test_elites_bosses_and_minibosses_drop_silver_bro_coins() -> void:
+	var dropper := LootDropper.new()
+	dropper.field = _field
+	dropper.bro_coin = BRO_COIN
+	dropper.bro_coin_data = BRO_COINS
+	dropper.rng = RandomNumberGenerator.new()
+	add_child_autofree(dropper)
+	var swarm := EnemySwarm.new()
+	add_child_autofree(swarm)
+	var normal := swarm.spawn(SWARMER, Vector3(-5.0, 0.0, 0.0))
+	assert_eq(dropper.bro_coins_of(normal), 0, "uno normal, ninguna")
+	normal.health.take_damage(DamageInfo.create(1000.0))
+	assert_eq(_silver_coins(), 0)
+	var elite := swarm.spawn(SWARMER, Vector3(-5.0, 0.0, 4.0))
+	elite.promote(ELITE)
+	elite.health.take_damage(DamageInfo.create(100000.0))
+	assert_eq(_silver_coins(), BRO_COINS.per_elite, "el élite, las suyas")
+	var boss := swarm.spawn(ENT_TRAINER, Vector3(-8.0, 0.0, -6.0))
+	assert_eq(dropper.bro_coins_of(boss), ENT_TRAINER.bro_coins, "el jefe, las de sus datos")
+	assert_gt(ENT_TRAINER.bro_coins, 0)
+	assert_gt(TROLLEADOR.bro_coins, 0, "el miniboss también")
+	for coin: Pickup in _field.get_active():
+		if coin.data == BRO_COIN:
+			assert_eq(coin.amount, 1.0, "una a una")
+			assert_true(coin.attracted, "vuelan solas, como el oro")
+
+
+func _silver_coins() -> int:
+	return _field.get_active().filter(func(pickup: Pickup) -> bool: return pickup.data == BRO_COIN).size()
 
 
 func test_broken_breakables_drop_their_loot_in_pieces() -> void:

@@ -55,6 +55,7 @@
 [ext_resource type="Script" path="res://systems/pacts/herald_spawner.gd" id="57_herald_spawner"]
 [ext_resource type="Resource" path="res://data/meta/bro_coins.tres" id="61_bro_coins"]
 [ext_resource type="Resource" path="res://data/meta/quests.tres" id="62_quests"]
+[ext_resource type="Resource" path="res://data/pickups/bro_coin.tres" id="63_bro_coin_pickup"]
 [ext_resource type="Resource" path="res://data/pacts/herald.tres" id="58_herald_data"]
 [ext_resource type="PackedScene" path="res://entities/interactables/herald/herald.tscn" id="59_herald"]
 [ext_resource type="PackedScene" path="res://ui/menus/pact/pact_panel.tscn" id="60_pact_panel"]
@@ -107,6 +108,8 @@ field = NodePath("../PickupField")
 chest_parent = NodePath("..")
 xp_gem = ExtResource("13_xp_gem")
 gold_coin = ExtResource("14_gold_coin")
+bro_coin = ExtResource("63_bro_coin_pickup")
+bro_coin_data = ExtResource("61_bro_coins")
 player_stats = NodePath("../Player/Stats")
 enemy_drop_table = ExtResource("23_power_ups")
 
@@ -123,7 +126,6 @@ panel = NodePath("../LevelUpPanel")
 script = ExtResource("18_recorder")
 player = NodePath("../Player")
 pact_panel = NodePath("../PactPanel")
-bro_coin_data = ExtResource("61_bro_coins")
 quests = ExtResource("62_quests")
 record_runs = true
 

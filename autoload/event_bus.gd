@@ -89,6 +89,8 @@ signal boss_health_changed(current: float, maximum: float)
 ## victoria, [param seconds] lo que duró la partida y [param bonus] el multiplicador del premio por
 ## rapidez.
 signal boss_defeated(victory_key: StringName, seconds: float, bonus: float)
+## Cambiaron las bro-monedas ganadas en la partida (al recoger una).
+signal bro_coins_changed(coins: int)
 ## El portal del jefe se abrió (jefe vencido) en [param at]: cruzarlo pasa el nivel (la flecha lo
 ## señala).
 signal boss_portal_opened(at: Vector3)

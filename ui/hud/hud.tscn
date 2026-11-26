@@ -26,6 +26,7 @@
 [ext_resource type="Script" path="res://ui/hud/kill_counter.gd" id="24_kills"]
 [ext_resource type="Texture2D" path="res://assets/textures/icons/ui/kills.svg" id="25_kills_icon"]
 [ext_resource type="Script" path="res://ui/hud/compass.gd" id="26_compass"]
+[ext_resource type="Script" path="res://ui/hud/bro_coin_counter.gd" id="27_bro_coins"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -49,7 +50,33 @@ theme_type_variation = &"HudTop"
 layout_mode = 2
 mouse_filter = 2
 
-[node name="GoldCounter" type="HBoxContainer" parent="Margin/Top/InfoRow"]
+[node name="Left" type="VBoxContainer" parent="Margin/Top/InfoRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"HudRight"
+
+[node name="BroCoinCounter" type="HBoxContainer" parent="Margin/Top/InfoRow/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"GoldRow"
+script = ExtResource("27_bro_coins")
+
+[node name="BroCoinIcon" type="PanelContainer" parent="Margin/Top/InfoRow/Left/BroCoinCounter"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BroCoinIcon"
+
+[node name="BroCoinLabel" type="Label" parent="Margin/Top/InfoRow/Left/BroCoinCounter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BroCoinLabel"
+text = "0"
+
+[node name="GoldCounter" type="HBoxContainer" parent="Margin/Top/InfoRow/Left"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -57,14 +84,14 @@ mouse_filter = 2
 theme_type_variation = &"GoldRow"
 script = ExtResource("5_gold")
 
-[node name="CoinIcon" type="PanelContainer" parent="Margin/Top/InfoRow/GoldCounter"]
+[node name="CoinIcon" type="PanelContainer" parent="Margin/Top/InfoRow/Left/GoldCounter"]
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_type_variation = &"CoinIcon"
 
-[node name="GoldLabel" type="Label" parent="Margin/Top/InfoRow/GoldCounter"]
+[node name="GoldLabel" type="Label" parent="Margin/Top/InfoRow/Left/GoldCounter"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"GoldLabel"

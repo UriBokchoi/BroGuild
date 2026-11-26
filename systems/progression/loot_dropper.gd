@@ -1,8 +1,8 @@
 class_name LootDropper
 extends Node
-## Lo que sueltan los enemigos al morir (una gema de experiencia y una moneda) y los rompibles al
-## romperse (su botín, en trozos). A veces también un extra, como un power-up, según la probabilidad
-## de botín del jugador.
+## Lo que sueltan los enemigos al morir (una gema de experiencia y una moneda; los élites, jefes y
+## minibosses, además, sus bro-monedas plateadas, una a una) y los rompibles al romperse (su botín, en
+## trozos). A veces también un extra, como un power-up, según la probabilidad de botín del jugador.
 ##
 ## Suelta como mucho max_drops_per_tick por tick y deja el resto para los siguientes: un golpe que
 ## mataba a cien enemigos soltaba doscientos recogibles de golpe y daba un tirón.
@@ -15,6 +15,12 @@ extends Node
 @export var xp_gem: PickupData
 ## Recogible del oro.
 @export var gold_coin: PickupData
+## Recogible de una bro-moneda (plateada; vale 1).
+@export var bro_coin: PickupData
+## Cuántas bro-monedas suelta un élite. Vacío: ninguna.
+@export var bro_coin_data: BroCoinData
+## Cuánto se reparten las bro-monedas alrededor de donde murió (que salgan en abanico).
+@export_range(0.0, 5.0, 0.05, "suffix:m") var bro_coin_spread: float = 0.8
 ## De qué tabla salen los extras de los enemigos normales (los élites usan la suya).
 @export var enemy_drop_table: WeightedTable
 ## Recogibles que suelta como mucho en un mismo tick de física.
@@ -39,7 +45,7 @@ func _ready() -> void:
 		rng = Rng.stream(Rng.Stream.LOOT)
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.breakable_broken.connect(_on_breakable_broken)
-	for pickup_data: PickupData in [xp_gem, gold_coin]:
+	for pickup_data: PickupData in [xp_gem, gold_coin, bro_coin]:
 		if pickup_data and field:
 			field.prewarm(pickup_data, pickup_data.prewarm)
 
@@ -60,11 +66,23 @@ func _on_enemy_died(enemy: Enemy) -> void:
 	var at := enemy.global_position
 	_drop(xp_gem, at, enemy.xp_reward())
 	_drop(gold_coin, at, enemy.gold_reward())
+	for _coin: int in bro_coins_of(enemy):
+		var offset := Vector3(rng.randf_range(-1.0, 1.0), 0.0, rng.randf_range(-1.0, 1.0)) * bro_coin_spread
+		_drop(bro_coin, at + offset, 1.0)
 	if enemy.is_elite():
 		_roll_extra(enemy.elite.drop_table, enemy.elite.drop_chance_multiplier, at)
 		_roll_chest(enemy.elite, at)
 	else:
 		_roll_extra(enemy_drop_table, 1.0, at)
+
+
+## Bro-monedas que suelta [param enemy]: las suyas ([member EnemyData.bro_coins]) y, si es élite, las
+## de un élite.
+func bro_coins_of(enemy: Enemy) -> int:
+	var coins := enemy.data.bro_coins if enemy.data else 0
+	if enemy.is_elite() and bro_coin_data:
+		coins += bro_coin_data.per_elite
+	return coins if bro_coin else 0
 
 
 func _on_breakable_broken(data: BreakableData, at: Vector3) -> void:

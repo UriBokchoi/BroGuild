@@ -26,6 +26,7 @@ wall_climb_time = 1.2
 
 [resource]
 script = ExtResource("1_data")
+bro_coins = 5
 id = &"ent_trainer"
 name_key = &"ENEMY_ENT_TRAINER_NAME"
 description_key = &"ENEMY_ENT_TRAINER_DESCRIPTION"

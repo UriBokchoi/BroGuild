@@ -22,3 +22,6 @@ extends Resource
 ## del jugador, pero apuntan a [code]player_hurtbox[/code]; viven en
 ## [code]data/enemies/weapons/[/code] para que no salgan en la armería ni al subir de nivel.
 @export var weapons: Array[WeaponData] = []
+## Bro-monedas (plateadas) que suelta al morir: las de los jefes y minibosses. Un élite suelta además
+## las de [member BroCoinData.per_elite].
+@export_range(0, 1000, 1) var bro_coins: int = 0

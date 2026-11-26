@@ -36,6 +36,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/portal_entered.wav" id="47_portal_entered"]
 [ext_resource type="AudioStream" uid="uid://ch5ctble471mi" path="res://assets/audio/sfx/weights_lifted.wav" id="48_weights_lifted"]
 [ext_resource type="AudioStream" uid="uid://nxop4qws82jw" path="res://assets/audio/sfx/boss_key_collected.wav" id="49_boss_key"]
+[ext_resource type="AudioStream" uid="uid://sbre2dkbms24" path="res://assets/audio/sfx/pickup_bro_coin.wav" id="50_pickup_bro_coin"]
 
 [sub_resource type="Resource" id="Cue_boss_defeated"]
 script = ExtResource("2_cue")
@@ -162,6 +163,11 @@ volume_db = -4.0
 max_voices = 4
 min_interval = 0.02
 
+[sub_resource type="Resource" id="Cue_pickup_bro_coin"]
+script = ExtResource("2_cue")
+stream = ExtResource("50_pickup_bro_coin")
+max_voices = 3
+
 [sub_resource type="Resource" id="Cue_pickup_gold"]
 script = ExtResource("2_cue")
 stream = ExtResource("24_pickup_gold")
@@ -266,6 +272,7 @@ boss_key_collected = SubResource("Cue_boss_key")
 boss_defeated = SubResource("Cue_boss_defeated")
 pickups = Dictionary[StringName, ExtResource("2_cue")]({
 &"bomb": SubResource("Cue_pickup_bomb"),
+&"bro_coin": SubResource("Cue_pickup_bro_coin"),
 &"energy": SubResource("Cue_pickup_energy"),
 &"experience": SubResource("Cue_pickup_experience"),
 &"gold": SubResource("Cue_pickup_gold"),

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SfxRecipe" format=3]
+
+[ext_resource type="Script" path="res://systems/audio/sfx_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+wave = 2
+start_frequency = 3135.0
+end_frequency = 3135.0
+arpeggio = PackedVector2Array(0.07, 1.335)
+partials = PackedVector2Array(1, 1, 2.76, 0.4, 5.4, 0.2)
+sustain = 0.05
+decay = 0.45
+decay_curve = 2.5
+noise = 0.03
+low_pass = 11000.0
+volume = 0.22
+noise_seed = 43

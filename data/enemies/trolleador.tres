@@ -28,6 +28,7 @@ gold_reward = 40.0
 
 [resource]
 script = ExtResource("1_data")
+bro_coins = 3
 id = &"trolleador"
 name_key = &"ENEMY_TROLLEADOR_NAME"
 description_key = &"ENEMY_TROLLEADOR_DESCRIPTION"

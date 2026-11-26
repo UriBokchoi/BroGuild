@@ -10,8 +10,9 @@ extends Node
 @export var player: Player
 ## Pactos sellados en la partida (para apuntarlos con la build). Vacío: ninguno.
 @export var pact_panel: PactPanel
-## Cuántas bro-monedas dan élites y jefes (vacío: ninguna). Se suman al perfil al acabar.
-@export var bro_coin_data: BroCoinData
+## Recompensa de las bro-monedas que se recogen ([signal EventBus.pickup_collected]): las que se
+## cuentan. Se suman al perfil al acabar.
+@export var bro_coin_reward: StringName = &"bro_coin"
 ## Misiones que se miran al apuntar la partida (vacío: ninguna).
 @export var quests: QuestCatalog
 ## Si al acabar apunta la partida en la clasificación (sí el de las partidas de verdad, en
@@ -48,8 +49,7 @@ func _enter_tree() -> void:
 	_connect(EventBus.player_died, _on_player_died)
 	_connect(EventBus.run_won, _on_run_won)
 	_connect(EventBus.stage_started, _on_stage_started)
-	_connect(EventBus.boss_defeated, _on_boss_defeated)
-	_connect(EventBus.mini_boss_defeated, _on_mini_boss_defeated)
+	_connect(EventBus.pickup_collected, _on_pickup_collected)
 
 
 func _physics_process(delta: float) -> void:
@@ -73,29 +73,25 @@ func _on_enemy_died(enemy: Enemy) -> void:
 	stats.kills += 1
 	if enemy.is_elite():
 		stats.elite_kills += 1
-		if bro_coin_data:
-			_add_bro_coins(bro_coin_data.per_elite)
 
 
-func _on_mini_boss_defeated(_name_key: StringName) -> void:
-	if not _stopped and bro_coin_data:
-		_add_bro_coins(bro_coin_data.per_mini_boss)
-
-
-func _on_boss_defeated(_victory_key: StringName, _seconds: float, _bonus: float) -> void:
-	if not _stopped and bro_coin_data:
-		_add_bro_coins(bro_coin_data.per_boss)
+func _on_pickup_collected(reward: StringName, amount: float) -> void:
+	if not _stopped and reward == bro_coin_reward:
+		_add_bro_coins(amount)
 
 
 ## Suma [param amount] bro-monedas con lo que las multiplique el jugador (bro_coin_gain); las
-## fracciones se acumulan hasta hacer una entera.
-func _add_bro_coins(amount: int) -> void:
+## fracciones se acumulan hasta hacer una entera. Avisa al HUD si cambió la cuenta.
+func _add_bro_coins(amount: float) -> void:
 	var gain := 1.0
 	if is_instance_valid(player) and player.stats.has_stat(&"bro_coin_gain"):
 		gain = player.stats.get_value(&"bro_coin_gain") / 100.0
 	_bro_coins += amount * gain
+	var before := stats.bro_coins
 	# Un pelín de margen: 1,1 × 10 no siempre da 11 justo.
 	stats.bro_coins = floori(_bro_coins + 0.001)
+	if stats.bro_coins != before:
+		EventBus.bro_coins_changed.emit(stats.bro_coins)
 
 
 func _on_enemy_damaged(_position: Vector3, amount: float, _info: DamageInfo) -> void:
