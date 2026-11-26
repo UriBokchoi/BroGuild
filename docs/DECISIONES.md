@@ -1928,3 +1928,10 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - El Bárbaro lleva pieles: cuello con mechones, capa de piel y cinturón con taparrabos. El Brujo, capa oscura, cuello con ribete rojo y pinchos y un cinturón con gema.
   - Las filas de las listas de los menús salen de una pieza común (`RowParts`). Los números de la brújula, de la bola roja, de la fila de las Bro-mejoras y de la selección son parámetros. El perfil guarda y lee con funciones comunes.
 - **Por qué:** lo pidió el diseñador, que quiere pulir lo que hay en vez de añadir más. Lo nuevo (mejoras, misiones, tipos secretos) se añade solo con datos.
+
+## 2026-11-26 · Senderos pintados en la hierba
+- **Decisión:**
+  - Los caminitos de tierra dejan de ser piezas sueltas encima del suelo. Ahora la propia hierba (`grass.gdshader`) pinta tramos de sendero de tierra pisada: siguen las curvas de un ruido, solo se ven a tramos y el borde se rompe con el grano.
+  - Cada estación tiene su color de sendero: tierra en verano, más oscura en otoño y nieve pisada en invierno.
+  - Se borran `props/dirt_path.tscn` y `materials/dirt.tres`.
+- **Por qué:** lo pidió el diseñador: los caminitos quedaban feos, como pegados. Pintados en el suelo se ven naturales y no cuestan nada.

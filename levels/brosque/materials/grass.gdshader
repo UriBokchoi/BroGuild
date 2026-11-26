@@ -1,7 +1,7 @@
 shader_type spatial;
 // Hierba del Brosque: el verde de siempre, pero con manchas grandes más claras y más oscuras, calvas
-// de hierba seca y un grano fino, todo por la posición en el mundo (el suelo y lo alto de las mesetas
-// casan sin costuras). Sin texturas: ruido de valores en el propio shader.
+// de hierba seca, algún tramo de sendero de tierra pisada y un grano fino, todo por la posición en el
+// mundo (sin costuras). Sin texturas: ruido de valores en el propio shader.
 
 uniform vec3 base_color : source_color = vec3(0.36, 0.6, 0.28);
 uniform vec3 dark_color : source_color = vec3(0.24, 0.47, 0.22);
@@ -16,6 +16,16 @@ uniform float dry_amount = 0.3;
 uniform float grain_size = 1.3;
 uniform float grain_strength = 0.06;
 uniform float roughness_value = 0.95;
+// Senderos de tierra pisada: siguen las curvas de nivel de un ruido (path_size: metros por celda) y
+// solo se ven a tramos (path_segment_size; path_amount: qué parte del suelo los tiene, 0 = ninguno).
+// Su ancho, en unidades del ruido, y cuánto se difumina el borde; el borde se rompe con el grano.
+uniform vec3 path_color : source_color = vec3(0.52, 0.4, 0.26);
+uniform float path_size = 32.0;
+uniform float path_width = 0.02;
+uniform float path_softness = 0.014;
+uniform float path_segment_size = 40.0;
+uniform float path_amount = 0.3;
+uniform float path_ragged = 0.012;
 
 varying vec2 world_xz;
 
@@ -41,6 +51,20 @@ float patches(vec2 p) {
 	return value_noise(p) * 0.7 + value_noise(p * 2.7 + vec2(17.0, 5.0)) * 0.3;
 }
 
+// Cuánto sendero hay en [p] (0–1): cerca de la curva media del ruido, en los tramos que se ven, con el
+// borde roto por [ragged] (el grano, de −0,5 a 0,5).
+float trail(vec2 p, float ragged) {
+	if (path_amount <= 0.0) {
+		return 0.0;
+	}
+	float level = patches(p / path_size + vec2(-23.0, 61.0));
+	float distance_to_line = abs(level - 0.5) + ragged * path_ragged;
+	float line = 1.0 - smoothstep(path_width, path_width + path_softness, distance_to_line);
+	float segment = value_noise(p / path_segment_size + vec2(13.0, -7.0));
+	float shown = smoothstep(1.0 - path_amount, 1.0 - path_amount + 0.1, segment);
+	return line * shown;
+}
+
 void vertex() {
 	world_xz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 }
@@ -52,6 +76,7 @@ void fragment() {
 	float dry = smoothstep(1.0 - dry_amount, 1.0 - dry_amount + 0.12, patches(world_xz / dry_size + vec2(40.0, 9.0)));
 	color = mix(color, dry_color, dry * 0.7);
 	float grain = value_noise(world_xz / grain_size) - 0.5;
+	color = mix(color, path_color, trail(world_xz, grain));
 	color *= 1.0 + grain * grain_strength * 2.0;
 	ALBEDO = color;
 	ROUGHNESS = roughness_value;

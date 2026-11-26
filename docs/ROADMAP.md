@@ -227,7 +227,7 @@ De fácil a difícil.
 - [x] Que la descripción de las mejoras al subir de nivel no se salga de la carta
 - [x] Sonidos: levantar las pesas y coger la tarjeta de socio
 - [x] Charcos de invierno cambiados (montoncitos de nieve y muñecos de nieve)
-- [x] Caminitos de tierra cortos de decorado
+- [x] Caminitos de tierra cortos de decorado (ahora, senderos pintados en la hierba)
 - [x] Que los enemigos puedan subir al árbol grande (tronco ancho y trepable)
 - [x] Brújula abajo a la izquierda
 - [x] Misiones: pestaña «Completadas» con su fecha
