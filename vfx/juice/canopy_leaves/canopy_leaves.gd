@@ -20,6 +20,8 @@ extends Node3D
 @export_range(1.0, 500.0, 1.0, "suffix:m") var reach: float = 82.0
 ## Emisores de hojas a la vez (si se acaban, se reutiliza el más viejo).
 @export_range(1, 16, 1) var pool_size: int = 4
+## Cuánto más claras que la copa son las hojas que caen (0 = del mismo color).
+@export_range(0.0, 1.0, 0.05) var leaf_lighten: float = 0.3
 
 ## Lado de cada celda de la rejilla de árboles.
 const CELL := 8.0
@@ -132,7 +134,7 @@ func _drop(at: Vector3, color: Color) -> void:
 	var emitter := _pool[_next]
 	_next = (_next + 1) % _pool.size()
 	emitter.global_position = at
-	(emitter.process_material as ParticleProcessMaterial).color = color.lightened(0.3)
+	(emitter.process_material as ParticleProcessMaterial).color = color.lightened(leaf_lighten)
 	emitter.restart()
 
 

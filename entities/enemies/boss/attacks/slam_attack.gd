@@ -27,6 +27,9 @@ enum Phase { WINDUP, SWING, RECOVERY }
 ## Giro del brazo arriba, a punto de golpear, y al acabar de caer.
 @export_range(-180.0, 180.0, 1.0, "radians_as_degrees") var raised_angle: float = -2.6
 @export_range(-180.0, 180.0, 1.0, "radians_as_degrees") var swing_angle: float = 0.4
+## Curva al levantar el brazo ([method @GlobalScope.ease]): menos de 1, sube deprisa al principio y
+## se queda arriba amenazando.
+@export_range(0.05, 4.0, 0.05) var raise_ease: float = 0.4
 
 var _phase: Phase = Phase.WINDUP
 var _left: float = 0.0
@@ -58,7 +61,7 @@ func step(delta: float, target: Vector3) -> bool:
 			boss.face_toward(target, delta)
 			var progress := 1.0 - maxf(_left, 0.0) / windup
 			charge_marker.set_instance_shader_parameter(&"progress", progress)
-			_pose(lerpf(_rest_angle, raised_angle, ease(progress, 0.4)))
+			_pose(lerpf(_rest_angle, raised_angle, ease(progress, raise_ease)))
 			if _left <= 0.0:
 				_phase = Phase.SWING
 				_left = swing_time

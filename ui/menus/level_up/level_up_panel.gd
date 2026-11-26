@@ -46,6 +46,8 @@ var _result_left: float = 0.0
 var _result_shown: bool = false
 ## Se está preparando ([method warm_up]): visible pero no abierto.
 var _warming: bool = false
+## Si giraba alguna carta la última vez que se pintaron los botones: solo se repintan al cambiar.
+var _was_spinning: bool = false
 
 @onready var _title: Label = %Title
 @onready var _subtitle: Label = %Subtitle
@@ -93,8 +95,10 @@ func _process(delta: float) -> void:
 		if _result_left <= 0.0:
 			_finish_bet()
 			return
-	_refresh()
-	if _phase != Phase.RESOLVING and not is_spinning():
+	var spinning := is_spinning()
+	if spinning != _was_spinning:
+		_refresh()
+	if _phase != Phase.RESOLVING and not spinning:
 		set_process(false)
 
 
@@ -266,6 +270,7 @@ func _add_card(option: LevelUpOption) -> LevelUpCard:
 
 func _refresh() -> void:
 	var spinning := is_spinning()
+	_was_spinning = spinning
 	_reroll.visible = _phase == Phase.CHOOSING
 	_reroll.disabled = spinning or not _can_reroll
 	_skip.visible = _skip_ban_shown and _phase == Phase.CHOOSING

@@ -20,9 +20,9 @@ extends Resource
 ## sola 1 por minuto (se la suma el director de oleadas) y con objetos o runas: más riesgo, más
 ## recompensa. Las curvas de [WaveData] van según ella.
 @export_range(0.0, 100.0, 0.1, "or_greater") var difficulty: float = 0.0
-## Probabilidad de botín: la de que un enemigo normal suelte un extra (un power-up; más adelante,
-## cofres). Élites y rompibles la multiplican ([member EliteData.drop_chance_multiplier]). Muy baja de
-## serie; la suben objetos y runas.
+## Probabilidad de botín: la de que un enemigo normal suelte un extra (un power-up). Élites y
+## rompibles la multiplican ([member EliteData.drop_chance_multiplier]). Muy baja de serie; la suben
+## objetos y runas.
 @export_range(0.0, 100.0, 0.01, "suffix:%") var drop_chance: float = 0.0
 
 @export_group("slots")

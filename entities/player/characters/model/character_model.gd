@@ -2,8 +2,8 @@ class_name CharacterModel
 extends Node3D
 ## Modelo de un personaje: el cuerpo toma su color y lleva sus piezas
 ## ([member CharacterData.attachments]) en sus puntos de anclaje (manos, cabeza…). Lo usan el
-## jugador, los pedestales y, más adelante, la selección de personaje. Sin personaje, se queda con
-## su color de serie y sin piezas.
+## jugador, los pedestales y la selección de partida (en silueta, si aún es secreto). Sin personaje,
+## se queda con su color de serie y sin piezas.
 
 ## Partes que toman el color del personaje (el cuerpo y las manos).
 @export var tinted: Array[GeometryInstance3D] = []

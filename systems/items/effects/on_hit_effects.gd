@@ -4,6 +4,10 @@ extends Node3D
 ## tira la probabilidad de cada uno según las copias que lleve. Lleva la cuenta de los venenos y los
 ## fríos activos y dibuja los rayos. El daño de un efecto no dispara más efectos.
 
+## Al buscar el siguiente enemigo del rayo, cuántos candidatos más que los ya golpeados (que no
+## cuentan) se piden.
+const SPARE_CANDIDATES := 8
+
 ## Los objetos del jugador.
 @export var items: PassiveInventory
 ## Capas de las hurtbox a las que puede saltar un rayo.
@@ -171,7 +175,7 @@ func _tick_slows(delta: float) -> void:
 
 
 func _nearest_unhit(space: PhysicsDirectSpaceState3D, origin: Vector3, reach: float, hit_healths: Array[HealthComponent]) -> HurtboxComponent:
-	for found: Node3D in _finder.nearest(space, origin, reach, hit_healths.size() + 8):
+	for found: Node3D in _finder.nearest(space, origin, reach, hit_healths.size() + SPARE_CANDIDATES):
 		var hurtbox := found as HurtboxComponent
 		if hurtbox and not hit_healths.has(hurtbox.health) and not hurtbox.health.is_dead():
 			return hurtbox

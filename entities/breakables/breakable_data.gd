@@ -15,7 +15,7 @@ extends Resource
 @export_range(1, 20, 1) var pieces: int = 0
 ## Multiplica la probabilidad de botín del jugador ([code]drop_chance[/code]) para sus extras.
 @export_range(0.0, 100.0, 0.1, "or_greater") var drop_chance_multiplier: float = 0.0
-## De qué tabla salen sus extras (power-ups; más adelante, cofres).
+## De qué tabla salen sus extras (power-ups).
 @export var drop_table: WeightedTable
 ## Hasta qué distancia del rompible caen.
 @export_range(0.0, 5.0, 0.1, "suffix:m") var spread: float = 0.0

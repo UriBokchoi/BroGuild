@@ -27,6 +27,8 @@ extends Node3D
 @export var scatter_on_ready: bool = true
 ## Inclinación máxima del suelo (normal hacia arriba, de 0 a 1).
 @export_range(0.0, 1.0, 0.05) var min_up: float = 0.8
+## Cuánto por encima del suelo mira si hay hueco, para no contar el propio suelo como obstáculo.
+@export_range(0.0, 2.0, 0.01, "suffix:m") var clearance_lift: float = 0.05
 
 ## Azar del reparto. Si no se asigna antes de entrar en el árbol, el flujo de botín de
 ## [code]Rng[/code].
@@ -94,8 +96,7 @@ func _blocked(space: PhysicsDirectSpaceState3D, ground: Vector3) -> bool:
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = sphere
 	query.collision_mask = world_mask
-	# Un poco por encima del suelo, para no contarlo como obstáculo.
-	query.transform = Transform3D(Basis.IDENTITY, ground + Vector3.UP * (clearance + 0.05))
+	query.transform = Transform3D(Basis.IDENTITY, ground + Vector3.UP * (clearance + clearance_lift))
 	return not space.intersect_shape(query, 1).is_empty()
 
 
