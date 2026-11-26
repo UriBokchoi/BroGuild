@@ -1919,3 +1919,12 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - En la partida, el HUD dice los dos: «Nivel 2 · Tier 1 · Verano».
   - Los récords dicen «Brosque · Nivel 2».
 - **Por qué:** lo pidió el diseñador: elegir «tier 2» y ver «Tier 1 · Verano» al empezar confundía.
+
+## 2026-11-26 · Bro-mejoras, secretos y avisos de lo desbloqueado
+- **Decisión:**
+  - La pestaña de mejoras permanentes se llama «Bro-mejoras» y cuesta un 50 % más: 15, 30, 50, 75 y 105 las stats; 30 a 150 el oro y los niveles máximos; 90 y 180 las ranuras; 150, 300 y 600 saltar y vetar.
+  - Lo que aún no se ha desbloqueado de los tipos secretos (personajes, runas y objetos: `secret_while_locked` en `data/content.tres`) sale como «???». Los personajes, en silueta y sin ficha, con lo que hay que hacer para desbloquearlos. Las armas se ven.
+  - Las misiones cumplidas se apuntan como «sin ver». El menú dice cuántas hay y la ventana de Misiones avisa de todo lo desbloqueado, aunque sea más de una cosa, y lo marca «¡Nuevo!» hasta que se cierra.
+  - El Bárbaro lleva pieles: cuello con mechones, capa de piel y cinturón con taparrabos. El Brujo, capa oscura, cuello con ribete rojo y pinchos y un cinturón con gema.
+  - Las filas de las listas de los menús salen de una pieza común (`RowParts`). Los números de la brújula, de la bola roja, de la fila de las Bro-mejoras y de la selección son parámetros. El perfil guarda y lee con funciones comunes.
+- **Por qué:** lo pidió el diseñador, que quiere pulir lo que hay en vez de añadir más. Lo nuevo (mejoras, misiones, tipos secretos) se añade solo con datos.

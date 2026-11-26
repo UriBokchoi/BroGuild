@@ -111,3 +111,17 @@ func test_the_new_characters_have_their_quests() -> void:
 	var bloodlust := QUESTS.quest_for(preload("res://data/runes/bloodlust.tres"))
 	assert_eq(bloodlust.character, preload("res://data/characters/barbarian.tres"))
 	assert_eq(bloodlust.player_level, 50)
+
+
+func test_the_profile_remembers_which_completed_quests_are_unseen() -> void:
+	var profile := PlayerProfile.new()
+	profile.complete_quest(&"hammer")
+	profile.complete_quest(&"axe")
+	assert_true(profile.is_unseen(&"hammer"))
+	var config := ConfigFile.new()
+	profile.write_to(config)
+	var loaded := PlayerProfile.new()
+	loaded.read_from(config)
+	assert_eq(loaded.unseen_quests.size(), 2, "varias a la vez")
+	loaded.mark_quests_seen()
+	assert_false(loaded.is_unseen(&"hammer"))

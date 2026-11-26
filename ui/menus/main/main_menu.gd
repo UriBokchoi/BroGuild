@@ -42,6 +42,8 @@ func _ready() -> void:
 	_wire(%Archive as Button, _archive.open, _archive.closed)
 	_wire(%Upgrades as Button, _upgrades.open, _upgrades.closed)
 	_wire(%Quests as Button, _quests.open, _quests.closed)
+	_quests.closed.connect(refresh_quests_button)
+	refresh_quests_button()
 	_records.run_chosen.connect(_show_run)
 	_run_detail.closed.connect(func() -> void:
 		_menu.visible = true
@@ -62,6 +64,18 @@ func _wire(button: Button, open_panel: Callable, closed: Signal) -> void:
 		_menu.visible = true
 		_right.visible = true
 		button.grab_focus())
+
+
+## «Misiones» dice cuántas se han cumplido sin verlas aún («Misiones (¡2 nuevas!)»).
+func refresh_quests_button() -> void:
+	var unseen := Save.profile.unseen_quests.size() if Save.profile else 0
+	var button := %Quests as Button
+	if unseen == 0:
+		button.text = tr(&"MENU_QUESTS")
+	elif unseen == 1:
+		button.text = tr(&"MENU_QUESTS_NEW_ONE")
+	else:
+		button.text = tr(&"MENU_QUESTS_NEW") % unseen
 
 
 ## Abre el detalle de [param record] en su ventana, en lugar de la lista y los récords.

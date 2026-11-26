@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_fur"]
+albedo_color = Color(0.42, 0.28, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_fur_light"]
+albedo_color = Color(0.72, 0.58, 0.4, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_strap"]
+albedo_color = Color(0.25, 0.15, 0.08, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="Mesh_collar"]
+material = SubResource("Mat_fur")
+inner_radius = 0.3
+outer_radius = 0.6
+rings = 16
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="Mesh_tuft"]
+material = SubResource("Mat_fur_light")
+radius = 0.16
+height = 0.24
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Mesh_cape"]
+material = SubResource("Mat_fur")
+radius = 0.45
+height = 0.9
+radial_segments = 12
+rings = 6
+
+[sub_resource type="TorusMesh" id="Mesh_belt"]
+material = SubResource("Mat_strap")
+inner_radius = 0.38
+outer_radius = 0.46
+rings = 20
+ring_segments = 6
+
+[sub_resource type="BoxMesh" id="Mesh_loincloth"]
+material = SubResource("Mat_fur")
+size = Vector3(0.36, 0.34, 0.06)
+
+[node name="BarbarianFurs" type="Node3D"]
+
+[node name="Collar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.55, 0, 0, 0, 1, 0, -0.42, 0)
+mesh = SubResource("Mesh_collar")
+
+[node name="TuftLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, -0.36, 0.05)
+mesh = SubResource("Mesh_tuft")
+
+[node name="TuftRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -0.36, 0.05)
+mesh = SubResource("Mesh_tuft")
+
+[node name="TuftBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, 0.4)
+mesh = SubResource("Mesh_tuft")
+
+[node name="Cape" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.85, 0, 0, 0, 0.95, 0, 0, 0, 0.22, 0, -0.85, 0.36)
+mesh = SubResource("Mesh_cape")
+
+[node name="Belt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.08, 0)
+mesh = SubResource("Mesh_belt")
+
+[node name="Loincloth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.28, -0.4)
+mesh = SubResource("Mesh_loincloth")

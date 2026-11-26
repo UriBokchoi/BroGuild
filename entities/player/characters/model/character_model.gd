@@ -40,6 +40,12 @@ func dress(data: CharacterData) -> void:
 		_attach(attachment)
 
 
+## Sin piezas y todo de [param color]: la silueta de un personaje que aún es secreto.
+func show_silhouette(color: Color) -> void:
+	dress(null)
+	_skin.albedo_color = color
+
+
 ## Color del cuerpo.
 func get_color() -> Color:
 	return _skin.albedo_color

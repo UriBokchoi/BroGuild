@@ -24,6 +24,9 @@ enum Phase { AIM, LOCKED, RECOVERY }
 @export_range(0.1, 1.0, 0.05) var crouch: float = 0.75
 ## Qué tamaño tiene la bola al empezar a cargar (parte de su radio).
 @export_range(0.0, 1.0, 0.05) var start_size: float = 0.2
+## Cuánto pesa cada tick nuevo al estimar cómo se mueve el objetivo (1: solo el último; menos, más
+## suave).
+@export_range(0.05, 1.0, 0.05) var velocity_smoothing: float = 0.5
 ## La explosión: su radio es el de la bola.
 @export var shockwave: Shockwave
 ## Aro en el suelo que marca hasta dónde llega (un plano de 2 × 2).
@@ -105,7 +108,7 @@ func _aim_point(target: Vector3) -> Vector3:
 ## Lo que se mueve el objetivo (suavizado), de un tick al siguiente.
 func _track(delta: float, target: Vector3) -> void:
 	if _has_last and delta > 0.0:
-		_target_velocity = _target_velocity.lerp((target - _last_target) / delta, 0.5)
+		_target_velocity = _target_velocity.lerp((target - _last_target) / delta, velocity_smoothing)
 	_last_target = target
 	_has_last = true
 

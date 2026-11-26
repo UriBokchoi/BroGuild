@@ -63,3 +63,16 @@ func test_choosing_a_run_opens_its_detail_apart() -> void:
 	detail.close()
 	assert_true((_menu.get_node(^"%Menu") as Control).visible)
 	assert_true((_menu.get_node(^"%Right") as Control).visible)
+
+
+func test_quests_say_how_many_are_new() -> void:
+	var saved := Save.profile
+	Save.profile = PlayerProfile.new()
+	Save.profile.complete_quest(&"hammer")
+	Save.profile.complete_quest(&"axe")
+	_menu.refresh_quests_button()
+	assert_eq((_menu.get_node(^"%Quests") as Button).text, tr(&"MENU_QUESTS_NEW") % 2)
+	Save.profile.mark_quests_seen()
+	_menu.refresh_quests_button()
+	assert_eq((_menu.get_node(^"%Quests") as Button).text, tr(&"MENU_QUESTS"))
+	Save.profile = saved

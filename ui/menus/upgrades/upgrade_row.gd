@@ -1,14 +1,11 @@
 class_name UpgradeRow
 extends PanelContainer
-## Una mejora permanente en la pestaña «Mejoras»: icono, nombre y lo que hace, su nivel («Nivel 2/5»),
-## lo que suma ahora y con el siguiente («+2 % → +3 %») y el botón de comprar con su precio. Avisa al
-## pulsarlo (buy_pressed); comprar lo hace el panel.
+## Una mejora permanente en la pestaña «Bro-mejoras»: icono, nombre y lo que hace, su nivel
+## («Nivel 2/5»), lo que suma ahora y con el siguiente («+2 % → +3 %») y el botón de comprar con su
+## precio. Avisa al pulsarlo (buy_pressed); comprar lo hace el panel.
 
 ## Se pulsó «Comprar».
 signal buy_pressed(upgrade: MetaUpgradeData)
-
-## Lado del icono.
-const ICON_SIZE := 44.0
 
 var upgrade: MetaUpgradeData
 
@@ -17,35 +14,30 @@ var _value: Label
 var _buy: Button
 
 
-func _init(data: MetaUpgradeData, alternate: bool) -> void:
+## [param data] en una fila (con el fondo alterno si [param alternate]), con su icono de
+## [param icon_size] de lado y el botón de comprar de [param buy_width] de ancho.
+func _init(data: MetaUpgradeData, alternate: bool, icon_size: float, buy_width: float) -> void:
 	upgrade = data
 	theme_type_variation = &"StatRowAlt" if alternate else &"StatRow"
 	var layout := HBoxContainer.new()
 	layout.theme_type_variation = &"CardRow"
 	add_child(layout)
-	var icon := TextureRect.new()
-	icon.texture = data.icon
-	icon.custom_minimum_size = Vector2.ONE * ICON_SIZE
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	layout.add_child(icon)
+	layout.add_child(RowParts.icon(data.icon, icon_size))
 	var text := VBoxContainer.new()
 	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	layout.add_child(text)
-	text.add_child(_label(data.name_key, &"StatNameLabel"))
-	var description := _label(data.description_key, &"StatBaseLabel")
-	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text.add_child(description)
-	_level = _label(&"", &"StatBaseLabel")
+	text.add_child(RowParts.label(data.name_key, &"StatNameLabel"))
+	text.add_child(RowParts.label(data.description_key, &"StatBaseLabel", true))
+	_level = RowParts.label("", &"StatBaseLabel")
 	text.add_child(_level)
-	_value = _label(&"", &"StatValueLabel")
+	_value = RowParts.label("", &"StatValueLabel")
 	_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_value.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	layout.add_child(_value)
 	_buy = Button.new()
 	_buy.theme_type_variation = &"SmallButton"
 	_buy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_buy.custom_minimum_size.x = 150.0
+	_buy.custom_minimum_size.x = buy_width
 	_buy.pressed.connect(func() -> void: buy_pressed.emit(upgrade))
 	layout.add_child(_buy)
 
@@ -73,10 +65,3 @@ func get_buy_button() -> Button:
 ## Lo que suma ahora y con el siguiente, como se ve.
 func get_value_text() -> String:
 	return _value.text
-
-
-func _label(key: StringName, variation: StringName) -> Label:
-	var label := Label.new()
-	label.text = key
-	label.theme_type_variation = variation
-	return label

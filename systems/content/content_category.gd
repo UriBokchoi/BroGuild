@@ -15,6 +15,9 @@ extends Resource
 @export var shown_stats: Array[StringName] = []
 ## Lo que hay, en el orden en que sale.
 @export var entries: Array[Resource] = []
+## Lo que de este tipo aún no se ha desbloqueado con misiones sale como «???», sin icono ni ficha
+## (personajes, runas, objetos). Si no, se ve aunque esté bloqueado (las armas).
+@export var secret_while_locked: bool = false
 
 
 ## ¿Está [param entry] entre las suyas?

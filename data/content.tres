@@ -63,6 +63,7 @@
 [sub_resource type="Resource" id="Category_characters"]
 script = ExtResource("2_category")
 id = &"characters"
+secret_while_locked = true
 name_key = &"ARCHIVE_CATEGORY_CHARACTERS"
 hint_key = &"ARCHIVE_HINT_CHARACTERS"
 entries = Array[Resource]([ExtResource("10_warrior"), ExtResource("11_mage"), ExtResource("12_rogue"), ExtResource("12a_paladin"), ExtResource("12b_barbarian"), ExtResource("12c_warlock")])
@@ -78,6 +79,7 @@ entries = Array[Resource]([ExtResource("13_sword"), ExtResource("14_staff"), Ext
 [sub_resource type="Resource" id="Category_runes"]
 script = ExtResource("2_category")
 id = &"runes"
+secret_while_locked = true
 name_key = &"ARCHIVE_CATEGORY_RUNES"
 hint_key = &"ARCHIVE_HINT_RUNES"
 entries = Array[Resource]([ExtResource("16_strength"), ExtResource("17_amplitude"), ExtResource("18_haste"), ExtResource("19_vigor"), ExtResource("20_multiplicity"), ExtResource("50_bloodlust"), ExtResource("51_keen_eye")])
@@ -85,6 +87,7 @@ entries = Array[Resource]([ExtResource("16_strength"), ExtResource("17_amplitude
 [sub_resource type="Resource" id="Category_items"]
 script = ExtResource("2_category")
 id = &"items"
+secret_while_locked = true
 name_key = &"ARCHIVE_CATEGORY_ITEMS"
 hint_key = &"ARCHIVE_HINT_ITEMS"
 entries = Array[Resource]([ExtResource("21_cold_pizza"), ExtResource("22_fanny_pack"), ExtResource("23_game_controller"), ExtResource("24_horseshoe"), ExtResource("25_mead"), ExtResource("26_protein_shake"), ExtResource("27_rye_bread"), ExtResource("28_backwards_cap"), ExtResource("29_bluetooth_speaker"), ExtResource("30_scratch_card"), ExtResource("31_socks_and_sandals"), ExtResource("32_torch"), ExtResource("33_travel_cloak"), ExtResource("43a_flaming_sneakers"), ExtResource("43b_air_horn"), ExtResource("34_body_oil"), ExtResource("35_lifting_belt"), ExtResource("36_pocket_crossbow"), ExtResource("37_sunglasses"), ExtResource("43c_championship_belt"), ExtResource("43d_cold_spray"), ExtResource("43e_expired_preworkout"), ExtResource("43f_frayed_cable"), ExtResource("38_brass_grail"), ExtResource("39_gold_chain"), ExtResource("40_golden_dumbbell"), ExtResource("41_shady_shake"), ExtResource("42_bro_crown"), ExtResource("43_excalibro")])

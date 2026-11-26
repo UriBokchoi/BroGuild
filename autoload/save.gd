@@ -206,6 +206,16 @@ func complete_quests(catalog: QuestCatalog, record: RunRecord) -> Array[QuestDat
 	return met
 
 
+## Las misiones cumplidas ya se han visto (se abrió la ventana de misiones); lo guarda si había alguna.
+func mark_quests_seen() -> void:
+	if profile == null:
+		load_profile()
+	if profile.unseen_quests.is_empty():
+		return
+	profile.mark_quests_seen()
+	save_profile()
+
+
 ## Guarda el perfil en [member profile_path].
 func save_profile() -> Error:
 	var config := ConfigFile.new()

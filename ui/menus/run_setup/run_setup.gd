@@ -16,6 +16,11 @@ signal back_requested
 @export var characters: Array[CharacterData] = []
 ## Misiones: los personajes que da una aún sin cumplir salen sin poder elegirse (dicen cuál).
 @export var quests: QuestCatalog
+## Los tipos de contenido: si un personaje bloqueado se oculta («???», en silueta y sin ficha).
+@export var content: ContentCatalog
+## Color de la silueta de un personaje oculto y de su nombre («???»).
+@export var silhouette_color: Color = Color(0.08, 0.08, 0.1)
+@export var secret_name_color: Color = Color(0.55, 0.55, 0.6)
 ## Niveles, en orden.
 @export var levels: Array[LevelData] = []
 ## Modelo del personaje que se mira.
@@ -72,18 +77,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Muestra a [param character]: su modelo y su ficha.
+## Muestra a [param character]: su modelo y su ficha. Si aún es secreto ([method is_secret]), en
+## silueta, como «???» y con lo que hay que hacer para desbloquearlo.
 func show_character(character: CharacterData) -> void:
 	if character == null or _chosen:
 		return
 	_shown = character
+	for child: Node in _stats.get_children():
+		_stats.remove_child(child)
+		child.queue_free()
+	(%Choose as Button).disabled = is_locked(character)
+	if is_secret(character):
+		_show_secret(character)
+		return
 	model.dress(character)
 	_name.text = character.name_key
 	_name.add_theme_color_override(&"font_color", character.color)
 	_description.text = character.description_key
-	for child: Node in _stats.get_children():
-		_stats.remove_child(child)
-		child.queue_free()
 	for modifier: StatModifier in character.stat_modifiers:
 		_stats.add_child(_line(ModifierFormat.describe(modifier), &"StatModifiedLabel"))
 	var weapon := character.starting_weapon
@@ -91,7 +101,24 @@ func show_character(character: CharacterData) -> void:
 	_weapon_name.text = weapon.name_key if weapon else &""
 	_passive_name.text = character.passive_name_key
 	_passive_description.text = character.passive_description_key
-	(%Choose as Button).disabled = is_locked(character)
+
+
+## ¿Está bloqueado y su tipo se oculta mientras lo esté (los personajes)?
+func is_secret(character: CharacterData) -> bool:
+	return is_locked(character) and content != null and content.is_secret(character)
+
+
+func _show_secret(character: CharacterData) -> void:
+	model.show_silhouette(silhouette_color)
+	var secret := tr(&"QUESTS_SECRET")
+	_name.text = secret
+	_name.add_theme_color_override(&"font_color", secret_name_color)
+	var quest := quests.quest_for(character)
+	_description.text = tr(&"CHARACTER_UNLOCK_HINT") % tr(quest.description_key) if quest else secret
+	_weapon_icon.texture = null
+	_weapon_name.text = secret
+	_passive_name.text = secret
+	_passive_description.text = ""
 
 
 ## Elige a [param character]: la ficha se cambia por la lista de niveles, sin ninguno marcado. Si
@@ -190,7 +217,7 @@ func _character_button(character: CharacterData) -> Button:
 	button.pressed.connect(choose.bind(character))
 	if is_locked(character):
 		button.disabled = true
-		button.text = tr(&"CHARACTER_LOCKED") % tr(character.name_key)
+		button.text = tr(&"CHARACTER_LOCKED") if is_secret(character) else tr(character.name_key)
 		button.tooltip_text = tr(quests.quest_for(character).description_key)
 	return button
 

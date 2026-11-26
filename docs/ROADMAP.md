@@ -239,6 +239,13 @@ De fácil a difícil.
 - [x] Bro-monedas plateadas que saltan de élites, jefes y minibosses y vuelan como el oro; su contador, encima del oro
 - [x] En la selección, «Nivel 1, 2 y 3» (el 2 juega los tiers 1 y 2); en la partida, «Nivel 2 · Tier 1 · Verano»
 
+## Pulido (4) (2026-11-26)
+- [x] «Mejoras» pasa a «Bro-mejoras», más caras
+- [x] Pieles para el Bárbaro y capa con cuello para el Brujo
+- [x] Aviso de lo desbloqueado en Misiones (y en el botón del menú), aunque sean varias cosas
+- [x] Lo bloqueado, oculto como «???» (personajes, runas y objetos; las armas se ven), también en la selección
+- [x] Repaso del código: piezas comunes de las filas, parámetros en vez de números sueltos
+
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)
 - Raíles/ziplines y plataformas de salto

@@ -18,6 +18,12 @@ func find(category_id: StringName, entry_id: StringName) -> Resource:
 	return null
 
 
+## ¿Se oculta [param entry] («???») mientras esté bloqueado? (Lo dice su tipo; si no tiene, no.)
+func is_secret(entry: Resource) -> bool:
+	var category := category_of(entry)
+	return category != null and category.secret_while_locked
+
+
 ## El tipo de [param entry] (el primero que la tiene), o [code]null[/code] si no está.
 func category_of(entry: Resource) -> ContentCategory:
 	for category: ContentCategory in categories:

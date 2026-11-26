@@ -5,12 +5,17 @@ LANGUAGE_NAME,Español,English
 MENU_PLAY,Jugar,Play
 MENU_OPTIONS,Opciones,Options
 MENU_ARCHIVE,Archivo,Archive
-MENU_UPGRADES,Mejoras,Upgrades
+MENU_UPGRADES,Bro-mejoras,Bro upgrades
 MENU_QUESTS,Misiones,Quests
+MENU_QUESTS_NEW,Misiones (¡%d nuevas!),Quests (%d new!)
+MENU_QUESTS_NEW_ONE,Misiones (¡1 nueva!),Quests (1 new!)
 QUESTS_TITLE,Misiones,Quests
 QUESTS_DONE,Hecha,Done
 QUESTS_PENDING,Pendiente,Pending
 QUESTS_AND,y,and
+QUESTS_SECRET,???,???
+QUESTS_NEW,¡Nuevo! · %s,New! · %s
+QUESTS_UNLOCKED_NOTICE,¡Desbloqueado: %s!,Unlocked: %s!
 QUESTS_TAB_PENDING,Pendientes (%d),Pending (%d)
 QUESTS_TAB_DONE,Completadas (%d),Completed (%d)
 QUESTS_DONE_AT,Completada el %s,Completed on %s
@@ -23,8 +28,9 @@ QUEST_PALADIN_DESC,Sube el martillo a nivel 10 y gana una partida.,Get the hamme
 QUEST_BARBARIAN_DESC,Sube el hacha a nivel 10 y gana una partida.,Get the axe to level 10 and win a run.
 QUEST_BLOODLUST_DESC,Llega a nivel 50 con el Bárbaro.,Reach level 50 as the Barbarian.
 QUEST_KEEN_EYE_DESC,Derrota a 2500 enemigos en una sola partida.,Defeat 2500 enemies in a single run.
-CHARACTER_LOCKED,Bloqueado: %s,Locked: %s
-UPGRADES_TITLE,Mejoras,Upgrades
+CHARACTER_LOCKED,???,???
+CHARACTER_UNLOCK_HINT,Para desbloquearlo: %s,To unlock it: %s
+UPGRADES_TITLE,Bro-mejoras,Bro upgrades
 UPGRADES_LEVEL,Nivel %d/%d,Level %d/%d
 UPGRADES_BUY,Comprar (%d),Buy (%d)
 UPGRADES_MAXED,Al máximo,Maxed
