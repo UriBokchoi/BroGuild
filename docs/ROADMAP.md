@@ -191,7 +191,7 @@ Lo que pidió el diseñador antes de seguir con niveles nuevos, de fácil a dif�
 - [x] Rendimiento en el invierno: unos 300 FPS con 180 enemigos, como el otoño
 - [x] Sonidos propios del heraldo y del sello de un pacto (Mr. Brolympia usa el de los jefes)
 - [ ] Plantilla de exportación ligera (cuando estén Python y SCons)
-- Pendiente de diseño: los logros y la música
+- Pendiente de diseño: la música (los logros ya son las misiones)
 
 ## Pedidos tras probar (2) (2026-11-25)
 De fácil a difícil, como pidió el diseñador.
