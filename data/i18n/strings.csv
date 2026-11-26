@@ -56,15 +56,16 @@ MENU_ACHIEVEMENTS,Logros (WIP),Achievements (WIP)
 MENU_QUIT,Abandonar,Quit game
 LEVEL_BROSQUE_NAME,El Brosque,The Brorest
 LEVEL_BROSQUE_GOAL,Objetivo: vence al Ent-renador.,Goal: defeat the Ent Trainer.
-TIER_SHORT,Tier %d,Tier %d
-TIER_LOCKED,Supera el tier %d para abrirlo,Clear tier %d to unlock it
-TIER_STRENGTH,Enemigos un %d %% más fuertes (vida y daño; también sueltan más).,Enemies %d%% stronger (health and damage; they also drop more).
+TIER_SHORT,Nivel %d,Level %d
+TIER_LOCKED,Supera el nivel %d para abrirlo,Clear level %d to unlock it
+TIER_STRENGTH,Tier %d: enemigos un %d %% más fuertes.,Tier %d: enemies %d%% stronger.
+STAGE_LABEL,Nivel %d · %s,Level %d · %s
 BROSQUE_TIER_1,Tier 1 · Verano,Tier 1 · Summer
 BROSQUE_TIER_2,Tier 2 · Otoño,Tier 2 · Autumn
 BROSQUE_TIER_3,Tier 3 · Invierno,Tier 3 · Winter
-BROSQUE_TIER_1_GOAL,"Objetivo: vence al Ent-renador y cruza su portal. Supéralo para abrir el tier 2.","Goal: defeat the Ent Trainer and go through his portal. Clear it to unlock tier 2."
-BROSQUE_TIER_2_GOAL,"Objetivo: pasa el tier 1 y vence al Ent-renador en el Brosque de otoño, más grande y más duro. Supéralo para abrir el tier 3.","Goal: get through tier 1 and defeat the Ent Trainer in the autumn Brorest, bigger and tougher. Clear it to unlock tier 3."
-BROSQUE_TIER_3_GOAL,"Objetivo: pasa los tiers 1 y 2, vence al Ent-renador en el invierno y, tras su portal, a Mr. Brolympia, el jefe final.","Goal: get through tiers 1 and 2, defeat the Ent Trainer in winter and, past his portal, Mr. Brolympia, the final boss."
+BROSQUE_TIER_1_GOAL,"Un tier: el Brosque en verano. Objetivo: vence al Ent-renador y cruza su portal. Supéralo para abrir el nivel 2.","One tier: the Brorest in summer. Goal: defeat the Ent Trainer and go through his portal. Clear it to unlock level 2."
+BROSQUE_TIER_2_GOAL,"Dos tiers seguidos: el tier 1 (verano) y el tier 2 (otoño, más grande y más duro), con el Ent-renador al final de cada uno. Objetivo: vencerlo en los dos. Supéralo para abrir el nivel 3.","Two tiers in a row: tier 1 (summer) and tier 2 (autumn, bigger and tougher), with the Ent Trainer at the end of each. Goal: beat him in both. Clear it to unlock level 3."
+BROSQUE_TIER_3_GOAL,"Tres tiers seguidos: verano, otoño e invierno, con el Ent-renador al final de cada uno, y tras el último portal, Mr. Brolympia, el jefe final. Objetivo: vencerlo.","Three tiers in a row: summer, autumn and winter, with the Ent Trainer at the end of each, and past the last portal, Mr. Brolympia, the final boss. Goal: beat him."
 LEVEL_BROSQUE_LORE,"Un bosque viejísimo convertido en gimnasio al aire libre: pesas de piedra entre los robles, bancos de tronco y una taberna para recuperar fuerzas. Lo lleva el Ent-renador, un árbol centenario que nunca se salta el día de pierna y entrena a sus Bro-tes a golpe de silbato. Junta tres tarjetas de socio y llámalo… si te ves con fuerzas.","An ancient forest turned into an open-air gym: stone weights among the oaks, log benches and a tavern to get your strength back. It is run by the Ent Trainer, a centuries-old tree who never skips leg day and drills his Bro-saplings with a whistle. Collect three membership cards and call him out… if you feel strong enough."
 LEVEL_WIZARD_TOWER_NAME,La Torre del Mago,The Wizard's Tower
 LEVEL_DUNGEON_NAME,La Mazmorra,The Dungeon
@@ -525,7 +526,7 @@ RECORDS_DATE,Fecha,Date
 RECORDS_DATE_VALUE,%02d/%02d/%d %02d:%02d,%02d/%02d/%d %02d:%02d
 RECORDS_PACTS,Pactos,Pacts
 RECORDS_NO_BUILD,"Esta partida es de antes de que se guardara la build.","This run is from before builds were saved."
-RECORDS_LEVEL_TIER,%s · T%d,%s · T%d
+RECORDS_LEVEL_TIER,%s · Nivel %d,%s · Level %d
 RECORDS_RESULT,Resultado,Result
 RECORDS_WON,Victoria,Victory
 RECORDS_LOST,Derrota,Defeat

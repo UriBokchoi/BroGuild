@@ -142,8 +142,14 @@ func select_tier(tier: int) -> void:
 	var stage := _selected.tiers[tier - 1]
 	_level_goal.text = stage.goal_key
 	_level_goal.visible = not stage.goal_key.is_empty()
-	_level_strength.text = tr(&"TIER_STRENGTH") % stage.strength_percent()
-	_level_strength.visible = stage.strength_percent() > 0
+	# Lo que se endurece cada tier que se juega (el nivel 2 juega los tiers 1 y 2).
+	var lines := PackedStringArray()
+	for index: int in tier:
+		var played := _selected.tiers[index]
+		if played.strength_percent() > 0:
+			lines.append(tr(&"TIER_STRENGTH") % [index + 1, played.strength_percent()])
+	_level_strength.text = "\n".join(lines)
+	_level_strength.visible = not lines.is_empty()
 
 
 ## Tier marcado.

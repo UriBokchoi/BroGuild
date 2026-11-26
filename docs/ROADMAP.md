@@ -236,6 +236,8 @@ De fácil a difícil.
 - [x] En la taberna, un cofre que se abre con 1500 enemigos derrotados en el tier 1 y deja elegir entre 3 objetos (azules o mejores); cuenta los de cada tier
 - [x] El burpee de los jefes, cambiado: una bola roja que se carga donde va el jugador y da tiempo a esquivarla
 - [x] Personajes nuevos (ver arriba), con la pasiva del Bárbaro: la primera vez que iba a morir se queda a 1 de vida 10 s sin poder morir, rojo de rabia y con +30 % en sus stats
+- [x] Bro-monedas plateadas que saltan de élites, jefes y minibosses y vuelan como el oro; su contador, encima del oro
+- [x] En la selección, «Nivel 1, 2 y 3» (el 2 juega los tiers 1 y 2); en la partida, «Nivel 2 · Tier 1 · Verano»
 
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)

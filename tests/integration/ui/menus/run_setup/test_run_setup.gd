@@ -128,7 +128,8 @@ func test_a_level_with_tiers_only_lets_you_choose_the_open_ones() -> void:
 	assert_eq((_setup.get_node(^"%LevelGoal") as Label).text, String(BROSQUE.tiers[1].goal_key), "su objetivo")
 	var strength := _setup.get_node(^"%LevelStrength") as Label
 	assert_true(strength.visible, "dice cuánto más fuertes son")
-	assert_true(strength.text.contains("20"), "un 20 %")
+	assert_true(strength.text.contains("20"), "el tier 2, un 20 %")
+	assert_eq(strength.text.count("\n"), 0, "el nivel 2 solo endurece su tier 2")
 	_setup.play(BROSQUE)
 	assert_eq(_played, [[ROGUE, BROSQUE, 2]])
 	Save.progress = saved

@@ -1,7 +1,8 @@
 class_name StageLabel
 extends Label
-## La fase en juego en un nivel con tiers («Tier 2 · Otoño»), pequeña bajo la dificultad. Se entera
-## por EventBus.stage_started; en un nivel sin tiers no sale.
+## La fase en juego en un nivel con tiers, con el nivel elegido delante («Nivel 2 · Tier 1 · Verano»:
+## el nivel 2 empieza por el tier 1), pequeña bajo la dificultad. Se entera por EventBus.stage_started;
+## en un nivel sin tiers no sale.
 
 
 func _enter_tree() -> void:
@@ -14,5 +15,5 @@ func _ready() -> void:
 
 
 func _on_stage_started(name_key: StringName, _index: int, _count: int) -> void:
-	text = name_key
+	text = tr(&"STAGE_LABEL") % [maxi(RunState.tier, 1), tr(name_key)]
 	visible = true

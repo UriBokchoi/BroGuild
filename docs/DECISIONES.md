@@ -1912,3 +1912,10 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - El HUD las cuenta encima del oro, en plata.
   - El icono de la bro-moneda (pestaña «Mejoras») también es plateado.
 - **Por qué:** lo pidió el diseñador. Que las suelte el propio enemigo hace que se vean salir de él.
+
+## 2026-11-26 · En el menú, «Nivel»; dentro, «tier»
+- **Decisión:**
+  - En la selección de nivel, los tiers se llaman «Nivel 1, 2 y 3». Elegir el nivel 2 es jugar los tiers 1 y 2 seguidos; los objetivos lo explican («Dos tiers seguidos: …») y la fuerza se dice por tier.
+  - En la partida, el HUD dice los dos: «Nivel 2 · Tier 1 · Verano».
+  - Los récords dicen «Brosque · Nivel 2».
+- **Por qué:** lo pidió el diseñador: elegir «tier 2» y ver «Tier 1 · Verano» al empezar confundía.

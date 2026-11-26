@@ -141,7 +141,7 @@ func _category(category_id: StringName) -> ContentCategory:
 	return null
 
 
-## El mapa de [param record] y, si tiene, su tier («Brosque · T2»).
+## El mapa de [param record] y, si tiene, el nivel elegido («Brosque · Nivel 2»).
 func _level_text(record: RunRecord) -> String:
 	if record.level_name_key.is_empty():
 		return UNKNOWN
