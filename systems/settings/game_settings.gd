@@ -2,7 +2,7 @@ class_name GameSettings
 extends RefCounted
 ## Las opciones del jugador: idioma, volumen, pantalla completa, tamaño de ventana, VSync, límite de
 ## FPS, temblor de pantalla, sensibilidad del ratón, invertir el eje vertical, las teclas cambiadas y
-## la interfaz (su estilo, dónde sale el aviso de interactuar y los perfiles del editor, [UiProfiles]).
+## la interfaz (dónde sale el aviso de interactuar y los perfiles del editor, [UiProfiles]).
 ## Se guardan en un ConfigFile y se aplican al motor (la sensibilidad la lee la cámara); Save las
 ## carga al arrancar.
 
@@ -38,8 +38,6 @@ var invert_y: bool = false
 var bindings: Dictionary[StringName, String] = {}
 ## Si el aviso de «interactuar» flota encima de la cosa (si no, abajo).
 var prompt_above: bool = true
-## Estilo de la interfaz ([member UiStyleData.id]).
-var ui_style: StringName = &""
 ## Los perfiles del editor de interfaz (tamaño, opacidad y si se ve cada parte).
 var ui: UiProfiles = UiProfiles.new()
 
@@ -55,7 +53,6 @@ static func create(data: SettingsData) -> GameSettings:
 	settings.screen_shake = data.default_screen_shake
 	settings.mouse_sensitivity = data.default_mouse_sensitivity
 	settings.prompt_above = data.default_prompt_above
-	settings.ui_style = data.default_ui_style
 	return settings
 
 
@@ -95,9 +92,6 @@ func read_from(config: ConfigFile) -> void:
 	var saved_prompt_above: Variant = config.get_value(SECTION_INTERFACE, "prompt_above", prompt_above)
 	if saved_prompt_above is bool:
 		prompt_above = saved_prompt_above
-	var saved_style: Variant = config.get_value(SECTION_INTERFACE, "style", String(ui_style))
-	if saved_style is String and not (saved_style as String).is_empty():
-		ui_style = StringName(saved_style as String)
 	ui.read_from(config)
 	if config.has_section(SECTION_BINDINGS):
 		for action: String in config.get_section_keys(SECTION_BINDINGS):
@@ -122,7 +116,6 @@ func write_to(config: ConfigFile) -> void:
 	config.set_value(SECTION_CONTROLS, "invert_y", invert_y)
 	config.set_value(SECTION_GENERAL, "locale", locale)
 	config.set_value(SECTION_INTERFACE, "prompt_above", prompt_above)
-	config.set_value(SECTION_INTERFACE, "style", String(ui_style))
 	ui.write_to(config)
 	for action: StringName in bindings:
 		config.set_value(SECTION_BINDINGS, String(action), bindings[action])
@@ -202,7 +195,6 @@ func copy() -> GameSettings:
 	other.invert_y = invert_y
 	other.bindings = bindings.duplicate()
 	other.prompt_above = prompt_above
-	other.ui_style = ui_style
 	other.ui = ui.copy()
 	return other
 

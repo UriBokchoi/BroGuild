@@ -192,18 +192,6 @@ layout_mode = 2
 theme_type_variation = &"OptionsGrid"
 columns = 2
 
-[node name="UiStyleLabel" type="Label" parent="Content/Scroll/Groups/Interface"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_type_variation = &"StatNameLabel"
-text = "OPTIONS_UI_STYLE"
-
-[node name="UiStyle" type="OptionButton" parent="Content/Scroll/Groups/Interface"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 8
-theme_type_variation = &"SmallButton"
-
 [node name="PromptAboveLabel" type="Label" parent="Content/Scroll/Groups/Interface"]
 layout_mode = 2
 size_flags_horizontal = 3

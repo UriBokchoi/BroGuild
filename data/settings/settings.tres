@@ -1,21 +1,6 @@
 [gd_resource type="Resource" script_class="SettingsData" format=3]
 
 [ext_resource type="Script" path="res://systems/settings/settings_data.gd" id="1_data"]
-[ext_resource type="Script" path="res://systems/settings/ui_style_data.gd" id="2_style"]
-[ext_resource type="Theme" uid="uid://b45d2e3pvavsq" path="res://ui/theme/main_theme.tres" id="3_classic"]
-[ext_resource type="Theme" path="res://ui/theme/modern_theme.tres" id="4_modern"]
-
-[sub_resource type="Resource" id="Style_classic"]
-script = ExtResource("2_style")
-id = &"classic"
-name_key = &"UI_STYLE_CLASSIC"
-theme = ExtResource("3_classic")
-
-[sub_resource type="Resource" id="Style_modern"]
-script = ExtResource("2_style")
-id = &"modern"
-name_key = &"UI_STYLE_MODERN"
-theme = ExtResource("4_modern")
 
 [resource]
 script = ExtResource("1_data")
@@ -31,6 +16,4 @@ leaderboard_size = 10
 default_screen_shake = 1.0
 default_mouse_sensitivity = 1.0
 default_prompt_above = true
-ui_styles = Array[ExtResource("2_style")]([SubResource("Style_classic"), SubResource("Style_modern")])
-default_ui_style = &"classic"
 remappable_actions = Array[StringName]([&"move_forward", &"move_back", &"move_left", &"move_right", &"jump", &"dash", &"slide", &"interact", &"show_stats", &"aim", &"lock_target", &"retry"])

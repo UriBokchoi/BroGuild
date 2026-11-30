@@ -30,7 +30,6 @@ func after_each() -> void:
 	Save.settings_path = _real_path
 	Save.settings.apply_audio()
 	Save.settings.apply_bindings()
-	Save.apply_style()
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
 
@@ -208,19 +207,3 @@ func test_the_interface_editor_changes_the_profile_at_once() -> void:
 	assert_almost_eq(slider.value, 1.0, 0.001, "de serie")
 	(_panel.get_node(^"%UiDeleteProfile") as Button).pressed.emit()
 	assert_eq(Save.settings.ui.current, UiProfiles.DEFAULT)
-
-
-func test_picking_a_style_changes_the_whole_window_at_once() -> void:
-	var picker := _panel.get_node(^"%UiStyle") as OptionButton
-	assert_eq(picker.item_count, DATA.ui_styles.size())
-	var modern := DATA.ui_styles.find(DATA.style_by_id(&"modern"))
-	picker.select(modern)
-	picker.item_selected.emit(modern)
-	assert_eq(Save.settings.ui_style, &"modern")
-	assert_eq(Save.get_style_theme(), DATA.style_by_id(&"modern").theme)
-	assert_eq(_panel.theme, DATA.style_by_id(&"modern").theme, "las interfaces que hay, al momento")
-	var later := Control.new()
-	add_child_autofree(later)
-	assert_eq(later.theme, DATA.style_by_id(&"modern").theme, "y las que vienen después")
-	Save.settings.ui_style = DATA.default_ui_style
-	Save.apply_style()

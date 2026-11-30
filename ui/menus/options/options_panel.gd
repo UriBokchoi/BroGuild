@@ -59,7 +59,6 @@ var _ui_opacity: Dictionary[StringName, HSlider] = {}
 @onready var _invert_y: CheckButton = %InvertY
 @onready var _keys: GridContainer = %Keys
 @onready var _prompt_above: CheckButton = %PromptAbove
-@onready var _ui_style: OptionButton = %UiStyle
 @onready var _ui_profile: OptionButton = %UiProfile
 @onready var _ui_new: Button = %UiNewProfile
 @onready var _ui_delete: Button = %UiDeleteProfile
@@ -91,9 +90,6 @@ func _ready() -> void:
 		func(action: StringName) -> bool: return not data.remappable_actions.has(action)))
 	_reset_keys.pressed.connect(reset_keys)
 	_prompt_above.toggled.connect(_on_prompt_above_toggled)
-	for style: UiStyleData in data.ui_styles:
-		_ui_style.add_item(String(style.name_key))
-	_ui_style.item_selected.connect(_on_ui_style_selected)
 	_build_ui_editor()
 	_ui_profile.item_selected.connect(_on_ui_profile_selected)
 	_ui_new.pressed.connect(_on_ui_new_pressed)
@@ -267,7 +263,6 @@ func _show_settings() -> void:
 	_invert_y.set_pressed_no_signal(Save.settings.invert_y)
 	_show_keys()
 	_prompt_above.set_pressed_no_signal(Save.settings.prompt_above)
-	_ui_style.select(data.ui_styles.find(data.style_by_id(Save.settings.ui_style)))
 	_show_ui()
 	_fullscreen.set_pressed_no_signal(_pending.fullscreen)
 	_vsync.set_pressed_no_signal(_pending.vsync)
@@ -450,13 +445,6 @@ func _on_ui_reset_pressed() -> void:
 
 func _ui_profile_changed() -> void:
 	_show_ui()
-	EventBus.interface_changed.emit()
-
-
-## Cambia el estilo de la interfaz al momento (a toda la ventana).
-func _on_ui_style_selected(index: int) -> void:
-	Save.settings.ui_style = data.ui_styles[index].id
-	Save.apply_style()
 	EventBus.interface_changed.emit()
 
 

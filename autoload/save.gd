@@ -32,8 +32,6 @@ var profile_path: String = "user://profile.cfg"
 var profile: PlayerProfile
 ## Si se usan archivos de prueba (se borran al cerrar).
 var _scratch: bool = false
-## Tema del estilo de interfaz que se usa: lo lleva la raíz de cada interfaz ([method apply_style]).
-var _style_theme: Theme
 
 
 func _ready() -> void:
@@ -42,8 +40,6 @@ func _ready() -> void:
 	settings.apply_audio()
 	settings.apply_display(get_window())
 	settings.apply_bindings()
-	apply_style()
-	get_tree().node_added.connect(_on_node_added)
 	if OS.get_cmdline_user_args().has(NO_SAVE_ARG):
 		use_scratch_files("validate")
 	else:
@@ -80,38 +76,6 @@ func load_settings() -> void:
 	var config := ConfigFile.new()
 	if config.load(settings_path) == OK:
 		settings.read_from(config)
-
-
-## Pone el tema del estilo de interfaz de las opciones a cada interfaz que hay y a las que vengan. Va
-## en la raíz de cada una (un Control sin un Control encima: las de las capas no heredan el de la
-## ventana) y de ahí pasa a lo de dentro. Las que llevan su propio tema (la depuración), no.
-func apply_style() -> void:
-	var style := SETTINGS_DATA.style_by_id(settings.ui_style)
-	_style_theme = style.theme if style else null
-	if not is_inside_tree():
-		return
-	for node: Node in get_tree().root.find_children("*", "Control", true, false):
-		_style(node as Control)
-
-
-## El tema que llevan ahora las interfaces.
-func get_style_theme() -> Theme:
-	return _style_theme
-
-
-func _on_node_added(node: Node) -> void:
-	var control := node as Control
-	if control:
-		_style(control)
-
-
-func _style(control: Control) -> void:
-	if _style_theme == null or control.get_parent() is Control:
-		return
-	if control.theme == null or SETTINGS_DATA.ui_styles.any(
-		func(style: UiStyleData) -> bool: return style.theme == control.theme
-	):
-		control.theme = _style_theme
 
 
 ## Guarda las opciones en [member settings_path].
