@@ -19,6 +19,7 @@
 [ext_resource type="Script" path="res://systems/audio/ambient_sound.gd" id="16_ambient_sound"]
 [ext_resource type="Resource" path="res://data/audio/ambient/brosque_summer.tres" id="17_ambient"]
 [ext_resource type="Script" path="res://ui/widgets/ui_element.gd" id="95_ui_element"]
+[ext_resource type="Script" path="res://ui/widgets/version_label.gd" id="96_version"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 material = ExtResource("12_grass")
@@ -171,6 +172,23 @@ layout_mode = 2
 [node name="Ambient" type="Node" parent="."]
 script = ExtResource("16_ambient_sound")
 data = ExtResource("17_ambient")
+
+[node name="Version" type="Label" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -36.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"StatBaseLabel"
+horizontal_alignment = 2
+script = ExtResource("96_version")
 
 [node name="UiElements" type="Node" parent="UI"]
 

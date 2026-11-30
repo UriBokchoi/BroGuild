@@ -1,0 +1,60 @@
+BRO GUILD — versión 0.6.0 (alfa)
+================================
+
+Un roguelike de hordas en 3D: corres, saltas y esquivas mientras tus armas atacan solas a todo lo
+que se acerca. Matas, subes de nivel, eliges mejoras, te juegas el oro y vences al jefe.
+
+Es una versión de prueba: puede haber fallos y los números aún se están ajustando.
+
+
+CÓMO EMPEZAR
+------------
+1. Descomprime la carpeta entera donde quieras (no abras el juego desde dentro del .zip).
+2. Abre «Bro Guild.exe».
+3. Si Windows dice «Windows protegió su PC», pulsa «Más información» y luego «Ejecutar de todas
+   formas». Sale porque el juego no está firmado, no porque tenga nada raro.
+
+Hace falta Windows 10 u 11 y una tarjeta gráfica de los últimos años.
+
+
+CONTROLES (se pueden cambiar en Opciones → Controles)
+------------------------------------------------------
+  W A S D        moverte
+  Espacio        saltar (doble salto, salto en pared…)
+  Mayús          dash
+  Ctrl           slide (en el aire: caer rápido)
+  E              usar: cofres, tragaperras, pesas, el portal del jefe…
+  Tab            ver tus estadísticas (mantener)
+  Clic derecho   apuntar (mantener)
+  Clic central   fijar al jefe
+  Esc            pausa y opciones
+  R              reintentar (en los resultados)
+
+Al empezar cada partida sale esta ayuda a la derecha de la pantalla.
+
+
+DE QUÉ VA
+---------
+- Elige personaje y nivel. Al principio hay tres personajes; los demás se desbloquean con misiones.
+- Sobrevive: las oleadas crecen con el tiempo. Recoge la experiencia para subir de nivel y elegir
+  mejoras para tus armas y runas.
+- Junta las tres tarjetas de socio del mapa para sacar al jefe, el Ent-renador (o espera al minuto
+  10, que sale solo). Véncelo y cruza su portal con E.
+- «Nivel 2» y «Nivel 3» encadenan los tres tiers del Brosque (verano, otoño e invierno), cada uno
+  más duro; tras el último, el jefe final.
+- Con las bro-monedas (las monedas plateadas) compras mejoras permanentes en el menú.
+
+Aún no están: la Torre del Mago, la Mazmorra y la música.
+
+
+SI ALGO FALLA
+-------------
+Cuéntame qué hacías, qué pasó y la versión (abajo a la derecha del menú). Si puedes, pásame también
+el archivo de registro:
+
+  %APPDATA%\bro_guild\logs\godot.log
+
+(Pega esa ruta en la barra de direcciones del Explorador de archivos.)
+
+Tus partidas y opciones se guardan en %APPDATA%\bro_guild. Si quieres empezar de cero, borra esa
+carpeta.

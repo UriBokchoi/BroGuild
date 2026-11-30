@@ -28,6 +28,7 @@
 [ext_resource type="Script" path="res://ui/hud/compass.gd" id="26_compass"]
 [ext_resource type="Script" path="res://ui/hud/bro_coin_counter.gd" id="27_bro_coins"]
 [ext_resource type="Script" path="res://ui/widgets/ui_element.gd" id="95_ui_element"]
+[ext_resource type="Script" path="res://ui/hud/controls_hint.gd" id="96_controls"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -558,3 +559,25 @@ script = ExtResource("95_ui_element")
 id = &"hud_crosshair"
 target = NodePath("../../Crosshair")
 pivot = Vector2(0.5, 0.5)
+
+[node name="ControlsHint" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -150.0
+offset_right = -24.0
+offset_bottom = 150.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("96_controls")
+
+[node name="Controls" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_controls"
+target = NodePath("../../ControlsHint")
+pivot = Vector2(1, 0.5)

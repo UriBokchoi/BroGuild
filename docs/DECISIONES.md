@@ -2006,3 +2006,10 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Al medir cuánta vida enemiga entra por segundo en cada tier salió un fallo del salto entre tiers: las oleadas de otoño e invierno tenían el codo de la prórroga en la dificultad 10, que con el salto de 3 llegaba en el minuto 7, antes que el jefe (unos 12.000 de vida por segundo en el minuto 9). Ahora sus curvas lo tienen en 13: la prórroga llega en el minuto 10 en los tres tiers.
   - Vida que entra por segundo, minutos 1, 5 y 9: verano 62, 258 y 825; otoño 256, 869 y 1409; invierno 332, 1126 y 1826. Cada tier empieza por encima del inicio del anterior y acaba por encima de su final.
 - **Por qué:** lo pidió el diseñador (pruebas con cada personaje y números equilibrados). El análisis de Megabonk queda para cuando lo diga.
+
+## 2026-11-30 · Versión para compartir
+- **Decisión:**
+  - El juego tiene versión, `application/config/version` (0.6.0), y el menú la dice abajo a la derecha («v0.6.0 · alfa»), para que quien avise de un fallo diga con cuál.
+  - Al empezar cada partida, a la derecha, una ayuda con las teclas principales (las de ahora, si se han cambiado) que se va sola a los 14 s. Se puede ocultar en el editor de interfaz.
+  - `tools/release.sh` exporta Windows en release a `build/` (que git no guarda), añade `LEEME.txt` para quien lo prueba (cómo abrirlo, el aviso de Windows, controles, de qué va y cómo mandar el registro de fallos), comprueba que el juego exportado arranca y hace el `.zip`. El nombre y la versión del `.exe` salen de `project.godot`.
+- **Por qué:** el diseñador quiere compartir esta versión con sus colegas: que sepan jugar sin preguntar y que los fallos lleguen con la versión y el registro.

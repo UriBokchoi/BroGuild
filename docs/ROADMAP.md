@@ -275,6 +275,12 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija
 - [x] Pruebas de dificultad con cada personaje y números equilibrados
 
+## Versión para compartir (2026-11-30)
+- [x] Número de versión (0.6.0, alfa) en el menú principal
+- [x] Ayuda de controles al empezar la partida (se puede ocultar en el editor de interfaz)
+- [x] `LEEME.txt` para quien la prueba (cómo empezar, controles, de qué va, cómo avisar de un fallo)
+- [x] `tools/release.sh`: exporta, comprueba que arranca y hace el `.zip`
+
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)
 - Raíles/ziplines y plataformas de salto
