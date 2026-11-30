@@ -2015,3 +2015,12 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Los botones son gruesos: contorno negro y un borde de abajo que se hunde al pulsarlos (el texto baja con él).
   - Títulos y avisos (el nombre del juego, la victoria, las frases de muerte, la bienvenida, los avisos, el reloj, el premio gordo) van en una letra más gruesa e inclinada.
 - **Por qué:** lo pidió el diseñador: que se vea bien y que tenga personalidad, que no parezca una interfaz de plantilla.
+
+## 2026-11-30 · Más feedback: tragaperras, cofres, Día de paga y modo diablo
+- **Decisión:**
+  - Tragaperras: los rodillos giran estirados; al pararse cada uno, salto, destello y tic. Ganar: destello dorado y monedas que saltan. Premio gordo: además sacudida y confeti. Perder o una maldición: sacudida y destello rojo.
+  - Cofres: la luz hace tic y salta en cada casilla; al final, cuando va lenta, cada paso sacude el panel. Al pararse, destello y chispas del color de la rareza; de legendario para arriba, confeti y sacudida.
+  - Día de paga: arriba, «DÍA DE PAGA ×2,5» con una barra que se vacía; llueven monedas por la pantalla (más a cada nivel) y el borde brilla en dorado. Al subir, saltan monedas y suena una caja registradora, cada vez más aguda.
+  - Modo diablo: «MODO DIABLO» con su barra; el jugador se tiñe de rojo con un borde encendido, le salen cuernos y suelta brasas; el borde de la pantalla late en rojo como un corazón y suben brasas. Suena un gruñido al cogerlo. La bebida avisa de lo que le queda (`power_up_timer`).
+  - Piezas comunes para lo que venga: `UiMotion.shake` y `flash`, `UiBursts` (confeti, monedas y chispas), `TimerMeter` y `PowerUpAura`.
+- **Por qué:** lo pidió el diseñador: le gustó el aviso de lo desbloqueado y quiere que lo demás se sienta igual, sobre todo el Día de paga y el modo diablo.

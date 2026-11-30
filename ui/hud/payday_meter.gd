@@ -1,8 +1,14 @@
 class_name PaydayMeter
-extends Label
-## El Día de paga en el HUD mientras dura: «Día de paga: oro ×3 · 18 s». Da un salto al subir.
+extends TimerMeter
+## El Día de paga en el HUD mientras dura: «DÍA DE PAGA ×3» y su tiempo en la barra. Salta al
+## empezar y cada vez que sube el multiplicador.
+
+## Lo que dice (clave de traducción con un %s: el multiplicador).
+@export var text_key: StringName = &"HUD_PAYDAY"
 
 var _multiplier: float = 0.0
+## Lo que duraba al empezar (para la barra).
+var _total: float = 0.0
 
 
 func _enter_tree() -> void:
@@ -10,16 +16,15 @@ func _enter_tree() -> void:
 		EventBus.payday_changed.connect(_on_payday_changed)
 
 
-func _ready() -> void:
-	visible = false
-
-
 func _on_payday_changed(multiplier: float, seconds_left: float) -> void:
-	visible = multiplier > 0.0
-	if not visible:
+	if multiplier <= 0.0:
 		_multiplier = 0.0
+		hide_timer()
 		return
-	text = tr(&"HUD_PAYDAY") % [StatFormat.number(multiplier), ceili(seconds_left)]
-	if _multiplier > 0.0 and multiplier > _multiplier:
-		UiMotion.pop(self)
+	var started := _multiplier <= 0.0
+	if started or seconds_left > _total:
+		_total = seconds_left
+	show_timer(tr(text_key) % StatFormat.number(multiplier), seconds_left, _total)
+	if started or multiplier > _multiplier:
+		punch()
 	_multiplier = multiplier

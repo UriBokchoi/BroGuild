@@ -59,6 +59,7 @@
 [ext_resource type="Resource" path="res://data/pacts/herald.tres" id="58_herald_data"]
 [ext_resource type="PackedScene" path="res://entities/interactables/herald/herald.tscn" id="59_herald"]
 [ext_resource type="PackedScene" path="res://ui/menus/pact/pact_panel.tscn" id="60_pact_panel"]
+[ext_resource type="PackedScene" path="res://vfx/juice/devil_aura/devil_aura.tscn" id="61_devil_aura"]
 
 [node name="RunSystems" type="Node3D" node_paths=PackedStringArray("player", "director", "encounter", "mini_bosses", "herald", "pickups", "loot")]
 script = ExtResource("1_run")
@@ -299,6 +300,9 @@ data = ExtResource("58_herald_data")
 script = ExtResource("52_on_hit")
 items = NodePath("../Player/Items")
 chain_mask = 16
+
+[node name="DevilAura" parent="." node_paths=PackedStringArray("player") instance=ExtResource("61_devil_aura")]
+player = NodePath("../Player")
 
 [node name="PowerUpFx" parent="." node_paths=PackedStringArray("anchor", "shake") instance=ExtResource("50_power_up_fx")]
 anchor = NodePath("../Player")

@@ -50,3 +50,18 @@ func test_the_jackpot_slow_motion_ends() -> void:
 	await get_tree().create_timer(0.3, true, false, true).timeout
 	assert_false(slow.is_active())
 	assert_eq(Engine.time_scale, 1.0)
+
+
+func test_winning_throws_coins_and_losing_shakes() -> void:
+	EventBus.slot_resolved.emit(&"SLOT_WIN_GOLD", 10.0, false)
+	assert_gt(_particles(), 0, "ganar: monedas")
+	var before := _particles()
+	var at := _panel.position
+	EventBus.slot_resolved.emit(&"SLOT_NOTHING", 0.0, false)
+	await wait_process_frames(2)
+	assert_eq(_particles(), before, "perder: sin monedas")
+	assert_ne(_panel.position, at, "y se sacude")
+
+
+func _particles() -> int:
+	return _panel.find_children("*", "CPUParticles2D", false, false).size()

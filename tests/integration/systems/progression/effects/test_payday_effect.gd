@@ -69,7 +69,7 @@ func test_the_hud_shows_it() -> void:
 	EventBus.pickup_collected.emit(&"payday", 30.0)
 	await wait_process_frames(1)
 	assert_true(meter.visible)
-	assert_string_contains(meter.text, StatFormat.number(DATA.multipliers[0]))
+	assert_string_contains(meter.get_text(), StatFormat.number(DATA.multipliers[0]))
 	EventBus.payday_changed.emit(0.0, 0.0)
 	assert_false(meter.visible)
 

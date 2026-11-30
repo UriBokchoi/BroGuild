@@ -28,9 +28,63 @@
 [ext_resource type="Script" path="res://ui/hud/compass.gd" id="26_compass"]
 [ext_resource type="Script" path="res://ui/hud/bro_coin_counter.gd" id="27_bro_coins"]
 [ext_resource type="Script" path="res://ui/widgets/ui_element.gd" id="95_ui_element"]
+[ext_resource type="Script" path="res://ui/hud/devil_mode_meter.gd" id="97_devil_meter"]
+[ext_resource type="Script" path="res://ui/hud/power_up_aura.gd" id="98_aura"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx/coin.svg" id="99_coin"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
+
+[node name="PaydayAura" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("98_aura")
+vignette_color = Color(1, 0.75, 0.2, 1)
+vignette_strength = 0.32
+vignette_pulse = 0.08
+strength_per_level = 0.06
+pulse_rate = 1.2
+particle_texture = ExtResource("99_coin")
+particle_amount = 18
+particles_per_level = 14
+particle_lifetime = 3.0
+particle_speed = Vector2(60, 160)
+particle_gravity = 260.0
+particle_size = Vector2(0.5, 0.9)
+burst_coins = 26
+
+[node name="DevilAura" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("98_aura")
+source = 1
+reward = &"energy"
+vignette_color = Color(0.9, 0.08, 0.02, 1)
+vignette_strength = 0.4
+vignette_pulse = 0.25
+pulse_rate = 1.6
+heartbeat = true
+punch_strength = 0.5
+particle_colors = Array[Color]([Color(1, 0.55, 0.1, 1), Color(1, 0.2, 0.05, 1), Color(1, 0.85, 0.3, 1)])
+particle_amount = 50
+particles_per_level = 0
+from_top = false
+particle_lifetime = 1.6
+particle_speed = Vector2(120, 260)
+particle_gravity = 120.0
+particle_size = Vector2(3, 6)
 
 [node name="Margin" type="MarginContainer" parent="."]
 anchors_preset = 15
@@ -252,14 +306,21 @@ theme_type_variation = &"MiniBossValueLabel"
 custom_minimum_size = Vector2(320, 7)
 theme_type_variation = &"MiniBossHealthBar"
 
-[node name="PaydayMeter" type="Label" parent="Margin/TopCenter/Column"]
+[node name="PaydayMeter" type="VBoxContainer" parent="Margin/TopCenter/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-theme_type_variation = &"BossNameLabel"
-theme_override_colors/font_color = Color(1, 0.78, 0.2, 1)
-horizontal_alignment = 1
+mouse_filter = 2
 script = ExtResource("22_payday")
+color = Color(1, 0.78, 0.2, 1)
+
+[node name="DevilModeMeter" type="VBoxContainer" parent="Margin/TopCenter/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("97_devil_meter")
+color = Color(1, 0.22, 0.12, 1)
 
 [node name="AnnouncementFrame" type="PanelContainer" parent="Margin/TopCenter/Column"]
 layout_mode = 2

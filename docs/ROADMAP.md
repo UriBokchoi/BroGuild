@@ -275,6 +275,12 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija
 - [x] Pruebas de dificultad con cada personaje y números equilibrados
 
+## Pedidos tras probar (6) (2026-11-30)
+- [x] La interfaz de siempre con más carácter: contornos negros finos, placas biseladas, botones gruesos y títulos inclinados
+- [x] Más feedback: tragaperras y cofres (tic, tensión, monedas, chispas, confeti, sacudidas)
+- [x] Día de paga: lluvia de monedas, borde dorado, contador con barra y «ka-ching» al subir
+- [x] Modo diablo: el jugador rojo con cuernos y brasas, borde rojo que late, contador y su sonido
+
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)
 - Raíles/ziplines y plataformas de salto

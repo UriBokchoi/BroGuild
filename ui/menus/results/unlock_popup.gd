@@ -8,17 +8,6 @@ extends Control
 ## Se cerró.
 signal closed
 
-## Cómo cae el confeti: segundos que dura cada trozo, gravedad, velocidad al salir (mínima y máxima,
-## en px/s) y tamaño (en px).
-const CONFETTI_LIFETIME := 2.5
-const CONFETTI_GRAVITY := 420.0
-const CONFETTI_SPEED := Vector2(80.0, 260.0)
-const CONFETTI_SIZE := Vector2(4.0, 8.0)
-## Cuánto sale de golpe (1: todo a la vez), lo que se abre al caer (grados) y lo que gira (grados/s).
-const CONFETTI_BURST := 0.85
-const CONFETTI_SPREAD := 35.0
-const CONFETTI_SPIN := 360.0
-
 ## De qué tipo es cada cosa ([member ContentCategory.entry_key]).
 @export var content: ContentCatalog
 ## Lado del icono de cada carta.
@@ -34,16 +23,13 @@ const CONFETTI_SPIN := 360.0
 ## Oscuro del fondo, encima de los resultados.
 @export var dim_color: Color = Color(0.0, 0.0, 0.0, 0.55)
 ## Colores del confeti.
-@export var confetti_colors: Array[Color] = [
-	Color(1.0, 0.82, 0.25), Color(0.35, 0.85, 0.4), Color(0.3, 0.6, 1.0), Color(1.0, 0.3, 0.3),
-]
+@export var confetti_colors: Array[Color] = UiBursts.CONFETTI_COLORS
 ## Trozos de confeti de cada estallido.
 @export_range(0, 500, 1) var confetti_amount: int = 160
 
 var _title: Label
 var _cards: HBoxContainer
 var _ok: Button
-var _confetti: CPUParticles2D
 var _pulse: Tween
 
 
@@ -54,8 +40,6 @@ func _ready() -> void:
 	dim.color = dim_color
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
-	_confetti = _make_confetti()
-	add_child(_confetti)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
@@ -107,9 +91,8 @@ func show_unlocks(rewards: Array[Resource]) -> void:
 	_pulse = create_tween().set_loops()
 	_pulse.tween_property(_title, ^"scale", Vector2.ONE * pulse_scale, pulse_time / 2.0).set_trans(Tween.TRANS_SINE)
 	_pulse.tween_property(_title, ^"scale", Vector2.ONE, pulse_time / 2.0).set_trans(Tween.TRANS_SINE)
-	_confetti.position = get_viewport_rect().size * Vector2(0.5, 0.0)
-	_confetti.emission_rect_extents = Vector2(get_viewport_rect().size.x / 2.0, 1.0)
-	_confetti.restart()
+	var screen := get_viewport_rect().size
+	UiBursts.confetti(self, Vector2(screen.x / 2.0, 0.0), screen.x, confetti_amount, confetti_colors)
 	_ok.grab_focus()
 	EventBus.unlocks_shown.emit(rewards.size())
 
@@ -164,31 +147,3 @@ func _pop(card: Control, wait: float) -> void:
 	tween.tween_property(card, ^"modulate:a", 1.0, 0.0)
 	tween.tween_property(card, ^"scale", Vector2.ONE, card_pop_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-
-func _make_confetti() -> CPUParticles2D:
-	var confetti := CPUParticles2D.new()
-	confetti.emitting = false
-	confetti.one_shot = true
-	confetti.amount = maxi(confetti_amount, 1)
-	confetti.lifetime = CONFETTI_LIFETIME
-	confetti.explosiveness = CONFETTI_BURST
-	confetti.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	confetti.direction = Vector2.DOWN
-	confetti.spread = CONFETTI_SPREAD
-	confetti.gravity = Vector2(0.0, CONFETTI_GRAVITY)
-	confetti.initial_velocity_min = CONFETTI_SPEED.x
-	confetti.initial_velocity_max = CONFETTI_SPEED.y
-	confetti.angular_velocity_min = -CONFETTI_SPIN
-	confetti.angular_velocity_max = CONFETTI_SPIN
-	confetti.scale_amount_min = CONFETTI_SIZE.x
-	confetti.scale_amount_max = CONFETTI_SIZE.y
-	# Cada trozo, de uno de los colores (sin mezclarlos).
-	var offsets := PackedFloat32Array()
-	for index: int in confetti_colors.size():
-		offsets.append(float(index) / confetti_colors.size())
-	var colors := Gradient.new()
-	colors.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
-	colors.offsets = offsets
-	colors.colors = PackedColorArray(confetti_colors)
-	confetti.color_initial_ramp = colors
-	return confetti

@@ -48,6 +48,7 @@ const DISPLAY_SLANT := 0.16
 const DISPLAY_LABELS: Array[StringName] = [
 	&"TitleLabel", &"HeaderLabel", &"VictoryLabel", &"DeathLineLabel", &"IntroTitleLabel",
 	&"AnnouncementLabel", &"SlotJackpotLabel", &"ClockLabel", &"ClockLabelOvertime",
+	&"MeterLabel",
 ]
 const TOGGLE_ON := preload("res://assets/textures/icons/ui/toggle_on.svg")
 const TOGGLE_OFF := preload("res://assets/textures/icons/ui/toggle_off.svg")
@@ -454,3 +455,5 @@ func _add_boss(theme: Theme) -> void:
 	announcements.content_margin_top = 24
 	theme.set_stylebox(&"panel", &"AnnouncementFrame", announcements)
 	_label_variation(theme, &"AnnouncementLabel", 32, INK)
+	# Los power-ups con tiempo (Día de paga, modo diablo): su nombre grande; el color lo pone cada uno.
+	_label_variation(theme, &"MeterLabel", 28, INK)

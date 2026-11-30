@@ -140,6 +140,11 @@ signal item_choice_offered(items: Array[PassiveItemData])
 ## El Día de paga (el power-up) cambió: su multiplicador del oro de ahora y los segundos que le
 ## quedan. Con [param multiplier] 0, se acabó.
 signal payday_changed(multiplier: float, seconds_left: float)
+## Un power-up con tiempo ([param reward]: el de la bebida energética, el modo diablo) sigue: le quedan
+## [param seconds_left] de [param total]. Con 0, se acabó.
+signal power_up_timer(reward: StringName, seconds_left: float, total: float)
+## Avanza un paso algo que gira en el HUD (un rodillo que para, la luz del cofre): el tic.
+signal reel_ticked
 ## El jugador empezó o dejó de apuntar con el clic derecho (la mira del HUD).
 signal aim_changed(aiming: bool)
 ## El jugador fijó a [param target] como objetivo con el clic central (null: lo soltó).

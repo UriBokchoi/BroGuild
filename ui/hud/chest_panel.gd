@@ -1,8 +1,10 @@
 class_name ChestPanel
 extends PanelContainer
 ## El revelado de un objeto en el HUD, sin pausar (como abrir una caja en un juego de cartas): una luz
-## recorre las rarezas, frena y se para en la del objeto, que se enseña un rato. Si falta oro para
-## un cofre, solo sale el aviso.
+## recorre las rarezas (cada paso, un tic y un salto de la casilla), frena —al final, cada paso sacude
+## el panel— y se para en la del objeto, que se enseña un rato: destello y chispas de su color, y el
+## icono que salta. De legendario para arriba, además confeti y una sacudida. Si falta oro para un
+## cofre, solo sale el aviso.
 
 ## Rarezas, en el orden de las casillas (la de cada una, de su color).
 @export var rarities: WeightedTable
@@ -19,6 +21,18 @@ extends PanelContainer
 ## Stats del jugador, para decir cuánto cambia cada una («+10 % Daño (18 → 22)»). Sin ellas, solo lo
 ## que hace el objeto.
 @export var stats: StatsComponent
+
+@export_group("reveal")
+## Parte del revelado desde la que cada paso sacude el panel (la luz ya va lenta), y cuánto.
+@export_range(0.0, 1.0, 0.05) var tension_from: float = 0.6
+@export_range(0.0, 2.0, 0.05) var tension_shake: float = 0.35
+## Chispas al revelar: las de base y las de más por cada rareza por encima de la primera.
+@export_range(0, 200, 1) var sparks: int = 10
+@export_range(0, 100, 1) var sparks_per_rarity: int = 12
+## Desde qué rareza (su índice en [member rarities]) hay confeti y sacudida, y cuánto de cada.
+@export_range(0, 10, 1) var big_rarity: int = 3
+@export_range(0, 400, 1) var big_confetti: int = 70
+@export_range(0.0, 4.0, 0.05) var big_shake: float = 1.2
 
 var _item: PassiveItemData
 ## Lo que hace el objeto, ya escrito al empezar el revelado: al acabar, puede que ya lo lleve y el
@@ -118,6 +132,7 @@ func _show_item() -> void:
 	_description.text = tr(_item.description_key)
 	_result.visible = true
 	_hide_left = linger
+	_celebrate()
 
 
 ## Una línea por modificador de [param item], con cuánto cambia su stat si se sabe.
@@ -132,9 +147,29 @@ func _describe(item: PassiveItemData) -> String:
 
 
 func _light(index: int) -> void:
+	var moved := index != _lit
 	_lit = index
 	for tile_index: int in _tiles.get_child_count():
 		(_tiles.get_child(tile_index) as Control).modulate.a = 1.0 if tile_index == index else dim
+	if moved and _revealing and index >= 0:
+		UiMotion.pop(_tiles.get_child(index) as Control)
+		EventBus.reel_ticked.emit()
+		if _elapsed / _reveal_time >= tension_from:
+			UiMotion.shake(self, tension_shake)
+
+
+## Se para en su rareza: destello y chispas de su color, el icono salta y, si es muy rara, confeti.
+func _celebrate() -> void:
+	var rarity := _rarity_index(_item)
+	var color := _item.rarity.color if _item.rarity else Color.WHITE
+	UiMotion.flash(self, color)
+	UiMotion.pop(_icon)
+	# El centro del icono, en las coordenadas del panel (aún sin tamaño, el del panel).
+	var at := get_global_transform().affine_inverse() * _icon.get_global_rect().get_center() if _icon.size != Vector2.ZERO else size / 2.0
+	UiBursts.sparks(self, at, color, sparks + sparks_per_rarity * rarity)
+	if rarity >= big_rarity:
+		UiMotion.shake(self, big_shake)
+		UiBursts.confetti(self, Vector2(size.x / 2.0, 0.0), size.x, big_confetti, [color, color.lightened(0.4), Color.WHITE])
 
 
 func _rarity_index(item: PassiveItemData) -> int:

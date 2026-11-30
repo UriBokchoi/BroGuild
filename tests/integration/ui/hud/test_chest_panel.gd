@@ -74,3 +74,12 @@ func test_the_items_show_under_the_runes_with_their_copies() -> void:
 	assert_eq(bar.get_count_text(CROWN), "", "una sola copia, sin número")
 	EventBus.player_passive_changed.emit(CARD, 0)
 	assert_eq(bar.get_shown(), [CROWN.id] as Array[StringName])
+
+
+func test_the_reveal_sparks_in_the_item_rarity() -> void:
+	var panel := _hud.get_node(^"%ChestPanel") as ChestPanel
+	watch_signals(EventBus)
+	EventBus.item_revealed.emit(CROWN, 0.3)
+	await wait_seconds(0.4)
+	assert_signal_emitted(EventBus, "reel_ticked", "cada paso de la luz, su tic")
+	assert_gt(panel.find_children("*", "CPUParticles2D", false, false).size(), 0, "chispas al revelar")

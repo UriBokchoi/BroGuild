@@ -76,6 +76,9 @@ extends Resource
 @export var double_lost: SoundCue
 ## Cada paso de una carta de la ruleta al girar (el tic-tic).
 @export var upgrade_spin_tick: SoundCue
+## Cada vez que sube el Día de paga, y cuántos semitonos más agudo suena en cada nivel.
+@export var payday_level: SoundCue
+@export_range(0, 12, 1) var payday_pitch_step: int = 0
 ## Una carta de la ruleta se para en su rareza.
 @export var upgrade_revealed: SoundCue
 ## Tono de [member upgrade_revealed] por rareza (su id): cuanto más rara, más agudo.
