@@ -191,3 +191,18 @@ func test_the_interact_prompt_place_is_saved() -> void:
 	loaded.read_from(config)
 	assert_false(loaded.prompt_above)
 	assert_false(_settings.copy().prompt_above, "la copia, también")
+
+
+func test_the_interface_style_is_saved() -> void:
+	assert_eq(_settings.ui_style, DATA.default_ui_style, "de serie, el clásico")
+	assert_not_null(DATA.style_by_id(&"modern"), "hay un estilo moderno")
+	assert_eq(DATA.style_by_id(&"nope"), DATA.ui_styles[0], "uno que no existe, el primero")
+	_settings.ui_style = &"modern"
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_eq(loaded.ui_style, &"modern")
+	assert_eq(_settings.copy().ui_style, &"modern", "la copia, también")
+	for style: UiStyleData in DATA.ui_styles:
+		assert_not_null(style.theme, "%s: sin tema" % style.id)

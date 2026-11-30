@@ -176,6 +176,9 @@ OPTIONS_MOUSE_SENSITIVITY,Sensibilidad del ratón,Mouse sensitivity
 OPTIONS_INVERT_Y,Invertir eje vertical,Invert vertical axis
 OPTIONS_GROUP_INTERFACE,Interfaz,Interface
 OPTIONS_PROMPT_ABOVE,Aviso de interactuar encima de la cosa,Interact prompt above the object
+OPTIONS_UI_STYLE,Estilo,Style
+UI_STYLE_CLASSIC,Clásico,Classic
+UI_STYLE_MODERN,Moderno,Modern
 OPTIONS_UI_PROFILE,Perfil,Profile
 OPTIONS_UI_PROFILE_DEFAULT,De serie,Default
 OPTIONS_UI_PROFILE_NAME,Perfil %d,Profile %d

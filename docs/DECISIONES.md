@@ -2006,3 +2006,11 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Al medir cuánta vida enemiga entra por segundo en cada tier salió un fallo del salto entre tiers: las oleadas de otoño e invierno tenían el codo de la prórroga en la dificultad 10, que con el salto de 3 llegaba en el minuto 7, antes que el jefe (unos 12.000 de vida por segundo en el minuto 9). Ahora sus curvas lo tienen en 13: la prórroga llega en el minuto 10 en los tres tiers.
   - Vida que entra por segundo, minutos 1, 5 y 9: verano 62, 258 y 825; otoño 256, 869 y 1409; invierno 332, 1126 y 1826. Cada tier empieza por encima del inicio del anterior y acaba por encima de su final.
 - **Por qué:** lo pidió el diseñador (pruebas con cada personaje y números equilibrados). El análisis de Megabonk queda para cuando lo diga.
+
+## 2026-11-30 · Dos estilos de interfaz
+- **Decisión:**
+  - En Opciones → Interfaz se elige el estilo: el clásico (pizarra oscura con dorado, esquinas redondeadas; el de siempre) o el moderno (casi negro y plano, acento turquesa, esquinas casi rectas y letra menos gruesa). Se aplica al momento a todo.
+  - Los dos salen del mismo generador (`tools/gen_themes.gd`) con otra paleta: así cada pieza nueva de la interfaz tiene los dos estilos sin hacer nada. El clásico sale idéntico al de antes.
+  - El dinero no cambia con el estilo: el oro es dorado y las bro-monedas plateadas, y las dos redondas.
+  - El tema se pone en la raíz de cada interfaz, también en las que aparecen después: poniéndolo en la ventana no llegaba a las que viven en capas, que son todas.
+- **Por qué:** lo pidió el diseñador: otro estilo visual a elegir en opciones. Los colores del moderno son míos; se cambian en la paleta y se regenera.

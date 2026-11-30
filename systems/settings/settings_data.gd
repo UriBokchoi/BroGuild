@@ -34,3 +34,14 @@ extends Resource
 @export var remappable_actions: Array[StringName] = []
 ## Si el aviso de «interactuar» flota encima de la cosa al estrenar el juego (si no, abajo).
 @export var default_prompt_above: bool = false
+## Estilos de la interfaz que se pueden elegir, en el orden en que salen, y el de serie.
+@export var ui_styles: Array[UiStyleData] = []
+@export var default_ui_style: StringName = &""
+
+
+## El estilo con id [param id] (o el primero, si no está).
+func style_by_id(id: StringName) -> UiStyleData:
+	for style: UiStyleData in ui_styles:
+		if style.id == id:
+			return style
+	return ui_styles[0] if not ui_styles.is_empty() else null
