@@ -59,7 +59,7 @@ scale_min = 0.15
 scale_max = 0.25
 color_ramp = SubResource("GradientTexture1D_Streaks")
 
-[node name="StreakBurst" type="Node3D" node_paths=PackedStringArray("rings")]
+[node name="PaydayBurst" type="Node3D" node_paths=PackedStringArray("rings")]
 script = ExtResource("1_burst")
 rings = [NodePath("Ring")]
 ring_radius = 3.5

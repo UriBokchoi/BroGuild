@@ -50,8 +50,8 @@
 [ext_resource type="Script" path="res://systems/items/effects/on_hit_effects.gd" id="52_on_hit"]
 [ext_resource type="PackedScene" path="res://ui/menus/stat_choice/stat_choice_panel.tscn" id="53_stat_choice"]
 [ext_resource type="PackedScene" path="res://vfx/juice/lock_marker/lock_marker.tscn" id="54_lock_marker"]
-[ext_resource type="Script" path="res://systems/progression/effects/streak_effect.gd" id="55_streak"]
-[ext_resource type="Resource" path="res://data/progression/streak.tres" id="56_streak_data"]
+[ext_resource type="Script" path="res://systems/progression/effects/payday_effect.gd" id="55_payday"]
+[ext_resource type="Resource" path="res://data/progression/payday.tres" id="56_payday_data"]
 [ext_resource type="Script" path="res://systems/pacts/herald_spawner.gd" id="57_herald_spawner"]
 [ext_resource type="Resource" path="res://data/meta/bro_coins.tres" id="61_bro_coins"]
 [ext_resource type="Resource" path="res://data/meta/quests.tres" id="62_quests"]
@@ -187,12 +187,11 @@ script = ExtResource("33_time_stop")
 reward = &"time_stop"
 swarm = NodePath("../../EnemySwarm")
 
-[node name="Streak" type="Node" parent="PickupEffects" node_paths=PackedStringArray("stats", "health")]
-script = ExtResource("55_streak")
-reward = &"streak"
-data = ExtResource("56_streak_data")
+[node name="Payday" type="Node" parent="PickupEffects" node_paths=PackedStringArray("stats")]
+script = ExtResource("55_payday")
+reward = &"payday"
+data = ExtResource("56_payday_data")
 stats = NodePath("../../Player/Stats")
-health = NodePath("../../Player/Health")
 
 [node name="Frailty" type="Node" parent="PickupEffects" node_paths=PackedStringArray("stats")]
 script = ExtResource("24_buff")

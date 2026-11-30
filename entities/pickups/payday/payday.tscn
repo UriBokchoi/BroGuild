@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/pickups/pickup.gd" id="1_pickup"]
+[ext_resource type="Script" path="res://vfx/juice/spin_bob.gd" id="2_spin"]
+[ext_resource type="PackedScene" path="res://vfx/juice/drop_glow/drop_glow.tscn" id="90_glow"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(1, 0.78, 0.2, 1)
+metallic = 0.6
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.7, 0.15, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_bill"]
+albedo_color = Color(0.36, 0.72, 0.38, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_coin"]
+material = SubResource("Mat_gold")
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.05
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_bill"]
+material = SubResource("Mat_bill")
+size = Vector3(0.34, 0.02, 0.18)
+
+[node name="Payday" type="Node3D"]
+script = ExtResource("1_pickup")
+float_height = 0.6
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Bill" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, 0, -0.1, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bill")
+
+[node name="CoinBottom" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_coin")
+
+[node name="CoinMiddle" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, -0.005, 0.02)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_coin")
+
+[node name="CoinTop" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.05, -0.01)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_coin")
+
+[node name="SpinBob" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("2_spin")
+target = NodePath("../Model")
+
+[node name="Glow" parent="." instance=ExtResource("90_glow")]
+color = Color(1, 0.78, 0.2, 1)

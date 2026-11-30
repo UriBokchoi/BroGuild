@@ -1975,3 +1975,7 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - El Trolleador también la usa, y escupe tres bolas de fuego grandes seguidas.
   - Los aros del suelo, el tajo de la espada y la explosión del bastón sumaban su luz a lo de detrás: sobre la nieve blanca no se veían. Ahora se mezclan con el suelo y los aros llevan un contorno oscuro.
 - **Por qué:** lo pidió el diseñador: la bola roja no funcionaba bien y en invierno casi no se veían las áreas.
+
+## 2026-11-27 · La racha pasa a ser el Día de paga
+- **Decisión:** el power-up de la racha se cambia por el Día de paga. Durante 30 s, los enemigos derrotados suben el multiplicador del oro (×1,5 al cogerlo; ×2,5, ×4 y ×6 a los 15, 40 y 80), y cada punto de dificultad suma un 5 % más. Solo el oro: ya no da experiencia ni Suerte, y un golpe no lo baja. Su modelo es una pila de monedas de oro con un billete.
+- **Por qué:** lo pidió el diseñador. Lo de quitar la bajada con los golpes es mío: el Día de paga premia matar, no castigar.

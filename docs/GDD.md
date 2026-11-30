@@ -5,7 +5,7 @@
 > **Temática: medieval con humor moderno** (definitiva). Los nombres que venían del casino ya están adaptados: botín, el Gremio, el tahúr, el torneo y «¿Retirarse o seguir?». Las tragaperras se quedan.
 
 ## 1. Pitch
-Roguelike de hordas en 3D donde **moverte bien es dinero**: la velocidad alimenta tu racha, la racha multiplica tu oro y el oro se apuesta. Partidas de ~10 minutos, caos constante, reinicio instantáneo y el clásico "una más".
+Roguelike de hordas en 3D donde **moverte bien es dinero**: la velocidad te deja matar más, el Día de paga multiplica tu oro y el oro se apuesta. Partidas de ~10 minutos, caos constante, reinicio instantáneo y el clásico "una más".
 
 Referencias: **Megabonk** (bucle de hordas, builds rotas, cofres) y **Deadlock** (movilidad con stamina, dash-jump, slide).
 
@@ -20,7 +20,7 @@ Si una idea no sirve al menos a uno, se descarta.
 | Escala | Qué haces |
 |---|---|
 | Segundos | Moverte (dash, slide, saltos); las armas disparan solas; recoges XP y el oro vuela solo hacia ti; rompes calaveras y bolsitas con E |
-| Minutos | Subes de nivel (ruleta), abres cofres, juegas a la tragaperras, aceptas o rechazas pactos, cobras tu racha |
+| Minutos | Subes de nivel (ruleta), abres cofres, juegas a la tragaperras, aceptas o rechazas pactos, cobras tu Día de paga |
 | Partida | Exploras el nivel juntando llaves; invocas al jefe en su portal (al minuto 10 se activa solo) → lo vences y cruzas el portal → **¿Retirarse o seguir?** |
 | Entre partidas | Gastas el botín en desbloqueos y vuelves a entrar |
 
@@ -58,7 +58,7 @@ Toda apuesta tiene **anticipación** (giro, luces, sonido que sube), **revelado*
    - *Doble o nada:* tras elegir una mejora que aún puede subir, «Quedármela» o «Doble o nada» (con el clic derecho se deshace la elección y se puede escoger otra carta): un 50 % sube una rareza (la mejora se vuelve a tirar con su fuerza) y si no, la pierdes y esa subida no da nada. La Suerte mejora las probabilidades sin llegar nunca al 100 % (con 200 de Suerte, un 75 %). Las míticas no se apuestan.
 2. **Cofres** — repartidos por el nivel y soltados por élites. Abrirlos cuesta oro (sube con la dificultad y con cada cofre abierto en la partida). Revelado tipo "case opening": la luz recorre las rarezas antes de pararse. Dan **objetos pasivos** (§6).
 3. **Tragaperras** — máquinas repartidas por el nivel (también en sitios a los que hay que subir). Pagas oro (sube con la dificultad y cada vez que usas esa máquina) y giran 3 rodillos sin pausar el juego. Cada máquina aguanta 5 tiradas y luego revienta. Símbolos: moneda (pareja: oro ×2 de lo pagado; trío: ×10), corazón (cura un 30 %; trío: vida al máximo), estrella (pareja: eliges una mejora como al subir de nivel, con el título «¡Mejora gratis!»; trío: sube un nivel todas tus armas y runas, cada una con un texto del color de la rareza que le sale) y calavera, la **maldición** (pareja: −20 % de vida máxima un minuto; trío: cinco élites). Sin dos iguales, nada. El trío (jackpot) va con cámara lenta.
-4. **Racha** (un power-up de 30 s) — mientras dura, matar seguido sube la racha (×1 → ×2 → ×3 → ×5), que multiplica el oro, la experiencia y la Suerte. Si te golpean, baja un nivel. Sin botín: lo ganado es tuyo al momento.
+4. **Día de paga** (un power-up de 30 s) — mientras dura, cuantos más enemigos derrotas, más oro dan (×1,5 → ×2,5 → ×4 → ×6), y aún más cuanto más alta es la dificultad (un 5 % por punto). Sin botín: lo ganado es tuyo al momento.
 5. **Pactos del Gremio** — cada 1000 enemigos derrotados aparece un heraldo del Gremio cerca de ti, con una columna de luz morada, un aviso y una flecha que lo señala. Si vas a hablar con él, te ofrece 3 pactos: un premio a cambio de una maldición, los dos para el resto de la partida (p. ej. «Ego lifting»: +30 % de daño y −25 % de vida máxima; «All in»: +30 de Suerte y +4 de dificultad). Los valores de cada pacto son fijos. Eliges uno, pagas oro por otros 3 (10, ×1,5 cada vez en la partida) o los rechazas, y se va. Si no vas, te espera hasta que llega el siguiente.
 6. **¿Retirarse o seguir?** — al vencer al jefe: *Retirarse* termina la partida y guarda el botín. *Seguir* abre el siguiente torneo, más duro, con el botín ×2; si mueres ahí, te llevas solo la mitad.
 
