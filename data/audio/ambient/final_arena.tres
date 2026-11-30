@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_data")
 wind = ExtResource("2_wind")
-wind_volume_db = -20.0
-gust_depth_db = 4.0
+wind_volume_db = -32.0
+gust_depth_db = 3.0
 gust_period = 7.0

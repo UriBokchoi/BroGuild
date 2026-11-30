@@ -13,11 +13,12 @@ max_health = 2200.0
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("3_stats")
-move_speed = 3.4
+move_speed = 3.9
 acceleration = 22.0
 contact_damage = 18.0
 contact_interval = 0.9
 knockback = 10.0
+knockback_resistance = 60.0
 separation_radius = 2.0
 climb_speed = 5.5
 climb_height = 0.5
@@ -28,7 +29,6 @@ gold_reward = 40.0
 
 [resource]
 script = ExtResource("1_data")
-bro_coins = 3
 id = &"trolleador"
 name_key = &"ENEMY_TROLLEADOR_NAME"
 description_key = &"ENEMY_TROLLEADOR_DESCRIPTION"
@@ -36,3 +36,4 @@ icon = ExtResource("98_icon")
 color = Color(0.47, 0.57, 0.42, 1)
 scene = ExtResource("4_scene")
 stat_sources = Array[Resource]([SubResource("Resource_health"), SubResource("Resource_stats")])
+bro_coins = 3

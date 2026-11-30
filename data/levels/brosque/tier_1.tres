@@ -6,6 +6,5 @@
 [resource]
 script = ExtResource("1_stage")
 name_key = &"BROSQUE_TIER_1"
-goal_key = &"BROSQUE_TIER_1_GOAL"
 map = ExtResource("2_map")
 

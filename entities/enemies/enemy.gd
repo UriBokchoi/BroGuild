@@ -78,6 +78,8 @@ var _meshes: Array[GeometryInstance3D] = []
 ## Mejoras de esta vida ([method boost]); se quitan al volver a salir.
 var _boosts: Array[StatModifierSet] = []
 var _dying_left: float = 0.0
+## Lo crecido que estaba al morir (menos de 1 si murió saliendo del suelo): encoge desde ahí.
+var _death_growth: float = 1.0
 ## Hacia dónde apartarse si otro enemigo está justo al lado (distinto para cada uno).
 var _fallback: Vector3 = Vector3.RIGHT
 ## Desvío con el que se acerca al objetivo en esta vida, en radianes.
@@ -426,7 +428,7 @@ func _show_appearing(progress: float) -> void:
 func _shrink(delta: float) -> void:
 	_dying_left -= delta
 	if _dying_left > 0.0:
-		visual.scale = _rest_scale * _size * (_dying_left / death_time)
+		visual.scale = _rest_scale * _size * _death_growth * (_dying_left / death_time)
 		return
 	deactivate()
 	despawned.emit(self)
@@ -501,11 +503,13 @@ func _disarm() -> void:
 			weapon.disarm()
 
 
-## Un golpe lo empuja como un impulso: los más pesados (élites, jefes) se mueven menos. Se suma a su
-## velocidad (no con un impulso de la física, que el rumbo del enjambre pisaría antes de aplicarse).
+## Un golpe lo empuja como un impulso: los más pesados (élites, jefes) se mueven menos, y su
+## resistencia al empuje le quita una parte. Se suma a su velocidad (no con un impulso de la física,
+## que el rumbo del enjambre pisaría antes de aplicarse).
 func _on_hurt(info: DamageInfo, _amount: float) -> void:
 	if not health.is_dead() and info.knockback != Vector3.ZERO:
-		linear_velocity += info.knockback / mass
+		var kept := 1.0 - clampf(_stats.knockback_resistance / 100.0, 0.0, 1.0)
+		linear_velocity += info.knockback / mass * kept
 
 
 func _on_died() -> void:
@@ -518,5 +522,7 @@ func _on_died() -> void:
 	collision_mask = PhysicsLayers.mask(PhysicsLayers.WORLD)
 	_disarm()
 	_dying_left = death_time
+	var full := _rest_scale.x * _size
+	_death_growth = clampf(visual.scale.x / full, 0.0, 1.0) if full > 0.0 else 1.0
 	EventBus.enemy_died.emit(self)
 	died.emit(self)

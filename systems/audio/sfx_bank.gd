@@ -33,6 +33,8 @@ extends Resource
 @export_group("pickups")
 ## Por la recompensa del recogible ([member PickupData.reward]: experience, gold, heal…).
 @export var pickups: Dictionary[StringName, SoundCue] = {}
+## Recogibles que no suenan a propósito (las bro-monedas: salen muchas a la vez de un jefe).
+@export var silent_pickups: Array[StringName] = []
 ## Recompensa que sube de tono si se recoge seguida (la experiencia).
 @export var streak_reward: StringName = &""
 ## Segundos entre una recogida y la siguiente para que cuente como seguida.

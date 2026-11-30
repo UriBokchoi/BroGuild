@@ -94,6 +94,7 @@ size = Vector2(2, 2)
 center_offset = Vector3(0, 0.06, 0)
 
 [node name="MrBrolympia" instance=ExtResource("1_base")]
+boss_size = 1.3
 mass = 70.0
 attack_interval = 2.8
 enraged_attack_interval = 1.7

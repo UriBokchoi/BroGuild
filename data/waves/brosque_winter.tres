@@ -87,13 +87,13 @@ from_difficulty = 0.5
 [sub_resource type="Resource" id="Resource_cardio"]
 script = ExtResource("2_entry")
 enemy = ExtResource("18_cardio")
-weight = 0.06
+weight = 0.09
 from_difficulty = 2.0
 
 [sub_resource type="Resource" id="Resource_bat"]
 script = ExtResource("2_entry")
 enemy = ExtResource("19_bat")
-weight = 0.05
+weight = 0.08
 from_difficulty = 3.0
 
 [sub_resource type="Resource" id="Horde_minute_3"]

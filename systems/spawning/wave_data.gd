@@ -56,9 +56,10 @@ func is_overtime(seconds: float) -> bool:
 
 
 ## Mejoras con las que sale un enemigo con dificultad [param difficulty] (un multiplicador por cada
-## [member stat_scaling]), o [code]null[/code] si no hay escalado.
-func scaling_at(difficulty: float) -> StatModifierSet:
-	return StatScaling.modifiers_for(stat_scaling, difficulty)
+## [member stat_scaling], elevado a [param power]: el [member EnemyData.scaling_power] del enemigo),
+## o [code]null[/code] si no hay escalado.
+func scaling_at(difficulty: float, power: float = 1.0) -> StatModifierSet:
+	return StatScaling.modifiers_for(stat_scaling, difficulty, power)
 
 
 ## Probabilidad (%) de que un enemigo que sale con dificultad [param difficulty] sea élite.

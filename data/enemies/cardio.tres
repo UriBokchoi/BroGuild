@@ -1,22 +1,24 @@
-[gd_resource type="Resource" script_class="EnemyData" format=3]
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://cwtep7wor1ati"]
 
-[ext_resource type="Script" path="res://entities/enemies/enemy_data.gd" id="1_data"]
-[ext_resource type="Script" path="res://core/components/health/health_data.gd" id="2_health"]
-[ext_resource type="Script" path="res://entities/enemies/enemy_stats.gd" id="3_stats"]
+[ext_resource type="Script" uid="uid://dnqvr6od7bms" path="res://entities/enemies/enemy_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://b2n3cb0mb38a0" path="res://core/components/health/health_data.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://brmo8blx17xed" path="res://entities/enemies/enemy_stats.gd" id="3_stats"]
 [ext_resource type="PackedScene" path="res://entities/enemies/cardio/cardio.tscn" id="4_scene"]
-[ext_resource type="Texture2D" path="res://assets/textures/icons/enemies/cardio.svg" id="98_icon"]
+[ext_resource type="Script" uid="uid://dym5cqjgo8xu4" path="res://systems/combat/weapons/weapon_data.gd" id="6_0qxuh"]
+[ext_resource type="Texture2D" uid="uid://cfje2p85asut" path="res://assets/textures/icons/enemies/cardio.svg" id="98_icon"]
 
 [sub_resource type="Resource" id="Resource_health"]
 script = ExtResource("2_health")
-max_health = 35.0
+max_health = 105.0
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("3_stats")
-move_speed = 7.0
+move_speed = 7.4
 acceleration = 40.0
 contact_damage = 9.0
 contact_interval = 0.8
 knockback = 3.0
+knockback_resistance = 15.0
 separation_radius = 0.9
 separation_weight = 0.3
 climb_speed = 4.5
@@ -36,3 +38,4 @@ icon = ExtResource("98_icon")
 color = Color(0.78, 0.92, 0.18, 1)
 scene = ExtResource("4_scene")
 stat_sources = Array[Resource]([SubResource("Resource_health"), SubResource("Resource_stats")])
+scaling_power = 1.2

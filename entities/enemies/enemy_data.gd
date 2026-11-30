@@ -25,3 +25,6 @@ extends Resource
 ## Bro-monedas (plateadas) que suelta al morir: las de los jefes y minibosses. Un élite suelta además
 ## las de [member BroCoinData.per_elite].
 @export_range(0, 1000, 1) var bro_coins: int = 0
+## Cuánto escala con la dificultad: los multiplicadores de las oleadas, elevados a esto. Con 1, como
+## todos; con más, se hace fuerte más deprisa que los demás (un ×4 de vida, con 1,2, es ×5,3).
+@export_range(0.5, 3.0, 0.05) var scaling_power: float = 1.0

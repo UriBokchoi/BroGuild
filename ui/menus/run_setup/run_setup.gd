@@ -43,7 +43,6 @@ var _tier_group := ButtonGroup.new()
 @onready var _level_play: Button = %LevelPlay
 @onready var _level_name: Label = %LevelName
 @onready var _tier_row: HBoxContainer = %TierRow
-@onready var _level_goal: Label = %LevelGoal
 @onready var _level_strength: Label = %LevelStrength
 @onready var _level_lore: Label = %LevelLore
 @onready var _name: Label = %CharacterName
@@ -157,7 +156,8 @@ func play(level: LevelData) -> void:
 		play_requested.emit(_chosen, level, _tier if level == _selected else 1)
 
 
-## Marca el tier [param tier] del nivel marcado (si está abierto) y enseña su objetivo.
+## Marca el tier [param tier] del nivel marcado (si está abierto) y dice cuánto más fuertes son sus
+## enemigos.
 func select_tier(tier: int) -> void:
 	if _selected == null or _selected.tiers.is_empty():
 		return
@@ -166,9 +166,6 @@ func select_tier(tier: int) -> void:
 	_tier = tier
 	for index: int in _tier_row.get_child_count():
 		(_tier_row.get_child(index) as Button).set_pressed_no_signal(index + 1 == tier)
-	var stage := _selected.tiers[tier - 1]
-	_level_goal.text = stage.goal_key
-	_level_goal.visible = not stage.goal_key.is_empty()
 	# Lo que se endurece cada tier que se juega (el nivel 2 juega los tiers 1 y 2).
 	var lines := PackedStringArray()
 	for index: int in tier:
@@ -231,12 +228,10 @@ func is_locked(character: CharacterData) -> bool:
 	return quests.is_locked(character, Save.profile)
 
 
-## Muestra la ficha de [param level]: su nombre, sus tiers, cómo se gana y su lore (lo que no tenga,
+## Muestra la ficha de [param level]: su nombre, sus tiers y su lore (lo que no tenga,
 ## no sale). Marca el último tier jugado si está abierto; si no, el 1.
 func show_level(level: LevelData) -> void:
 	_level_name.text = level.name_key
-	_level_goal.text = level.goal_key
-	_level_goal.visible = not level.goal_key.is_empty()
 	_level_lore.text = level.lore_key
 	_level_lore.visible = not level.lore_key.is_empty()
 	for child: Node in _tier_row.get_children():

@@ -26,6 +26,8 @@ const GROUP := &"bosses"
 @export var enrage_overlay: Material
 ## Cuánto más ancho se pone al aplastarse, por cada parte de alto que pierde ([method squash]).
 @export_range(0.0, 2.0, 0.05) var squash_widen: float = 0.5
+## Tamaño respecto al de su escena (modelo, formas y masa), puesto al salir.
+@export_range(0.25, 4.0, 0.05) var boss_size: float = 1.0
 
 var _attacks: Array[BossAttack] = []
 var _attack: BossAttack
@@ -47,6 +49,8 @@ func _ready() -> void:
 
 func spawn(feet: Vector3) -> void:
 	super(feet)
+	# Cada vez: al volver al pool el modelo vuelve a su escala de serie.
+	_resize(boss_size)
 	_enraged = false
 	_set_overlay(null)
 	_until_attack = attack_interval

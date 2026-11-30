@@ -28,8 +28,8 @@ pitch_variation = 0.03
 [resource]
 script = ExtResource("1_data")
 wind = ExtResource("3_wind")
-wind_volume_db = -21.0
-gust_depth_db = 3.0
+wind_volume_db = -33.0
+gust_depth_db = 2.5
 gust_period = 8.0
 calls = Array[ExtResource("2_cue")]([SubResource("Cue_chirp"), SubResource("Cue_drop"), SubResource("Cue_trill")])
 call_interval = Vector2(2.5, 8)

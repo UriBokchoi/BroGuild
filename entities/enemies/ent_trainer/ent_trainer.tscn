@@ -238,6 +238,7 @@ physics_material_override = SubResource("PhysicsMaterial_body")
 can_sleep = false
 lock_rotation = true
 script = ExtResource("1_boss")
+boss_size = 1.3
 attack_interval = 3.5
 enraged_attack_interval = 2.2
 enrage = SubResource("Resource_enrage")

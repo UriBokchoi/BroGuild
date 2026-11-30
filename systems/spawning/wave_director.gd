@@ -151,7 +151,7 @@ func spawn_elites(count: int) -> int:
 func spawn_around(enemy: EnemyData, center: Vector3, count: int, min_distance: float, max_distance: float) -> int:
 	if enemy == null:
 		return 0
-	var modifiers := data.scaling_at(get_difficulty()) if data else null
+	var modifiers := data.scaling_at(get_difficulty(), enemy.scaling_power) if data else null
 	var spawned := 0
 	for _index: int in count:
 		if spawn_one_around(enemy, center, min_distance, max_distance, modifiers):
@@ -243,7 +243,7 @@ func _spawn_at_difficulty(difficulty: float) -> Enemy:
 	if not feet.is_finite():
 		return null
 	var spawned := swarm.spawn(enemy, feet)
-	spawned.boost(data.scaling_at(difficulty))
+	spawned.boost(data.scaling_at(difficulty, enemy.scaling_power))
 	spawned.boost(stage_boost())
 	return spawned
 

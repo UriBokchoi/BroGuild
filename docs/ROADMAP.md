@@ -246,6 +246,35 @@ De fácil a difícil.
 - [x] Lo bloqueado, oculto como «???» (personajes, runas y objetos; las armas se ven), también en la selección
 - [x] Repaso del código: piezas comunes de las filas, parámetros en vez de números sueltos
 
+## Pedidos tras probar (5) (2026-11-27)
+De fácil a difícil. El análisis de Megabonk (sensación y números), cuando lo diga el diseñador.
+- [ ] Menos ruido de viento
+- [ ] Sin sonido al coger bro-monedas
+- [ ] Muñecos de nieve sin pesas; invierno menos blanco y con los senderos más marcados
+- [ ] Mejoras verdes un poco más comunes
+- [ ] Al elegir mejora, sin la descripción en las de armas y runas
+- [ ] Sin el texto azul de objetivos en la selección de nivel
+- [ ] El reloj del HUD, más arriba
+- [ ] Más dificultad: todos los enemigos con más vida, velocidad y resistencia al empuje; jefes más rápidos y más grandes; los niveles 2 y 3, más duros
+- [ ] Bro-tes con el triple de vida; Cardioadicto y Murciébro con el triple de vida, un poco más comunes y escalando mejor que los demás
+- [ ] El área de las pesas, algo más grande
+- [ ] «Volver a tirar»: el mismo precio en el círculo de setas y al subir de nivel
+- [ ] Imán al vencer al jefe de un tier
+- [ ] El portal del jefe se cruza con E (interactuar), no al pisarlo
+- [ ] Al pasar de tier, la dificultad sigue y sube de golpe
+- [ ] El jefe, si está muy lejos, desaparece y aparece cerca del jugador
+- [ ] Misiones: lo secreto también en el texto (la del Bárbaro decía «Bárbaro»); los nombres, por parámetros
+- [ ] Lo desbloqueado sale en un aviso llamativo en los resultados
+- [ ] La bola roja, arreglada; también para el Trolleador Cara, que además dispara
+- [ ] La racha pasa a ser el Día de paga: más oro cuantos más enemigos matas, y escala con la dificultad
+- [ ] El aviso de interactuar, encima de la cosa y mirando a la cámara (en Opciones, se puede volver a abajo)
+- [ ] La experiencia y lo que brilla, ocultos muy lejos; una niebla lejana que esconde lo que no se ve
+- [ ] En invierno, las áreas de armas y ataques se ven mejor
+- [ ] Menú principal y pausa un poco más pequeños, y recolocados
+- [ ] Editor de interfaz en Opciones (menú, partida y pausa): perfiles, de serie, ocultar, opacidad y tamaño
+- [ ] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija
+- [ ] Pruebas de dificultad con cada personaje y números equilibrados
+
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)
 - Raíles/ziplines y plataformas de salto

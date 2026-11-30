@@ -13,11 +13,12 @@ max_health = 12000.0
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("3_stats")
-move_speed = 4.2
+move_speed = 4.8
 acceleration = 25.0
 contact_damage = 20.0
 contact_interval = 0.9
 knockback = 12.0
+knockback_resistance = 75.0
 separation_radius = 3.0
 climb_speed = 5.5
 climb_height = 0.5
@@ -26,7 +27,6 @@ wall_climb_time = 1.2
 
 [resource]
 script = ExtResource("1_data")
-bro_coins = 5
 id = &"mr_brolympia"
 name_key = &"ENEMY_MR_BROLYMPIA_NAME"
 description_key = &"ENEMY_MR_BROLYMPIA_DESCRIPTION"
@@ -34,3 +34,4 @@ icon = ExtResource("98_icon")
 color = Color(1, 0.78, 0.2, 1)
 scene = ExtResource("4_scene")
 stat_sources = Array[Resource]([SubResource("Resource_health"), SubResource("Resource_stats")])
+bro_coins = 5

@@ -1943,3 +1943,17 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Cada mapa tiene su sonido de fondo, sintetizado como los demás: viento en bucle con rachas y llamadas de vez en cuando (pájaros en verano, un cuervo en otoño, el viento que silba en invierno; en la arena final, solo viento). El menú principal suena como el verano.
   - El ROADMAP tenía pendientes cosas ya hechas: el resumen de partida (los resultados) y los desbloqueos (las misiones). Quedan marcadas.
 - **Por qué:** lo pidió el diseñador: acabar lo que había a medias. Los volúmenes del fondo están puestos a ojo, por debajo de los efectos; se retocan en `data/audio/ambient/`.
+
+## 2026-11-27 · Más dificultad y ajustes rápidos
+- **Decisión:**
+  - Todos los enemigos tienen más vida (un 25 %) y van algo más rápidos (un 7 %), y tienen resistencia al empuje: la parte del empuje de los golpes que se quitan de encima (15–25 % los normales, 60–75 % los jefes).
+  - Los Bro-tes, el Cardioadicto y el Murciébro tienen el triple de vida. Los dos últimos salen algo más (pesos 0,09 y 0,08) y escalan mejor que los demás: los multiplicadores de la dificultad, elevados a 1,2.
+  - Los jefes van más rápidos y son más grandes (×1,3; el Trolleador, ×1,25).
+  - Los tiers 2 y 3 son más duros: enemigos un 35 % y un 75 % más fuertes (antes, 20 % y 50 %). La arena final, como el tier 3.
+  - Las mejoras raras (verdes) salen un poco más: peso 30 (antes, 25).
+  - El área de las pesas pasa de 3,5 a 4,5 m.
+  - Al elegir mejora, las cartas de lo que ya tienes no repiten la descripción. La selección de nivel ya no dice el objetivo.
+  - Las bro-monedas no suenan al recogerlas (`SfxBank.silent_pickups`). El viento suena 12 dB más bajo.
+  - El invierno es menos blanco (menos exposición y nieve más gris) y sus senderos se ven más. Los muñecos de nieve, sin pesas.
+  - Un enemigo que muere mientras sale del suelo encoge desde el tamaño que tenía (antes, primero crecía).
+- **Por qué:** lo pidió el diseñador tras probar: el juego era fácil y algunas cosas molestaban. Los números son un primer paso; se ajustarán con las pruebas por personaje.

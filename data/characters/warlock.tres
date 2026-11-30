@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="CharacterData" format=3]
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://doqdefbia1rfn"]
 
-[ext_resource type="Script" path="res://entities/player/characters/character_data.gd" id="1_data"]
-[ext_resource type="Script" path="res://core/stats/stat_modifier.gd" id="2_modifier"]
-[ext_resource type="Resource" path="res://data/weapons/evil_eye.tres" id="3_weapon"]
+[ext_resource type="Script" uid="uid://bft5d5wh4tyqk" path="res://entities/player/characters/character_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://is4y31g1paml" path="res://core/stats/stat_modifier.gd" id="2_modifier"]
+[ext_resource type="Resource" uid="uid://44sb2jog5res" path="res://data/weapons/evil_eye.tres" id="3_weapon"]
 [ext_resource type="PackedScene" path="res://entities/player/characters/passives/hex.tscn" id="4_passive"]
-[ext_resource type="Script" path="res://entities/player/characters/model/model_attachment.gd" id="5_attachment"]
+[ext_resource type="Script" uid="uid://0j8d013ejauu" path="res://entities/player/characters/model/model_attachment.gd" id="5_attachment"]
 [ext_resource type="PackedScene" path="res://assets/models/props/eye_orb.tscn" id="6_eye_orb"]
 [ext_resource type="PackedScene" path="res://assets/models/props/warlock_horns.tscn" id="7_warlock_horns"]
 [ext_resource type="PackedScene" path="res://assets/models/props/warlock_robe.tscn" id="8_warlock_robe"]
-[ext_resource type="Texture2D" path="res://assets/textures/icons/characters/warlock.svg" id="98_icon"]
+[ext_resource type="Texture2D" uid="uid://da2hv62uylqo4" path="res://assets/textures/icons/characters/warlock.svg" id="98_icon"]
 
 [sub_resource type="Resource" id="Resource_eye"]
 script = ExtResource("5_attachment")
