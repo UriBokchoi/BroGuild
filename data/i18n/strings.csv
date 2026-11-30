@@ -3,7 +3,6 @@ GAME_TITLE,Bro Guild,Bro Guild
 NUMBER_DECIMAL_SEPARATOR,",",.
 LANGUAGE_NAME,Español,English
 MENU_PLAY,Jugar,Play
-MENU_VERSION,v%s · alfa,v%s · alpha
 MENU_OPTIONS,Opciones,Options
 MENU_ARCHIVE,Archivo,Archive
 MENU_UPGRADES,Bro-mejoras,Bro upgrades
