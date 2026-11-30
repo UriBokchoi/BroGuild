@@ -47,7 +47,7 @@ const DISPLAY_SLANT := 0.16
 ## Las etiquetas que van con la letra de los títulos: gruesa e inclinada.
 const DISPLAY_LABELS: Array[StringName] = [
 	&"TitleLabel", &"HeaderLabel", &"VictoryLabel", &"DeathLineLabel", &"IntroTitleLabel",
-	&"AnnouncementLabel", &"SlotJackpotLabel", &"ClockLabel", &"ClockLabelOvertime",
+	&"AnnouncementLabel", &"SlotJackpotLabel",
 	&"MeterLabel",
 ]
 const TOGGLE_ON := preload("res://assets/textures/icons/ui/toggle_on.svg")
@@ -260,6 +260,9 @@ func _add_hud(theme: Theme) -> void:
 	# Reloj de la ronda, arriba en el centro; en rojo pasada la ronda.
 	_label_variation(theme, &"ClockLabel", 28, INK)
 	_label_variation(theme, &"ClockLabelOvertime", 28, HEALTH)
+	# El reloj, como siempre: su letra, sin contorno (solo la sombra).
+	for clock: StringName in [&"ClockLabel", &"ClockLabelOvertime"]:
+		theme.set_constant(&"outline_size", clock, 0)
 	# Dificultad, arriba a la derecha: una calavera y su valor. Encima, los enemigos derrotados.
 	_label_variation(theme, &"DifficultyLabel", 22, DIFFICULTY)
 	_label_variation(theme, &"KillsLabel", 22, INK)

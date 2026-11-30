@@ -2013,7 +2013,7 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Todos los textos y las cajas llevan un contorno negro fino, para leerse sobre el escenario. Las barras (vida, stamina, experiencia y las de los jefes) tienen el borde negro.
   - Las cajas tienen las esquinas biseladas, como placas, en vez de redondeadas; las monedas siguen redondas.
   - Los botones son gruesos: contorno negro y un borde de abajo que se hunde al pulsarlos (el texto baja con él).
-  - Títulos y avisos (el nombre del juego, la victoria, las frases de muerte, la bienvenida, los avisos, el reloj, el premio gordo) van en una letra más gruesa e inclinada.
+  - Títulos y avisos (el nombre del juego, la victoria, las frases de muerte, la bienvenida, los avisos, el premio gordo) van en una letra más gruesa e inclinada. El reloj se queda como estaba (su letra, sin contorno).
 - **Por qué:** lo pidió el diseñador: que se vea bien y que tenga personalidad, que no parezca una interfaz de plantilla.
 
 ## 2026-11-30 · Más feedback: tragaperras, cofres, Día de paga y modo diablo
