@@ -29,7 +29,8 @@ const GROUP := &"level_stages"
 @export_range(0.0, 3.0, 0.05, "suffix:s") var enter_time: float = 0.0
 ## Tamaño al que encoge el jugador al entrar en el portal.
 @export_range(0.01, 1.0, 0.01) var enter_scale: float = 1.0
-## Dificultad que sube de golpe al pasar a la fase siguiente, sobre la que se trae.
+## Dificultad que sube de golpe al pasar a la fase siguiente, sobre la que se trae. Las oleadas de
+## esas fases tienen el codo de la prórroga corrido esto mismo (minuto 10 = dificultad 10 + salto).
 @export_range(0.0, 20.0, 0.5) var tier_jump: float = 0.0
 
 ## Las fases de esta partida, en orden.

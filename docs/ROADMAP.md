@@ -273,7 +273,7 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Menú principal y pausa un poco más pequeños, y recolocados
 - [x] Editor de interfaz en Opciones (menú, partida y pausa): perfiles, de serie, ocultar, opacidad y tamaño
 - [x] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija
-- [ ] Pruebas de dificultad con cada personaje y números equilibrados
+- [x] Pruebas de dificultad con cada personaje y números equilibrados
 
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)

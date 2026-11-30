@@ -178,7 +178,7 @@ func _pick_row(title: String, options: Array[Resource], action: Callable) -> Opt
 	pick.focus_mode = Control.FOCUS_NONE
 	pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for option: Resource in options:
-		pick.add_item(String(option.get(&"id")))
+		pick.add_item(String(option.get(&"id") as StringName))
 	row.add_child(pick)
 	row.add_child(make_button("go", action))
 	add_child(row)

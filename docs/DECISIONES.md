@@ -1999,3 +1999,10 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
 ## 2026-11-27 · Más trucos en la consola de depuración
 - **Decisión:** el panel F3 tiene una sección `tools`. Sus campos (oro, niveles y dificultad de más) no hacen nada hasta pulsar «actualizar», que los aplica todos a la vez. Además, listas para dar el arma, la runa o el objeto que se elija (o subirlo si ya se lleva), sacar el enemigo elegido (cuántos y si élites), curar, matar a todos y sacar al jefe.
 - **Por qué:** lo pidió el diseñador, para probar sin jugar partidas enteras.
+
+## 2026-11-27 · Pruebas de dificultad y equilibrio por personaje
+- **Decisión:**
+  - Con la simulación (`tools/sim_balance.gd`), el Pícaro casi no hacía daño a la horda (13 % de la media; al jefe, el que más). La daga rebota ahora a 4 enemigos (antes 2) y a 7 m: su daño a la horda sube de 76 a 130 por segundo y al jefe sigue igual. La explosión del bastón del Mago baja de 2,2 a 1,9 m (seguía muy por encima con la horda apretada de la simulación). Entre una ejecución y otra hay un 20 % de ruido: no se afina más fino.
+  - Al medir cuánta vida enemiga entra por segundo en cada tier salió un fallo del salto entre tiers: las oleadas de otoño e invierno tenían el codo de la prórroga en la dificultad 10, que con el salto de 3 llegaba en el minuto 7, antes que el jefe (unos 12.000 de vida por segundo en el minuto 9). Ahora sus curvas lo tienen en 13: la prórroga llega en el minuto 10 en los tres tiers.
+  - Vida que entra por segundo, minutos 1, 5 y 9: verano 62, 258 y 825; otoño 256, 869 y 1409; invierno 332, 1126 y 1826. Cada tier empieza por encima del inicio del anterior y acaba por encima de su final.
+- **Por qué:** lo pidió el diseñador (pruebas con cada personaje y números equilibrados). El análisis de Megabonk queda para cuando lo diga.
