@@ -4,7 +4,8 @@ extends GutTest
 ## máxima), le sigue mientras apunta, se queda quieta para esquivarla y revienta;
 ## las Series apuntan con su franja, embisten en línea recta con más daño y repiten; los Bro-tes
 ## piden refuerzos tras llamarlos (más con rabia). Por debajo de la mitad de su vida entra en rabia
-## una sola vez (más rápido) sin rellenarse la vida; al volver a salir es el de siempre.
+## una sola vez (más rápido) sin rellenarse la vida; al volver a salir es el de siempre. Si se queda
+## muy lejos, se hunde y sale cerca del objetivo.
 
 const ENT_TRAINER := preload("res://data/enemies/ent_trainer.tres")
 const SAPLING := preload("res://data/enemies/sapling.tres")
@@ -118,3 +119,20 @@ func _enrage() -> void:
 
 func _on_summon(enemy: EnemyData, count: int, _center: Vector3, _min_distance: float, _max_distance: float) -> void:
 	_calls.append([enemy, count])
+
+
+func test_far_from_its_target_it_sinks_and_comes_out_near() -> void:
+	await wait_seconds(_boss.appear_time + 0.1)
+	var target := _boss.global_position + Vector3(_boss.teleport_distance + 20.0, 0.0, 0.0)
+	assert_true(_boss.is_too_far(target))
+	var none := PackedVector3Array()
+	_boss.physics_step(0.05, target, true, none, none)
+	assert_true(_boss.is_teleporting(), "se hunde")
+	for _tick: int in ceili(_boss.teleport_time / 0.05) + 1:
+		_boss.physics_step(0.05, target, true, none, none)
+	assert_false(_boss.is_teleporting())
+	var flat := Vector2(_boss.global_position.x - target.x, _boss.global_position.z - target.z)
+	assert_almost_eq(flat.length(), _boss.teleport_reach, 0.5, "sale cerca del objetivo")
+	assert_lt(_boss.global_position.x, target.x, "por el lado por el que venía")
+	assert_true(_boss.is_appearing(), "sale del suelo")
+	assert_false(_boss.is_too_far(target))

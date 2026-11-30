@@ -46,6 +46,8 @@ signal chest_opened
 ## Sale un objeto pasivo (de un cofre, del jefe): el HUD revela [param item] durante
 ## [param reveal_time] segundos y luego llega al jugador.
 signal item_revealed(item: PassiveItemData, reveal_time: float)
+## Los resultados enseñan [param count] cosas recién desbloqueadas (el aviso llamativo).
+signal unlocks_shown(count: int)
 ## No se pudo abrir un cofre: falta oro (cuesta [param cost]).
 signal chest_denied(cost: int)
 ## Murió [param enemy] (aún en su sitio, con su tipo y sus stats): botín, experiencia, Archivo…

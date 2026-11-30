@@ -12,6 +12,7 @@ var _inventory: PassiveInventory
 
 
 func before_each() -> void:
+	RunState.rerolls = 0
 	var stats := StatsComponent.new()
 	for source: Resource in [OffenseData.new(), HealthData.new(), MovementData.new(), StaminaData.new(), ProgressionData.new(), MovementSynergyData.new()]:
 		stats.sources.append(source)
@@ -58,8 +59,8 @@ func test_reroll_costs_gold_more_each_time_and_brings_other_items() -> void:
 	var wallet := WalletComponent.new()
 	add_child_autofree(wallet)
 	_panel.wallet = wallet
-	var first := _panel.reroll_cost
-	var second := roundi(_panel.reroll_cost * _panel.reroll_growth)
+	var first := _panel.level_up.reroll_cost_at(0)
+	var second := _panel.level_up.reroll_cost_at(1)
 	wallet.add(float(first + second))
 	EventBus.item_choice_offered.emit([HORSESHOE, TORCH, EXCALIBRO] as Array[PassiveItemData])
 	assert_eq(_panel.current_reroll_cost(), first)
@@ -73,3 +74,9 @@ func test_reroll_costs_gold_more_each_time_and_brings_other_items() -> void:
 	assert_true(_panel.reroll())
 	assert_false(_panel.can_reroll(), "sin oro, no")
 	assert_false(_panel.reroll())
+
+
+func test_shares_the_reroll_price_with_level_ups() -> void:
+	RunState.rerolls = 2
+	assert_eq(_panel.current_reroll_cost(), _panel.level_up.reroll_cost_at(2), "el precio va por los usos de la partida")
+	RunState.rerolls = 0

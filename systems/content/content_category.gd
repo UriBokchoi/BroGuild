@@ -8,6 +8,8 @@ extends Resource
 @export var id: StringName = &""
 ## Clave de traducción del nombre (el de la pestaña).
 @export var name_key: StringName = &""
+## Clave de traducción de uno solo («Personaje», «Arma»…): la de los avisos de lo desbloqueado.
+@export var entry_key: StringName = &""
 ## Clave de traducción de cómo se descubre lo que aún no se ha descubierto.
 @export var hint_key: StringName = &""
 ## Stats de sus datos que enseña el Archivo de cada entrada, en orden (las de su arma o sus

@@ -67,7 +67,7 @@ func test_once_the_boss_is_out_it_stops_asking() -> void:
 func test_beating_the_boss_opens_it_and_only_the_player_crosses_it() -> void:
 	var player := PlayerScene.instantiate() as Player
 	add_child_autofree(player)
-	_portal.exit_area.body_entered.emit(player)
+	_portal.interactable.interact(player)
 	assert_eq(_exits, 0, "cerrado no deja pasar")
 	EventBus.boss_spawned.emit(&"ENEMY_ENT_TRAINER_NAME")
 	EventBus.boss_defeated.emit(&"BROSQUE_VICTORY", 120.0, 2.0)
@@ -76,10 +76,12 @@ func test_beating_the_boss_opens_it_and_only_the_player_crosses_it() -> void:
 	await wait_seconds(_portal.open_time + 0.1)
 	var charge: float = _portal.vortex.get_instance_shader_parameter(&"charge")
 	assert_almost_eq(charge, 1.0, 0.01, "remolino a tope")
-	_portal.exit_area.body_entered.emit(autofree(StaticBody3D.new()))
+	assert_true(_portal.interactable.enabled, "abierto, se usa con «interactuar»")
+	assert_eq(_portal.interactable.prompt_key, _portal.cross_key)
+	_portal.interactable.interact(autofree(StaticBody3D.new()) as Node3D)
 	assert_eq(_exits, 0, "solo cuenta el jugador")
-	_portal.exit_area.body_entered.emit(player)
-	_portal.exit_area.body_entered.emit(player)
+	_portal.interactable.interact(player)
+	_portal.interactable.interact(player)
 	assert_eq(_exits, 1, "una sola vez")
 
 

@@ -58,6 +58,8 @@ extends Resource
 @export var slot_results: Dictionary[StringName, SoundCue] = {}
 @export var slot_won: SoundCue
 @export var slot_jackpot: SoundCue
+## El aviso de lo desbloqueado en los resultados.
+@export var unlocks_shown: SoundCue
 
 @export_group("hordes")
 ## Aviso de que viene una horda (un cuerno de guerra).

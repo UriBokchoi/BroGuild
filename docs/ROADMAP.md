@@ -248,23 +248,23 @@ De fácil a difícil.
 
 ## Pedidos tras probar (5) (2026-11-27)
 De fácil a difícil. El análisis de Megabonk (sensación y números), cuando lo diga el diseñador.
-- [ ] Menos ruido de viento
-- [ ] Sin sonido al coger bro-monedas
-- [ ] Muñecos de nieve sin pesas; invierno menos blanco y con los senderos más marcados
-- [ ] Mejoras verdes un poco más comunes
-- [ ] Al elegir mejora, sin la descripción en las de armas y runas
-- [ ] Sin el texto azul de objetivos en la selección de nivel
-- [ ] El reloj del HUD, más arriba
-- [ ] Más dificultad: todos los enemigos con más vida, velocidad y resistencia al empuje; jefes más rápidos y más grandes; los niveles 2 y 3, más duros
-- [ ] Bro-tes con el triple de vida; Cardioadicto y Murciébro con el triple de vida, un poco más comunes y escalando mejor que los demás
-- [ ] El área de las pesas, algo más grande
-- [ ] «Volver a tirar»: el mismo precio en el círculo de setas y al subir de nivel
-- [ ] Imán al vencer al jefe de un tier
-- [ ] El portal del jefe se cruza con E (interactuar), no al pisarlo
-- [ ] Al pasar de tier, la dificultad sigue y sube de golpe
-- [ ] El jefe, si está muy lejos, desaparece y aparece cerca del jugador
-- [ ] Misiones: lo secreto también en el texto (la del Bárbaro decía «Bárbaro»); los nombres, por parámetros
-- [ ] Lo desbloqueado sale en un aviso llamativo en los resultados
+- [x] Menos ruido de viento
+- [x] Sin sonido al coger bro-monedas
+- [x] Muñecos de nieve sin pesas; invierno menos blanco y con los senderos más marcados
+- [x] Mejoras verdes un poco más comunes
+- [x] Al elegir mejora, sin la descripción en las de armas y runas
+- [x] Sin el texto azul de objetivos en la selección de nivel
+- [x] El reloj del HUD, más arriba
+- [x] Más dificultad: todos los enemigos con más vida, velocidad y resistencia al empuje; jefes más rápidos y más grandes; los niveles 2 y 3, más duros
+- [x] Bro-tes con el triple de vida; Cardioadicto y Murciébro con el triple de vida, un poco más comunes y escalando mejor que los demás
+- [x] El área de las pesas, algo más grande
+- [x] «Volver a tirar»: el mismo precio en el círculo de setas y al subir de nivel
+- [x] Imán al vencer al jefe de un tier
+- [x] El portal del jefe se cruza con E (interactuar), no al pisarlo
+- [x] Al pasar de tier, la dificultad sigue y sube de golpe
+- [x] El jefe, si está muy lejos, desaparece y aparece cerca del jugador
+- [x] Misiones: lo secreto también en el texto (la del Bárbaro decía «Bárbaro»); los nombres, por parámetros
+- [x] Lo desbloqueado sale en un aviso llamativo en los resultados
 - [ ] La bola roja, arreglada; también para el Trolleador Cara, que además dispara
 - [ ] La racha pasa a ser el Día de paga: más oro cuantos más enemigos matas, y escala con la dificultad
 - [ ] El aviso de interactuar, encima de la cosa y mirando a la cámara (en Opciones, se puede volver a abajo)

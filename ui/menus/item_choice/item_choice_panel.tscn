@@ -4,6 +4,7 @@
 [ext_resource type="Shader" path="res://vfx/shaders/screen_blur.gdshader" id="2_blur"]
 [ext_resource type="PackedScene" path="res://ui/widgets/gold_counter.tscn" id="3_gold"]
 [ext_resource type="Resource" path="res://data/choice_shrines/mushroom_ring.tres" id="4_pool"]
+[ext_resource type="Resource" path="res://data/progression/level_up.tres" id="90_level_up"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("2_blur")
@@ -15,8 +16,7 @@ process_mode = 3
 layer = 30
 script = ExtResource("1_panel")
 pool = ExtResource("4_pool")
-reroll_cost = 10
-reroll_growth = 1.5
+level_up = ExtResource("90_level_up")
 appear_root = NodePath("Center/Content")
 stats_hint = NodePath("Center/Content/StatsHint")
 fit_to_screen = true

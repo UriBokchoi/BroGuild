@@ -55,6 +55,7 @@ func _ready() -> void:
 	EventBus.boss_key_collected.connect(func() -> void: play(bank.boss_key_collected))
 	EventBus.chest_denied.connect(func(_cost: int) -> void: play(bank.chest_denied))
 	EventBus.item_revealed.connect(_on_item_revealed)
+	EventBus.unlocks_shown.connect(func(_count: int) -> void: play(bank.unlocks_shown))
 	EventBus.slot_spun.connect(func(_data: SlotMachineData, _results: Array[SlotSymbol]) -> void: play(bank.slot_spun))
 	EventBus.slot_resolved.connect(_on_slot_resolved)
 	EventBus.upgrade_spin_ticked.connect(func() -> void: play(bank.upgrade_spin_tick))

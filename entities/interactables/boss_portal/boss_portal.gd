@@ -4,7 +4,8 @@ extends Node3D
 ## ranuras de las llaves. Al usarlo pide sacar al jefe, y al acabar la ronda lo pide solo.
 ##
 ## El remolino dice en qué punto está: apagado, vivo con todas las llaves, y dorado y abierto con el
-## jefe vencido. Abierto, avisa de dónde está (para la flecha) y cruzarlo pasa el nivel.
+## jefe vencido. Abierto, avisa de dónde está (para la flecha) y se cruza con «interactuar», que pasa
+## el nivel.
 
 @export var interactable: Interactable
 ## Dónde aparece el jefe.
@@ -16,13 +17,15 @@ extends Node3D
 ## El remolino del aro (con [code]portal_vortex.gdshader[/code]: su parámetro de instancia
 ## [code]charge[/code] va de 0, apagado, a 1, abierto).
 @export var vortex: GeometryInstance3D
-## Zona dentro del aro que, abierto el portal, pasa el nivel al cruzarla.
+## El centro del aro: adonde apunta la flecha al abrirse.
 @export var exit_area: Area3D
 ## Aviso de «interactuar» si faltan llaves (con dos [code]%d[/code]: las que lleva y las que hacen
 ## falta).
 @export var locked_key: StringName = &""
 ## Aviso de «interactuar» con todas las llaves.
 @export var ready_key: StringName = &""
+## Aviso de «interactuar» con el portal abierto (cruzarlo).
+@export var cross_key: StringName = &""
 ## Cuánto se aviva el remolino en cada punto (0 = apagado, 1 = abierto).
 @export_range(0.0, 1.0, 0.05) var idle_charge: float = 0.15
 @export_range(0.0, 1.0, 0.05) var ready_charge: float = 0.5
@@ -48,7 +51,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	interactable.interacted.connect(_on_interacted)
-	exit_area.body_entered.connect(_on_exit_entered)
+	# Solo marca dónde está la puerta: se cruza con «interactuar».
 	exit_area.monitoring = false
 	_refresh()
 	if hidden_until_open and not _open:
@@ -66,7 +69,7 @@ func is_ready() -> bool:
 	return _keys >= _needed
 
 
-## ¿Está abierto (jefe vencido: cruzarlo pasa el nivel)?
+## ¿Está abierto (jefe vencido: cruzarlo con «interactuar» pasa el nivel)?
 func is_open() -> bool:
 	return _open
 
@@ -82,8 +85,13 @@ func _refresh() -> void:
 	beam.visible = is_ready() and not _used
 	if not _open:
 		vortex.set_instance_shader_parameter(&"charge", ready_charge if is_ready() or _used else idle_charge)
-	# El Label que muestra el aviso no encuentra la clave y lo deja tal cual.
-	interactable.prompt_key = ready_key if is_ready() else StringName(tr(locked_key) % [_keys, _needed])
+	if _open:
+		interactable.prompt_key = cross_key
+	elif is_ready():
+		interactable.prompt_key = ready_key
+	else:
+		# El Label que muestra el aviso no encuentra la clave y lo deja tal cual.
+		interactable.prompt_key = StringName(tr(locked_key) % [_keys, _needed])
 
 
 func _request(forced: bool) -> void:
@@ -91,12 +99,13 @@ func _request(forced: bool) -> void:
 		EventBus.boss_summon_requested.emit(boss_spawn.global_position, forced)
 
 
-## Se abre: el remolino se vuelve dorado poco a poco y la puerta deja pasar.
+## Se abre: el remolino se vuelve dorado poco a poco y se puede cruzar con «interactuar».
 func _open_portal() -> void:
 	_open = true
 	if hidden_until_open:
 		_appear()
-	exit_area.set_deferred(&"monitoring", true)
+	interactable.enabled = true
+	_refresh()
 	var tween := create_tween()
 	tween.tween_method(
 		func(charge: float) -> void: vortex.set_instance_shader_parameter(&"charge", charge),
@@ -113,8 +122,11 @@ func _appear() -> void:
 	create_tween().tween_property(self, ^"scale", Vector3.ONE, open_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-func _on_interacted(_by: Node3D) -> void:
-	_request(false)
+func _on_interacted(by: Node3D) -> void:
+	if _open:
+		_cross(by)
+	else:
+		_request(false)
 
 
 func _on_keys_changed(keys: int, needed: int) -> void:
@@ -139,8 +151,10 @@ func _on_boss_defeated(_victory_key: StringName, _seconds: float, _bonus: float)
 		_open_portal()
 
 
-func _on_exit_entered(body: Node3D) -> void:
-	# Solo cuenta el jugador, y una vez.
-	if _open and not _crossed and body is Player:
-		_crossed = true
-		EventBus.level_exit_reached.emit()
+## Lo cruza [param by]: solo cuenta el jugador, y una vez.
+func _cross(by: Node3D) -> void:
+	if _crossed or not by is Player:
+		return
+	_crossed = true
+	interactable.enabled = false
+	EventBus.level_exit_reached.emit()

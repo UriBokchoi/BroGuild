@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://ui/menus/results/results_panel.gd" id="1_results"]
 [ext_resource type="Shader" path="res://vfx/shaders/screen_blur.gdshader" id="2_blur"]
+[ext_resource type="Script" path="res://ui/menus/results/unlock_popup.gd" id="3_unlock"]
+[ext_resource type="Resource" path="res://data/content.tres" id="4_content"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 resource_local_to_scene = true
@@ -69,6 +71,17 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "RESULTS_RETRY"
+
+[node name="UnlockPopup" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_unlock")
+content = ExtResource("4_content")
 
 [node name="Quit" type="Button" parent="Center/Content/Body/Buttons"]
 unique_name_in_owner = true

@@ -1957,3 +1957,14 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - El invierno es menos blanco (menos exposición y nieve más gris) y sus senderos se ven más. Los muñecos de nieve, sin pesas.
   - Un enemigo que muere mientras sale del suelo encoge desde el tamaño que tenía (antes, primero crecía).
 - **Por qué:** lo pidió el diseñador tras probar: el juego era fácil y algunas cosas molestaban. Los números son un primer paso; se ajustarán con las pruebas por personaje.
+
+## 2026-11-27 · Tiers que siguen, portal con E y aviso de lo desbloqueado
+- **Decisión:**
+  - Al pasar de tier, la dificultad no vuelve a 0: sigue (la de la fase y la del tiempo jugado) y sube de golpe 3. Para que no salte a lo de la prórroga, las curvas de las oleadas, del jefe y de los minibosses cuentan desde lo que se trae: el tier nuevo empieza como en el minuto 3, con sus enemigos más fuertes (su `strength`).
+  - El portal del jefe abierto se cruza con E («Cruzar el portal»), no al pisarlo.
+  - Al vencer al jefe de un tier, toda la experiencia vuela hacia el jugador (como el imán).
+  - El jefe que se queda a más de 40 m del jugador se hunde en el suelo y sale a 12 m de él.
+  - «Volver a tirar» tiene un solo precio en la partida: el del círculo de setas y el de subir de nivel suben juntos.
+  - Los textos de las misiones llevan huecos que se rellenan con sus datos (nivel, personaje, arma, enemigos). Lo secreto aún bloqueado sale como «???» (la misión del Bárbaro decía su nombre).
+  - Lo desbloqueado sale en los resultados en un aviso grande: «¡DESBLOQUEADO!», una carta por cosa nueva, confeti y sonido.
+- **Por qué:** lo pidió el diseñador. Lo de las curvas es mío: con la dificultad entera, el tier 2 empezaría en la prórroga del 1 (vida ×9 y subiendo), imposible.

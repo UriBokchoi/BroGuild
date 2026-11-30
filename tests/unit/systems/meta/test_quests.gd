@@ -125,3 +125,31 @@ func test_the_profile_remembers_which_completed_quests_are_unseen() -> void:
 	assert_eq(loaded.unseen_quests.size(), 2, "varias a la vez")
 	loaded.mark_quests_seen()
 	assert_false(loaded.is_unseen(&"hammer"))
+
+
+func test_descriptions_take_their_numbers_and_names_from_the_quest() -> void:
+	var hammer := QUESTS.quest_for(HAMMER)
+	var text := hammer.describe()
+	assert_true(text.contains(str(hammer.item_level)), "el nivel del arma, de la misión")
+	assert_true(text.contains(tr(SWORD.name_key)), "el nombre del arma, de su recurso")
+	assert_false(text.contains("{"), "sin huecos por rellenar")
+	for quest: QuestData in QUESTS.quests:
+		assert_false(quest.describe().contains("{"), "%s: hueco sin rellenar" % quest.id)
+
+
+func test_a_secret_name_shows_as_question_marks_until_unlocked() -> void:
+	var content := preload("res://data/content.tres") as ContentCatalog
+	var barbarian := preload("res://data/characters/barbarian.tres") as CharacterData
+	var bloodlust: QuestData
+	for quest: QuestData in QUESTS.quests:
+		if quest.character == barbarian:
+			bloodlust = quest
+	assert_not_null(bloodlust, "hay una misión con el Bárbaro")
+	if bloodlust == null:
+		return
+	var profile := PlayerProfile.new()
+	var text := QUESTS.describe(bloodlust, content, profile)
+	assert_false(text.contains(tr(barbarian.name_key)), "con el Bárbaro bloqueado, no se dice")
+	assert_true(text.contains(tr(&"QUESTS_SECRET")))
+	profile.complete_quest(QUESTS.quest_for(barbarian).id, 0.0)
+	assert_true(QUESTS.describe(bloodlust, content, profile).contains(tr(barbarian.name_key)), "desbloqueado, sí")

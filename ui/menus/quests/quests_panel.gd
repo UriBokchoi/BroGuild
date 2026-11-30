@@ -164,7 +164,7 @@ func _row(quest: QuestData, alternate: bool) -> PanelContainer:
 	var rewards := RowParts.label(_reward_text(quest, done), &"StatNameLabel")
 	rewards.name = "Rewards"
 	text.add_child(rewards)
-	text.add_child(RowParts.label(String(quest.description_key), &"StatBaseLabel", true))
+	text.add_child(RowParts.label(catalog.describe(quest, content, Save.profile), &"StatBaseLabel", true))
 	var state := RowParts.label(_state_text(quest, done), &"StatModifiedLabel" if done else &"StatBaseLabel")
 	state.name = "State"
 	state.size_flags_vertical = Control.SIZE_SHRINK_CENTER

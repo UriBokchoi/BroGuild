@@ -113,7 +113,7 @@ func _show_secret(character: CharacterData) -> void:
 	_name.text = secret
 	_name.add_theme_color_override(&"font_color", secret_name_color)
 	var quest := quests.quest_for(character)
-	_description.text = tr(&"CHARACTER_UNLOCK_HINT") % tr(quest.description_key) if quest else secret
+	_description.text = tr(&"CHARACTER_UNLOCK_HINT") % quests.describe(quest, content, Save.profile) if quest else secret
 	_weapon_icon.texture = null
 	_weapon_name.text = secret
 	_passive_name.text = secret
@@ -215,7 +215,7 @@ func _character_button(character: CharacterData) -> Button:
 	if is_locked(character):
 		button.disabled = true
 		button.text = tr(&"CHARACTER_LOCKED") if is_secret(character) else tr(character.name_key)
-		button.tooltip_text = tr(quests.quest_for(character).description_key)
+		button.tooltip_text = quests.describe(quests.quest_for(character), content, Save.profile)
 	return button
 
 

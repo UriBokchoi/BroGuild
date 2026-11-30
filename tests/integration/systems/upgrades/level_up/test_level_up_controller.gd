@@ -15,6 +15,7 @@ var _controller: LevelUpController
 
 
 func before_each() -> void:
+	RunState.rerolls = 0
 	_player = PlayerScene.instantiate() as Player
 	add_child_autofree(_player)
 	_panel = PanelScene.instantiate() as LevelUpPanel

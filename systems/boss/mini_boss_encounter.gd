@@ -48,7 +48,7 @@ func _physics_process(_delta: float) -> void:
 ## si no hubo sitio o su escena no es un [Boss].
 func summon(data: MiniBossData) -> Boss:
 	var center := director.target.global_position
-	var modifiers := data.scaling_at(director.get_difficulty())
+	var modifiers := data.scaling_at(director.curve_difficulty())
 	var enemy := director.spawn_one_around(data.enemy, center, data.min_distance, data.max_distance, modifiers)
 	var boss := enemy as Boss
 	if boss == null:

@@ -22,8 +22,7 @@ var rng: RandomNumberGenerator
 var _catalog: Array[ItemData] = []
 ## Elecciones por hacer, por orden: [code]true[/code] si es gratis (no de subir de nivel).
 var _queue: Array[bool] = []
-## Veces que ha vuelto a tirar en la partida (sube el coste).
-var _rerolls: int = 0
+
 ## Saltos y vetos usados en la partida, y lo vetado (ya no sale).
 var _skips_used: int = 0
 var _bans_used: int = 0
@@ -78,9 +77,10 @@ func double_chance() -> float:
 	return data.double_chance_with(player.stats.get_value(&"luck"))
 
 
-## Lo que cuesta ahora volver a tirar.
+## Lo que cuesta ahora volver a tirar (el mismo precio que en el círculo de setas: ver
+## [member RunState.rerolls]).
 func reroll_cost() -> int:
-	return data.reroll_cost_at(_rerolls)
+	return data.reroll_cost_at(RunState.rerolls)
 
 
 ## Aplica [param option] al jugador: añade el objeto o lo sube de nivel.
@@ -155,7 +155,7 @@ func _offer() -> void:
 func _on_reroll_requested() -> void:
 	if _queue.is_empty() or not player.wallet.spend(reroll_cost()):
 		return
-	_rerolls += 1
+	RunState.rerolls += 1
 	_offer()
 
 

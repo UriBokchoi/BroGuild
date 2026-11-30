@@ -3,7 +3,8 @@ extends GutTest
 ## RunRecorder bajo una frase de muerte al azar, con el foco en «Reintentar» (que lleva su tecla);
 ## Esc no la cierra. Al ganar (cruzar el portal del jefe), tras su espera, la victoria con su premio
 ## por rapidez; morir después no la cambia. Si la partida entró en los récords, su puesto.
-## Reintentar y Salir van por el flujo del juego (RunFlow).
+## Reintentar y Salir van por el flujo del juego (RunFlow). Lo desbloqueado sale en un aviso encima,
+## que se cierra (también con la tecla de reintentar) sin cerrar los resultados.
 
 const PanelScene := preload("res://ui/menus/results/results_panel.tscn")
 
@@ -127,3 +128,27 @@ func test_a_death_has_no_boss_bonus() -> void:
 	_panel.open()
 	assert_false(_panel.is_victory())
 	assert_false(_panel.get_rows().has("RESULTS_BOSS_BONUS"))
+
+
+func test_nothing_unlocked_means_no_popup() -> void:
+	_panel.open()
+	assert_false(_panel.get_unlock_popup().visible)
+
+
+func test_what_was_unlocked_pops_up_over_the_results() -> void:
+	var quests := preload("res://data/meta/quests.tres") as QuestCatalog
+	var quest := quests.quests[0]
+	_recorder.completed_quests.append(quest)
+	watch_signals(EventBus)
+	_panel.open()
+	var popup := _panel.get_unlock_popup()
+	assert_true(popup.visible, "el aviso sale encima")
+	assert_eq(popup.get_names().size(), quest.rewards.size(), "una carta por cosa nueva")
+	assert_eq(popup.get_names()[0], String(quest.rewards[0].get(&"name_key") as StringName))
+	assert_signal_emitted(EventBus, "unlocks_shown", "con su sonido")
+	var retry := InputEventAction.new()
+	retry.action = InputActions.RETRY
+	retry.pressed = true
+	popup._input(retry)
+	assert_false(popup.visible, "la tecla de reintentar solo cierra el aviso")
+	assert_true(_panel.is_open(), "los resultados siguen")

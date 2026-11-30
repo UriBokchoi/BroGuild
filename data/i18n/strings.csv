@@ -21,13 +21,13 @@ QUESTS_TAB_DONE,Completadas (%d),Completed (%d)
 QUESTS_DONE_AT,Completada el %s,Completed on %s
 QUESTS_EMPTY_PENDING,¡Lo has completado todo!,You've completed everything!
 QUESTS_EMPTY_DONE,Aún no has completado ninguna. Se cumplen solas al acabar una partida.,You haven't completed any yet. They complete on their own when a run ends.
-QUEST_HAMMER_DESC,Sube la espada a nivel 10 y gana una partida.,Get the sword to level 10 and win a run.
-QUEST_AXE_DESC,Llega a nivel 30 con el Guerrero.,Reach level 30 as the Warrior.
-QUEST_WARLOCK_DESC,Llega a nivel 30 con el Mago.,Reach level 30 as the Mage.
-QUEST_PALADIN_DESC,Sube el martillo a nivel 10 y gana una partida.,Get the hammer to level 10 and win a run.
-QUEST_BARBARIAN_DESC,Sube el hacha a nivel 10 y gana una partida.,Get the axe to level 10 and win a run.
-QUEST_BLOODLUST_DESC,Llega a nivel 50 con el Bárbaro.,Reach level 50 as the Barbarian.
-QUEST_KEEN_EYE_DESC,Derrota a 2500 enemigos en una sola partida.,Defeat 2500 enemies in a single run.
+QUEST_HAMMER_DESC,Sube tu {item} a nivel {item_level} y gana una partida.,Get your {item} to level {item_level} and win a run.
+QUEST_AXE_DESC,Llega a nivel {level} jugando con {character}.,Reach level {level} playing as {character}.
+QUEST_WARLOCK_DESC,Llega a nivel {level} jugando con {character}.,Reach level {level} playing as {character}.
+QUEST_PALADIN_DESC,Sube tu {item} a nivel {item_level} y gana una partida.,Get your {item} to level {item_level} and win a run.
+QUEST_BARBARIAN_DESC,Sube tu {item} a nivel {item_level} y gana una partida.,Get your {item} to level {item_level} and win a run.
+QUEST_BLOODLUST_DESC,Llega a nivel {level} jugando con {character}.,Reach level {level} playing as {character}.
+QUEST_KEEN_EYE_DESC,Derrota a {kills} enemigos en una sola partida.,Defeat {kills} enemies in a single run.
 CHARACTER_LOCKED,???,???
 CHARACTER_UNLOCK_HINT,Para desbloquearlo: %s,To unlock it: %s
 UPGRADES_TITLE,Bro-mejoras,Bro upgrades
@@ -108,6 +108,8 @@ RESULTS_TIME,Tiempo,Time
 RESULTS_BRO_COINS,Bro-monedas,Bro coins
 RESULTS_BRO_COINS_VALUE,+%d,+%d
 RESULTS_UNLOCKED,¡Desbloqueado!,Unlocked!
+RESULTS_UNLOCK_TITLE,¡DESBLOQUEADO!,UNLOCKED!
+RESULTS_UNLOCK_OK,¡Vamos!,Let's go!
 COMPASS_N,N,N
 COMPASS_E,E,E
 COMPASS_S,S,S
@@ -142,6 +144,7 @@ INTERACT_CHEST,"Abrir el cofre (%d de oro)","Open the chest (%d gold)"
 INTERACT_BOSS_KEY,Coger la tarjeta de socio,Grab the membership card
 BOSS_PORTAL_LOCKED,Faltan tarjetas de socio (%d de %d),Membership cards missing (%d of %d)
 BOSS_PORTAL_READY,Abrir el portal del Ent-renador,Open the Ent Trainer's portal
+BOSS_PORTAL_CROSS,Cruzar el portal,Go through the portal
 HUD_BOSS_KEYS,%d/%d,%d/%d
 CHEST_NOT_ENOUGH_GOLD,Te falta oro: cuesta %d,Not enough gold: it costs %d
 SLOT_WIN_GOLD,¡+%d de oro!,+%d gold!
@@ -580,6 +583,11 @@ ARCHIVE_CATEGORY_WEAPONS,Armas,Weapons
 ARCHIVE_CATEGORY_RUNES,Runas,Runes
 ARCHIVE_CATEGORY_ITEMS,Objetos,Items
 ARCHIVE_CATEGORY_ENEMIES,Enemigos,Enemies
+ARCHIVE_ENTRY_CHARACTER,Personaje,Character
+ARCHIVE_ENTRY_WEAPON,Arma,Weapon
+ARCHIVE_ENTRY_RUNE,Runa,Rune
+ARCHIVE_ENTRY_ITEM,Objeto,Item
+ARCHIVE_ENTRY_ENEMY,Enemigo,Enemy
 ARCHIVE_HINT_CHARACTERS,Juega una partida con este personaje para descubrirlo.,Play a run with this character to discover it.
 ARCHIVE_HINT_WEAPONS,Consigue esta arma en una partida para descubrirla.,Get this weapon in a run to discover it.
 ARCHIVE_HINT_RUNES,Consigue esta runa en una partida para descubrirla.,Get this rune in a run to discover it.

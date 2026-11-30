@@ -291,6 +291,7 @@ slot_results = Dictionary[StringName, ExtResource("2_cue")]({
 })
 slot_won = SubResource("Cue_slot_won")
 slot_jackpot = SubResource("Cue_slot_jackpot")
+unlocks_shown = SubResource("Cue_slot_jackpot")
 horde_incoming = SubResource("Cue_horde_incoming")
 synergies = Dictionary[StringName, ExtResource("2_cue")]({
 &"dash_wave_damage": SubResource("Cue_synergy_dash_wave"),

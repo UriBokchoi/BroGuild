@@ -118,6 +118,7 @@ vortex = NodePath("Vortex")
 exit_area = NodePath("Exit")
 locked_key = &"BOSS_PORTAL_LOCKED"
 ready_key = &"BOSS_PORTAL_READY"
+cross_key = &"BOSS_PORTAL_CROSS"
 
 [node name="Visual" type="Node3D" parent="."]
 
