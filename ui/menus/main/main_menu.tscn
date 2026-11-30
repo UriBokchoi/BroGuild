@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" path="res://vfx/weather/falling_leaves.tscn" id="15_leaves"]
 [ext_resource type="Script" path="res://systems/audio/ambient_sound.gd" id="16_ambient_sound"]
 [ext_resource type="Resource" path="res://data/audio/ambient/brosque_summer.tres" id="17_ambient"]
+[ext_resource type="Script" path="res://ui/widgets/ui_element.gd" id="95_ui_element"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 material = ExtResource("12_grass")
@@ -170,3 +171,17 @@ layout_mode = 2
 [node name="Ambient" type="Node" parent="."]
 script = ExtResource("16_ambient_sound")
 data = ExtResource("17_ambient")
+
+[node name="UiElements" type="Node" parent="UI"]
+
+[node name="MenuList" type="Node" parent="UI/UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"menu_list"
+target = NodePath("../../Margin/Menu")
+pivot = Vector2(0, 0.5)
+
+[node name="Records" type="Node" parent="UI/UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"menu_records"
+target = NodePath("../../Margin/Right")
+pivot = Vector2(1, 0)

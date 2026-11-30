@@ -192,3 +192,18 @@ func _key(keycode: Key) -> InputEventKey:
 	key.physical_keycode = keycode
 	key.pressed = true
 	return key
+
+
+func test_the_interface_editor_changes_the_profile_at_once() -> void:
+	watch_signals(EventBus)
+	var slider := _panel.get_ui_scale_slider(&"hud_clock")
+	assert_not_null(slider, "una fila por parte")
+	slider.value = 1.25
+	assert_almost_eq(Save.settings.ui.get_scale(&"hud_clock", 1.0), 1.25, 0.001)
+	assert_signal_emitted(EventBus, "interface_changed")
+	(_panel.get_node(^"%UiNewProfile") as Button).pressed.emit()
+	assert_ne(Save.settings.ui.current, UiProfiles.DEFAULT, "un perfil nuevo")
+	(_panel.get_node(^"%UiResetProfile") as Button).pressed.emit()
+	assert_almost_eq(slider.value, 1.0, 0.001, "de serie")
+	(_panel.get_node(^"%UiDeleteProfile") as Button).pressed.emit()
+	assert_eq(Save.settings.ui.current, UiProfiles.DEFAULT)

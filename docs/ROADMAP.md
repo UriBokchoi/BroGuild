@@ -270,8 +270,8 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] El aviso de interactuar, encima de la cosa y mirando a la cámara (en Opciones, se puede volver a abajo)
 - [x] La experiencia y lo que brilla, ocultos muy lejos; una niebla lejana que esconde lo que no se ve
 - [x] En invierno, las áreas de armas y ataques se ven mejor
-- [ ] Menú principal y pausa un poco más pequeños, y recolocados
-- [ ] Editor de interfaz en Opciones (menú, partida y pausa): perfiles, de serie, ocultar, opacidad y tamaño
+- [x] Menú principal y pausa un poco más pequeños, y recolocados
+- [x] Editor de interfaz en Opciones (menú, partida y pausa): perfiles, de serie, ocultar, opacidad y tamaño
 - [ ] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija
 - [ ] Pruebas de dificultad con cada personaje y números equilibrados
 

@@ -176,6 +176,34 @@ OPTIONS_MOUSE_SENSITIVITY,Sensibilidad del ratón,Mouse sensitivity
 OPTIONS_INVERT_Y,Invertir eje vertical,Invert vertical axis
 OPTIONS_GROUP_INTERFACE,Interfaz,Interface
 OPTIONS_PROMPT_ABOVE,Aviso de interactuar encima de la cosa,Interact prompt above the object
+OPTIONS_UI_PROFILE,Perfil,Profile
+OPTIONS_UI_PROFILE_DEFAULT,De serie,Default
+OPTIONS_UI_PROFILE_NAME,Perfil %d,Profile %d
+OPTIONS_UI_NEW,Nuevo,New
+OPTIONS_UI_DELETE,Borrar,Delete
+OPTIONS_UI_RESET,De serie,Reset
+OPTIONS_UI_SCREEN_MENU,Menú principal,Main menu
+OPTIONS_UI_SCREEN_GAME,Partida,In game
+OPTIONS_UI_SCREEN_PAUSE,Pausa,Pause
+OPTIONS_UI_SHOWN,Se ve,Shown
+OPTIONS_UI_SIZE,Tamaño,Size
+OPTIONS_UI_OPACITY,Opacidad,Opacity
+UI_ELEMENT_MENU_LIST,Botones,Buttons
+UI_ELEMENT_MENU_RECORDS,Récords,Records
+UI_ELEMENT_HUD_CURRENCY,Oro y bro-monedas,Gold and bro coins
+UI_ELEMENT_HUD_CLOCK,Reloj,Clock
+UI_ELEMENT_HUD_COUNTERS,Enemigos y dificultad,Kills and difficulty
+UI_ELEMENT_HUD_STAGE,Nivel y tier,Level and tier
+UI_ELEMENT_HUD_KEYS,Tarjetas de socio,Membership cards
+UI_ELEMENT_HUD_LOADOUT,Armas y runas,Weapons and runes
+UI_ELEMENT_HUD_ITEMS,Objetos,Items
+UI_ELEMENT_HUD_BOSS,Jefes y avisos,Bosses and announcements
+UI_ELEMENT_HUD_VITALS,Vida y stamina,Health and stamina
+UI_ELEMENT_HUD_XP,Experiencia,Experience
+UI_ELEMENT_HUD_COMPASS,Brújula,Compass
+UI_ELEMENT_HUD_CROSSHAIR,Mira,Crosshair
+UI_ELEMENT_PAUSE_MENU,Botones,Buttons
+UI_ELEMENT_PAUSE_STATS,Estadísticas,Stats
 OPTIONS_PRESS_KEY,Pulsa una tecla…,Press a key…
 OPTIONS_RESET_KEYS,Teclas de serie,Default keys
 ACTION_MOVE_FORWARD,Avanzar,Move forward

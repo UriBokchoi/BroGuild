@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/icons/ui/kills.svg" id="25_kills_icon"]
 [ext_resource type="Script" path="res://ui/hud/compass.gd" id="26_compass"]
 [ext_resource type="Script" path="res://ui/hud/bro_coin_counter.gd" id="27_bro_coins"]
+[ext_resource type="Script" path="res://ui/widgets/ui_element.gd" id="95_ui_element"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -483,3 +484,77 @@ script = ExtResource("21_crosshair")
 [node name="FloatingPrompt" parent="." instance=ExtResource("3_prompt")]
 unique_name_in_owner = true
 floating = true
+
+[node name="UiElements" type="Node" parent="."]
+
+[node name="Currency" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_currency"
+target = NodePath("../../Margin/Top/InfoRow/Left")
+pivot = Vector2(0, 0)
+
+[node name="Clock" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_clock"
+target = NodePath("../../Margin/Top/InfoRow/RunClock")
+pivot = Vector2(0.5, 0)
+
+[node name="Counters" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_counters"
+target = NodePath("../../Margin/Top/InfoRow/Right")
+pivot = Vector2(1, 0)
+
+[node name="Stage" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_stage"
+target = NodePath("../../Margin/Top/StageLabel")
+pivot = Vector2(1, 0)
+
+[node name="Keys" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_keys"
+target = NodePath("../../Margin/Top/BossKeyCounter")
+pivot = Vector2(0, 0)
+
+[node name="Loadout" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_loadout"
+target = NodePath("../../Margin/Top/LoadoutBar")
+pivot = Vector2(0, 0)
+
+[node name="Items" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_items"
+target = NodePath("../../Margin/Top/PassiveBar")
+pivot = Vector2(0, 0)
+
+[node name="Boss" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_boss"
+target = NodePath("../../Margin/TopCenter/Column")
+pivot = Vector2(0.5, 0)
+
+[node name="Vitals" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_vitals"
+target = NodePath("../../Margin/Bottom/Column")
+pivot = Vector2(0.5, 1)
+
+[node name="Xp" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_xp"
+target = NodePath("../../Margin/Bottom/XpBar")
+pivot = Vector2(0.5, 1)
+
+[node name="Compass" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_compass"
+target = NodePath("../../Compass")
+pivot = Vector2(0, 1)
+
+[node name="Crosshair" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_crosshair"
+target = NodePath("../../Crosshair")
+pivot = Vector2(0.5, 0.5)

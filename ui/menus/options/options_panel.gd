@@ -9,6 +9,10 @@ extends PanelContainer
 ## tecla: al pulsarlo espera la siguiente tecla o botón del ratón (Esc o un clic fuera lo dejan). Si
 ## otra acción la tenía, se cambian; las teclas de las demás (pausa, depuración) no se pueden coger.
 ##
+## En la interfaz, el editor: perfiles (uno nuevo copia el de ahora; el de serie no se borra) y, por
+## pantalla (menú, partida y pausa), cada parte de [member ui_elements] con si se ve, su tamaño y su
+## opacidad. Se aplica al momento ([signal EventBus.interface_changed]).
+##
 ## Dentro del editor la ventana no se puede cambiar: lo dice y desactiva esas opciones.
 
 ## Se cerró (ya guardado).
@@ -18,6 +22,15 @@ signal closed
 @export var data: SettingsData
 ## Ancho mínimo de los botones de las teclas (para que no bailen al cambiar el texto).
 @export_range(40.0, 400.0, 1.0, "suffix:px") var key_button_width: float = 170.0
+## Las partes de la interfaz que se pueden ajustar.
+@export var ui_elements: UiElementCatalog
+## Ancho de los deslizadores del editor de interfaz.
+@export_range(40.0, 400.0, 1.0, "suffix:px") var ui_slider_width: float = 120.0
+## Cuánto cambian el tamaño y la opacidad con cada paso del deslizador.
+@export_range(0.01, 0.25, 0.01) var ui_step: float = 0.05
+## Cómo se llama cada pantalla en el editor (claves de traducción, en el orden de
+## [enum UiElementData.Screen]).
+@export var ui_screen_keys: Array[StringName] = [&"OPTIONS_UI_SCREEN_MENU", &"OPTIONS_UI_SCREEN_GAME", &"OPTIONS_UI_SCREEN_PAUSE"]
 
 var _sliders: Dictionary[StringName, HSlider] = {}
 var _value_labels: Dictionary[StringName, Label] = {}
@@ -29,6 +42,10 @@ var _key_buttons: Dictionary[StringName, Button] = {}
 var _fixed_actions: Array[StringName] = []
 ## Acción que espera su tecla nueva (vacía: ninguna).
 var _rebinding: StringName = &""
+## De cada parte de la interfaz, sus controles: si se ve, tamaño y opacidad.
+var _ui_shown: Dictionary[StringName, CheckButton] = {}
+var _ui_scale: Dictionary[StringName, HSlider] = {}
+var _ui_opacity: Dictionary[StringName, HSlider] = {}
 
 @onready var _volumes: VBoxContainer = %Volumes
 @onready var _fullscreen: CheckButton = %Fullscreen
@@ -42,6 +59,11 @@ var _rebinding: StringName = &""
 @onready var _invert_y: CheckButton = %InvertY
 @onready var _keys: GridContainer = %Keys
 @onready var _prompt_above: CheckButton = %PromptAbove
+@onready var _ui_profile: OptionButton = %UiProfile
+@onready var _ui_new: Button = %UiNewProfile
+@onready var _ui_delete: Button = %UiDeleteProfile
+@onready var _ui_reset: Button = %UiResetProfile
+@onready var _ui_editor: VBoxContainer = %UiEditor
 @onready var _reset_keys: Button = %ResetKeys
 @onready var _window_note: Label = %WindowNote
 @onready var _apply: Button = %Apply
@@ -68,6 +90,11 @@ func _ready() -> void:
 		func(action: StringName) -> bool: return not data.remappable_actions.has(action)))
 	_reset_keys.pressed.connect(reset_keys)
 	_prompt_above.toggled.connect(_on_prompt_above_toggled)
+	_build_ui_editor()
+	_ui_profile.item_selected.connect(_on_ui_profile_selected)
+	_ui_new.pressed.connect(_on_ui_new_pressed)
+	_ui_delete.pressed.connect(_on_ui_delete_pressed)
+	_ui_reset.pressed.connect(_on_ui_reset_pressed)
 	_apply.pressed.connect(apply)
 	_back.pressed.connect(close)
 	visible = false
@@ -236,6 +263,7 @@ func _show_settings() -> void:
 	_invert_y.set_pressed_no_signal(Save.settings.invert_y)
 	_show_keys()
 	_prompt_above.set_pressed_no_signal(Save.settings.prompt_above)
+	_show_ui()
 	_fullscreen.set_pressed_no_signal(_pending.fullscreen)
 	_vsync.set_pressed_no_signal(_pending.vsync)
 	_fps_limit.select(data.fps_limits.find(_pending.fps_limit))
@@ -323,6 +351,101 @@ func _on_sensitivity_changed(value: float) -> void:
 
 func _on_invert_y_toggled(on: bool) -> void:
 	Save.settings.invert_y = on
+
+
+## Deslizador de tamaño de la parte [param id] de la interfaz (o [code]null[/code]).
+func get_ui_scale_slider(id: StringName) -> HSlider:
+	return _ui_scale.get(id)
+
+
+## Una tabla por pantalla con sus partes: nombre, si se ve, tamaño y opacidad.
+func _build_ui_editor() -> void:
+	if ui_elements == null:
+		return
+	for screen: int in UiElementData.Screen.values():
+		var elements := ui_elements.on_screen(screen as UiElementData.Screen)
+		if elements.is_empty():
+			continue
+		_ui_editor.add_child(RowParts.label(String(ui_screen_keys[screen]), &"StatNameLabel"))
+		var grid := GridContainer.new()
+		grid.columns = 4
+		grid.theme_type_variation = &"OptionsGrid"
+		_ui_editor.add_child(grid)
+		for header: String in ["", "OPTIONS_UI_SHOWN", "OPTIONS_UI_SIZE", "OPTIONS_UI_OPACITY"]:
+			grid.add_child(RowParts.label(header, &"StatBaseLabel"))
+		for element: UiElementData in elements:
+			_add_ui_row(grid, element)
+
+
+func _add_ui_row(grid: GridContainer, element: UiElementData) -> void:
+	var name_label := RowParts.label(String(element.name_key), &"StatBaseLabel")
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(name_label)
+	var shown := CheckButton.new()
+	shown.disabled = not element.can_hide
+	shown.toggled.connect(_on_ui_changed.bind(element.id, UiProfiles.SHOWN))
+	grid.add_child(shown)
+	_ui_shown[element.id] = shown
+	_ui_scale[element.id] = _ui_slider(grid, UiProfiles.MIN_SCALE, UiProfiles.MAX_SCALE, element.id, UiProfiles.SCALE)
+	_ui_opacity[element.id] = _ui_slider(grid, UiProfiles.MIN_OPACITY, 1.0, element.id, UiProfiles.OPACITY)
+
+
+func _ui_slider(grid: GridContainer, from: float, to: float, id: StringName, key: String) -> HSlider:
+	var slider := HSlider.new()
+	slider.min_value = from
+	slider.max_value = to
+	slider.step = ui_step
+	slider.custom_minimum_size.x = ui_slider_width
+	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	slider.value_changed.connect(_on_ui_changed.bind(id, key))
+	grid.add_child(slider)
+	return slider
+
+
+## Enseña el perfil que se usa y lo suyo de cada parte.
+func _show_ui() -> void:
+	var ui := Save.settings.ui
+	_ui_profile.clear()
+	var names := ui.names()
+	for profile: String in names:
+		_ui_profile.add_item(tr(&"OPTIONS_UI_PROFILE_DEFAULT") if profile == UiProfiles.DEFAULT else profile)
+	_ui_profile.select(names.find(ui.current))
+	_ui_delete.disabled = ui.current == UiProfiles.DEFAULT
+	for id: StringName in _ui_scale:
+		var element := ui_elements.find(id)
+		_ui_shown[id].set_pressed_no_signal(ui.is_shown(id) or not element.can_hide)
+		_ui_scale[id].set_value_no_signal(ui.get_scale(id, element.default_scale))
+		_ui_opacity[id].set_value_no_signal(ui.get_opacity(id))
+
+
+func _on_ui_changed(value: Variant, id: StringName, key: String) -> void:
+	Save.settings.ui.set_value(id, key, value)
+	EventBus.interface_changed.emit()
+
+
+func _on_ui_profile_selected(index: int) -> void:
+	Save.settings.ui.select(Save.settings.ui.names()[index])
+	_ui_profile_changed()
+
+
+func _on_ui_new_pressed() -> void:
+	Save.settings.ui.add_profile(tr(&"OPTIONS_UI_PROFILE_NAME"))
+	_ui_profile_changed()
+
+
+func _on_ui_delete_pressed() -> void:
+	Save.settings.ui.remove_current()
+	_ui_profile_changed()
+
+
+func _on_ui_reset_pressed() -> void:
+	Save.settings.ui.reset_current()
+	_ui_profile_changed()
+
+
+func _ui_profile_changed() -> void:
+	_show_ui()
+	EventBus.interface_changed.emit()
 
 
 func _on_prompt_above_toggled(on: bool) -> void:

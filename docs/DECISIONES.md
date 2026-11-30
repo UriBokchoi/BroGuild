@@ -1986,3 +1986,12 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - La niebla pasa a ser por profundidad: cerca se parece a la de antes y a cierta distancia lo tapa todo (260 m en verano, 240 en otoño, 200 en invierno y en la arena final). La cámara no dibuja más allá.
   - La experiencia, el oro y las bro-monedas no se dibujan a más de 70 m de la cámara; los power-ups, a más de 120 m.
 - **Por qué:** lo pidió el diseñador, para ahorrar gráfica y memoria. Ocultar no libera memoria de verdad (lo que está en el pool sigue ahí), pero sí trabajo de la tarjeta gráfica, que es lo que se nota.
+
+## 2026-11-27 · Editor de interfaz
+- **Decisión:**
+  - En Opciones → Interfaz hay perfiles (el de serie y los que se creen, que copian el de ahora) y, por pantalla (menú principal, partida y pausa), cada parte con si se ve, su tamaño (de 0,5 a 1,5) y su opacidad (de 0,2 a 1). «De serie» deja el perfil limpio.
+  - Los botones del menú y de la pausa no se pueden ocultar: harían falta para salir.
+  - Ocultar solo hace transparente: lo que enseña o esconde cada parte (la barra del jefe, el cofre) sigue mandando.
+  - El menú principal y la pausa son de serie un 15 % más pequeños, encogiendo hacia sus bordes.
+  - Las partes se escalan desde un punto suyo (el borde en el que están) para que no se salgan de la pantalla.
+- **Por qué:** lo pidió el diseñador. Qué partes hay es mío: grupos que se entienden (oro, reloj, vida y stamina…), no cada etiqueta.

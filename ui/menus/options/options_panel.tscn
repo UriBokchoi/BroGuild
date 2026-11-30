@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/menus/options/options_panel.gd" id="1_options"]
 [ext_resource type="Resource" path="res://data/settings/settings.tres" id="2_data"]
+[ext_resource type="Resource" path="res://data/settings/ui_elements.tres" id="3_ui_elements"]
 
 [node name="OptionsPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(640, 0)
@@ -9,6 +10,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 3
 script = ExtResource("1_options")
 data = ExtResource("2_data")
+ui_elements = ExtResource("3_ui_elements")
 
 [node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -200,6 +202,44 @@ text = "OPTIONS_PROMPT_ABOVE"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
+
+[node name="UiProfileRow" type="HBoxContainer" parent="Content/Scroll/Groups"]
+layout_mode = 2
+theme_type_variation = &"OptionsRow"
+
+[node name="UiProfileLabel" type="Label" parent="Content/Scroll/Groups/UiProfileRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatNameLabel"
+text = "OPTIONS_UI_PROFILE"
+
+[node name="UiProfile" type="OptionButton" parent="Content/Scroll/Groups/UiProfileRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallButton"
+
+[node name="UiNewProfile" type="Button" parent="Content/Scroll/Groups/UiProfileRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallButton"
+text = "OPTIONS_UI_NEW"
+
+[node name="UiDeleteProfile" type="Button" parent="Content/Scroll/Groups/UiProfileRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallButton"
+text = "OPTIONS_UI_DELETE"
+
+[node name="UiResetProfile" type="Button" parent="Content/Scroll/Groups/UiProfileRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SmallButton"
+text = "OPTIONS_UI_RESET"
+
+[node name="UiEditor" type="VBoxContainer" parent="Content/Scroll/Groups"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatList"
 
 [node name="WindowNote" type="Label" parent="Content"]
 unique_name_in_owner = true
