@@ -2006,3 +2006,12 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Al medir cuánta vida enemiga entra por segundo en cada tier salió un fallo del salto entre tiers: las oleadas de otoño e invierno tenían el codo de la prórroga en la dificultad 10, que con el salto de 3 llegaba en el minuto 7, antes que el jefe (unos 12.000 de vida por segundo en el minuto 9). Ahora sus curvas lo tienen en 13: la prórroga llega en el minuto 10 en los tres tiers.
   - Vida que entra por segundo, minutos 1, 5 y 9: verano 62, 258 y 825; otoño 256, 869 y 1409; invierno 332, 1126 y 1826. Cada tier empieza por encima del inicio del anterior y acaba por encima de su final.
 - **Por qué:** lo pidió el diseñador (pruebas con cada personaje y números equilibrados). El análisis de Megabonk queda para cuando lo diga.
+
+## 2026-11-30 · La interfaz de siempre, con más carácter
+- **Decisión:**
+  - Fuera el estilo moderno: se pule el clásico.
+  - Todos los textos y las cajas llevan un contorno negro fino, para leerse sobre el escenario. Las barras (vida, stamina, experiencia y las de los jefes) tienen el borde negro.
+  - Las cajas tienen las esquinas biseladas, como placas, en vez de redondeadas; las monedas siguen redondas.
+  - Los botones son gruesos: contorno negro y un borde de abajo que se hunde al pulsarlos (el texto baja con él).
+  - Títulos y avisos (el nombre del juego, la victoria, las frases de muerte, la bienvenida, los avisos, el reloj, el premio gordo) van en una letra más gruesa e inclinada.
+- **Por qué:** lo pidió el diseñador: que se vea bien y que tenga personalidad, que no parezca una interfaz de plantilla.
