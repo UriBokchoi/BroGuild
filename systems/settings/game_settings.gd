@@ -10,6 +10,7 @@ const SECTION_DISPLAY := "display"
 const SECTION_GENERAL := "general"
 const SECTION_CONTROLS := "controls"
 const SECTION_BINDINGS := "bindings"
+const SECTION_INTERFACE := "interface"
 ## Límites de la sensibilidad del ratón (los mismos que el deslizador de las opciones).
 const MIN_SENSITIVITY := 0.2
 const MAX_SENSITIVITY := 3.0
@@ -34,6 +35,8 @@ var invert_y: bool = false
 ## Teclas cambiadas: de cada acción, su tecla ([method KeyBindings.code_of]). Las que no están tienen
 ## la del proyecto.
 var bindings: Dictionary[StringName, String] = {}
+## Si el aviso de «interactuar» flota encima de la cosa (si no, abajo).
+var prompt_above: bool = true
 
 
 ## Opciones de un juego recién estrenado, según [param data].
@@ -46,6 +49,7 @@ static func create(data: SettingsData) -> GameSettings:
 	settings.locale = data.default_locale
 	settings.screen_shake = data.default_screen_shake
 	settings.mouse_sensitivity = data.default_mouse_sensitivity
+	settings.prompt_above = data.default_prompt_above
 	return settings
 
 
@@ -82,6 +86,9 @@ func read_from(config: ConfigFile) -> void:
 	var saved_locale: Variant = config.get_value(SECTION_GENERAL, "locale", locale)
 	if saved_locale is String and not (saved_locale as String).is_empty():
 		locale = saved_locale
+	var saved_prompt_above: Variant = config.get_value(SECTION_INTERFACE, "prompt_above", prompt_above)
+	if saved_prompt_above is bool:
+		prompt_above = saved_prompt_above
 	if config.has_section(SECTION_BINDINGS):
 		for action: String in config.get_section_keys(SECTION_BINDINGS):
 			var saved_code: Variant = config.get_value(SECTION_BINDINGS, action)
@@ -104,6 +111,7 @@ func write_to(config: ConfigFile) -> void:
 	config.set_value(SECTION_CONTROLS, "mouse_sensitivity", mouse_sensitivity)
 	config.set_value(SECTION_CONTROLS, "invert_y", invert_y)
 	config.set_value(SECTION_GENERAL, "locale", locale)
+	config.set_value(SECTION_INTERFACE, "prompt_above", prompt_above)
 	for action: StringName in bindings:
 		config.set_value(SECTION_BINDINGS, String(action), bindings[action])
 
@@ -181,6 +189,7 @@ func copy() -> GameSettings:
 	other.mouse_sensitivity = mouse_sensitivity
 	other.invert_y = invert_y
 	other.bindings = bindings.duplicate()
+	other.prompt_above = prompt_above
 	return other
 
 

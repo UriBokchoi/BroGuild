@@ -15,4 +15,5 @@ default_locale = "es"
 leaderboard_size = 10
 default_screen_shake = 1.0
 default_mouse_sensitivity = 1.0
+default_prompt_above = true
 remappable_actions = Array[StringName]([&"move_forward", &"move_back", &"move_left", &"move_right", &"jump", &"dash", &"slide", &"interact", &"show_stats", &"aim", &"lock_target", &"retry"])

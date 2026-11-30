@@ -41,6 +41,7 @@ var _rebinding: StringName = &""
 @onready var _sensitivity_value: Label = %MouseSensitivityValue
 @onready var _invert_y: CheckButton = %InvertY
 @onready var _keys: GridContainer = %Keys
+@onready var _prompt_above: CheckButton = %PromptAbove
 @onready var _reset_keys: Button = %ResetKeys
 @onready var _window_note: Label = %WindowNote
 @onready var _apply: Button = %Apply
@@ -66,6 +67,7 @@ func _ready() -> void:
 	_fixed_actions.assign(InputActions.ALL.filter(
 		func(action: StringName) -> bool: return not data.remappable_actions.has(action)))
 	_reset_keys.pressed.connect(reset_keys)
+	_prompt_above.toggled.connect(_on_prompt_above_toggled)
 	_apply.pressed.connect(apply)
 	_back.pressed.connect(close)
 	visible = false
@@ -233,6 +235,7 @@ func _show_settings() -> void:
 	_show_sensitivity()
 	_invert_y.set_pressed_no_signal(Save.settings.invert_y)
 	_show_keys()
+	_prompt_above.set_pressed_no_signal(Save.settings.prompt_above)
 	_fullscreen.set_pressed_no_signal(_pending.fullscreen)
 	_vsync.set_pressed_no_signal(_pending.vsync)
 	_fps_limit.select(data.fps_limits.find(_pending.fps_limit))
@@ -320,6 +323,11 @@ func _on_sensitivity_changed(value: float) -> void:
 
 func _on_invert_y_toggled(on: bool) -> void:
 	Save.settings.invert_y = on
+
+
+func _on_prompt_above_toggled(on: bool) -> void:
+	Save.settings.prompt_above = on
+	EventBus.interface_changed.emit()
 
 
 func _on_vsync_toggled(on: bool) -> void:

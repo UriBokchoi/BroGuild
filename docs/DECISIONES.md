@@ -1979,3 +1979,10 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
 ## 2026-11-27 · La racha pasa a ser el Día de paga
 - **Decisión:** el power-up de la racha se cambia por el Día de paga. Durante 30 s, los enemigos derrotados suben el multiplicador del oro (×1,5 al cogerlo; ×2,5, ×4 y ×6 a los 15, 40 y 80), y cada punto de dificultad suma un 5 % más. Solo el oro: ya no da experiencia ni Suerte, y un golpe no lo baja. Su modelo es una pila de monedas de oro con un billete.
 - **Por qué:** lo pidió el diseñador. Lo de quitar la bajada con los golpes es mío: el Día de paga premia matar, no castigar.
+
+## 2026-11-27 · Aviso de interactuar encima, niebla lejana y menos dibujo
+- **Decisión:**
+  - El aviso de «interactuar» flota encima de la cosa, siempre de frente a la cámara. En Opciones → Interfaz se puede volver a poner abajo.
+  - La niebla pasa a ser por profundidad: cerca se parece a la de antes y a cierta distancia lo tapa todo (260 m en verano, 240 en otoño, 200 en invierno y en la arena final). La cámara no dibuja más allá.
+  - La experiencia, el oro y las bro-monedas no se dibujan a más de 70 m de la cámara; los power-ups, a más de 120 m.
+- **Por qué:** lo pidió el diseñador, para ahorrar gráfica y memoria. Ocultar no libera memoria de verdad (lo que está en el pool sigue ahí), pero sí trabajo de la tarjeta gráfica, que es lo que se nota.

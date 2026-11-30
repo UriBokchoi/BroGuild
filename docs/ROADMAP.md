@@ -267,8 +267,8 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Lo desbloqueado sale en un aviso llamativo en los resultados
 - [x] La bola roja, arreglada; también para el Trolleador Cara, que además dispara
 - [x] La racha pasa a ser el Día de paga: más oro cuantos más enemigos matas, y escala con la dificultad
-- [ ] El aviso de interactuar, encima de la cosa y mirando a la cámara (en Opciones, se puede volver a abajo)
-- [ ] La experiencia y lo que brilla, ocultos muy lejos; una niebla lejana que esconde lo que no se ve
+- [x] El aviso de interactuar, encima de la cosa y mirando a la cámara (en Opciones, se puede volver a abajo)
+- [x] La experiencia y lo que brilla, ocultos muy lejos; una niebla lejana que esconde lo que no se ve
 - [x] En invierno, las áreas de armas y ataques se ven mejor
 - [ ] Menú principal y pausa un poco más pequeños, y recolocados
 - [ ] Editor de interfaz en Opciones (menú, partida y pausa): perfiles, de serie, ocultar, opacidad y tamaño

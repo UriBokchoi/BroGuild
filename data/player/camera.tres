@@ -18,6 +18,7 @@ base_distance = 5.0
 distance_by_level = SubResource("Curve_t0pyk")
 pivot_height = 1.6
 fov = 75.0
+view_distance = 4000.0
 fov_by_speed = SubResource("Curve_s5y5c")
 fov_smoothing = 6.0
 mouse_sensitivity = 0.15

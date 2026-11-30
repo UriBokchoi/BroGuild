@@ -180,3 +180,14 @@ func test_reset_goes_back_to_the_project_keys() -> void:
 	_settings.reset_bindings()
 	assert_true(_settings.bindings.is_empty())
 	assert_eq(KeyBindings.label(InputActions.INTERACT), "E")
+
+
+func test_the_interact_prompt_place_is_saved() -> void:
+	assert_eq(_settings.prompt_above, DATA.default_prompt_above, "de serie, encima de la cosa")
+	_settings.prompt_above = false
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_false(loaded.prompt_above)
+	assert_false(_settings.copy().prompt_above, "la copia, también")

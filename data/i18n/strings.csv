@@ -174,6 +174,8 @@ OPTIONS_SCREEN_SHAKE,Temblor de pantalla,Screen shake
 OPTIONS_GROUP_CONTROLS,Controles,Controls
 OPTIONS_MOUSE_SENSITIVITY,Sensibilidad del ratón,Mouse sensitivity
 OPTIONS_INVERT_Y,Invertir eje vertical,Invert vertical axis
+OPTIONS_GROUP_INTERFACE,Interfaz,Interface
+OPTIONS_PROMPT_ABOVE,Aviso de interactuar encima de la cosa,Interact prompt above the object
 OPTIONS_PRESS_KEY,Pulsa una tecla…,Press a key…
 OPTIONS_RESET_KEYS,Teclas de serie,Default keys
 ACTION_MOVE_FORWARD,Avanzar,Move forward

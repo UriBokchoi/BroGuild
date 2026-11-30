@@ -35,6 +35,10 @@ signal enemy_damaged(position: Vector3, amount: float, info: DamageInfo)
 signal enemy_hit(target: Node3D, health: HealthComponent, info: DamageInfo, amount: float)
 ## Cambió lo que el jugador puede hacer con «interactuar» (clave de traducción; vacía = nada).
 signal interaction_prompt_changed(prompt_key: StringName)
+## Cambió con qué se interactuaría ahora (un [Interactable]; null, nada): el aviso flota encima.
+signal interaction_target_changed(target: Node3D)
+## Cambió algo de la interfaz en las opciones (dónde sale el aviso de interactuar…).
+signal interface_changed
 ## Una tragaperras empezó a girar: sus datos (símbolos y ritmo) y lo que va a salir en cada rodillo.
 signal slot_spun(data: SlotMachineData, results: Array[SlotSymbol])
 ## Una tragaperras dio su resultado (o no se pudo pagar): el texto (clave; si lleva [code]%d[/code],

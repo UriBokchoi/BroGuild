@@ -30,6 +30,7 @@ size = Vector3(0.34, 0.02, 0.18)
 
 [node name="Payday" type="Node3D"]
 script = ExtResource("1_pickup")
+draw_distance = 120.0
 float_height = 0.6
 
 [node name="Model" type="Node3D" parent="."]

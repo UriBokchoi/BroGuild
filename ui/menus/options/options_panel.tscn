@@ -179,6 +179,28 @@ size_flags_horizontal = 8
 theme_type_variation = &"SmallButton"
 text = "OPTIONS_RESET_KEYS"
 
+[node name="InterfaceHeader" type="Label" parent="Content/Scroll/Groups"]
+layout_mode = 2
+theme_type_variation = &"StatGroupLabel"
+text = "OPTIONS_GROUP_INTERFACE"
+
+[node name="Interface" type="GridContainer" parent="Content/Scroll/Groups"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OptionsGrid"
+columns = 2
+
+[node name="PromptAboveLabel" type="Label" parent="Content/Scroll/Groups/Interface"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatNameLabel"
+text = "OPTIONS_PROMPT_ABOVE"
+
+[node name="PromptAbove" type="CheckButton" parent="Content/Scroll/Groups/Interface"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+
 [node name="WindowNote" type="Label" parent="Content"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(560, 0)

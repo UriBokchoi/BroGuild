@@ -32,3 +32,5 @@ extends Resource
 ## llaman [code]ACTION_<ACCIÓN>[/code]. Las demás (pausa, depuración) no se cambian ni se pueden
 ## asignar a otra.
 @export var remappable_actions: Array[StringName] = []
+## Si el aviso de «interactuar» flota encima de la cosa al estrenar el juego (si no, abajo).
+@export var default_prompt_above: bool = false

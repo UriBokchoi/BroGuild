@@ -19,6 +19,8 @@ extends Node3D
 
 var _yaw: float = 0.0
 var _pitch: float = 0.0
+## Hasta dónde dibuja (0: lo de serie, [member CameraData.view_distance]).
+var _view_distance: float = 0.0
 
 @onready var _spring_arm: SpringArm3D = %SpringArm3D
 @onready var _camera: Camera3D = %Camera3D
@@ -31,6 +33,7 @@ func _ready() -> void:
 		set_process_unhandled_input(false)
 		return
 	_camera.fov = data.fov
+	set_view_distance(_view_distance)
 	_yaw = target.global_rotation.y if target else rotation.y
 	_pitch = data.initial_pitch
 	_apply_rotation()
@@ -41,6 +44,19 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_follow_target()
 	_update_fov(delta)
+
+
+## Hasta dónde dibuja la cámara (lo de más allá no se dibuja: ahorra gráfica). 0: lo de serie. Se
+## puede llamar antes de que esté lista (el primer mapa se pone antes que el jugador).
+func set_view_distance(meters: float) -> void:
+	_view_distance = meters
+	if is_node_ready() and data:
+		_camera.far = _view_distance if _view_distance > 0.0 else data.view_distance
+
+
+## Hasta dónde dibuja ahora.
+func get_view_distance() -> float:
+	return _camera.far
 
 
 func _unhandled_input(event: InputEvent) -> void:

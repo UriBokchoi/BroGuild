@@ -6,6 +6,8 @@ extends Node3D
 
 ## Altura sobre el suelo a la que flota.
 @export_range(0.0, 2.0, 0.05, "suffix:m") var float_height: float = 0.35
+## A más de esto de la cámara no se dibuja (ni su brillo): de lejos no se ve y cuesta. 0: siempre.
+@export_range(0.0, 500.0, 1.0, "suffix:m") var draw_distance: float = 70.0
 ## Modelo: toma el color (parámetro de instancia [code]color[/code] de su shader) y el tamaño de su
 ## nivel. Vacío: siempre igual.
 @export var visual: GeometryInstance3D
@@ -18,6 +20,13 @@ var amount: float = 0.0
 var attracted: bool = false
 ## Velocidad actual del vuelo.
 var speed: float = 0.0
+
+
+func _ready() -> void:
+	if draw_distance <= 0.0:
+		return
+	for mesh: Node in find_children("*", "GeometryInstance3D", true, false):
+		(mesh as GeometryInstance3D).visibility_range_end = draw_distance
 
 
 ## Lo pone en el mundo sobre [param ground] con el valor [param value].

@@ -13,6 +13,8 @@ signal enabled_changed(enabled: bool)
 
 ## Clave de traducción de lo que hace (se muestra junto a la tecla).
 @export var prompt_key: StringName = &""
+## Altura sobre su centro a la que flota el aviso de «interactuar».
+@export_range(0.0, 10.0, 0.05, "suffix:m") var prompt_height: float = 1.2
 ## Desactivado, no se puede usar ni se muestra.
 @export var enabled: bool = true:
 	set(value):
