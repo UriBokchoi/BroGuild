@@ -203,13 +203,10 @@ UI_ELEMENT_HUD_VITALS,Vida y stamina,Health and stamina
 UI_ELEMENT_HUD_XP,Experiencia,Experience
 UI_ELEMENT_HUD_COMPASS,Brújula,Compass
 UI_ELEMENT_HUD_CROSSHAIR,Mira,Crosshair
-UI_ELEMENT_HUD_CONTROLS,Ayuda de controles al empezar,Controls help at the start
 UI_ELEMENT_PAUSE_MENU,Botones,Buttons
 UI_ELEMENT_PAUSE_STATS,Estadísticas,Stats
 OPTIONS_PRESS_KEY,Pulsa una tecla…,Press a key…
 OPTIONS_RESET_KEYS,Teclas de serie,Default keys
-ACTION_MOVE,Moverte,Move
-ACTION_PAUSE,Pausa y opciones,Pause and options
 ACTION_MOVE_FORWARD,Avanzar,Move forward
 ACTION_MOVE_BACK,Retroceder,Move back
 ACTION_MOVE_LEFT,Izquierda,Move left

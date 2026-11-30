@@ -78,11 +78,6 @@ script = ExtResource("2_element")
 id = &"hud_crosshair"
 name_key = &"UI_ELEMENT_HUD_CROSSHAIR"
 
-[sub_resource type="Resource" id="Element_hud_controls"]
-script = ExtResource("2_element")
-id = &"hud_controls"
-name_key = &"UI_ELEMENT_HUD_CONTROLS"
-
 [sub_resource type="Resource" id="Element_pause_menu"]
 script = ExtResource("2_element")
 id = &"pause_menu"
@@ -100,4 +95,4 @@ default_scale = 0.85
 
 [resource]
 script = ExtResource("1_catalog")
-elements = Array[ExtResource("2_element")]([SubResource("Element_menu_list"), SubResource("Element_menu_records"), SubResource("Element_hud_currency"), SubResource("Element_hud_clock"), SubResource("Element_hud_counters"), SubResource("Element_hud_stage"), SubResource("Element_hud_keys"), SubResource("Element_hud_loadout"), SubResource("Element_hud_items"), SubResource("Element_hud_boss"), SubResource("Element_hud_vitals"), SubResource("Element_hud_xp"), SubResource("Element_hud_compass"), SubResource("Element_hud_crosshair"), SubResource("Element_hud_controls"), SubResource("Element_pause_menu"), SubResource("Element_pause_stats")])
+elements = Array[ExtResource("2_element")]([SubResource("Element_menu_list"), SubResource("Element_menu_records"), SubResource("Element_hud_currency"), SubResource("Element_hud_clock"), SubResource("Element_hud_counters"), SubResource("Element_hud_stage"), SubResource("Element_hud_keys"), SubResource("Element_hud_loadout"), SubResource("Element_hud_items"), SubResource("Element_hud_boss"), SubResource("Element_hud_vitals"), SubResource("Element_hud_xp"), SubResource("Element_hud_compass"), SubResource("Element_hud_crosshair"), SubResource("Element_pause_menu"), SubResource("Element_pause_stats")])

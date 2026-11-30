@@ -277,7 +277,6 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 
 ## Versión para compartir (2026-11-30)
 - [x] Número de versión (0.6.0, alfa) en el menú principal
-- [x] Ayuda de controles al empezar la partida (se puede ocultar en el editor de interfaz)
 - [x] `LEEME.txt` para quien la prueba (cómo empezar, controles, de qué va, cómo avisar de un fallo)
 - [x] `tools/release.sh`: exporta, comprueba que arranca y hace el `.zip`
 

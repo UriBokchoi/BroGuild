@@ -30,8 +30,6 @@ CONTROLES (se pueden cambiar en Opciones → Controles)
   Esc            pausa y opciones
   R              reintentar (en los resultados)
 
-Al empezar cada partida sale esta ayuda a la derecha de la pantalla.
-
 
 DE QUÉ VA
 ---------

@@ -2010,6 +2010,5 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
 ## 2026-11-30 · Versión para compartir
 - **Decisión:**
   - El juego tiene versión, `application/config/version` (0.6.0), y el menú la dice abajo a la derecha («v0.6.0 · alfa»), para que quien avise de un fallo diga con cuál.
-  - Al empezar cada partida, a la derecha, una ayuda con las teclas principales (las de ahora, si se han cambiado) que se va sola a los 14 s. Se puede ocultar en el editor de interfaz.
   - `tools/release.sh` exporta Windows en release a `build/` (que git no guarda), añade `LEEME.txt` para quien lo prueba (cómo abrirlo, el aviso de Windows, controles, de qué va y cómo mandar el registro de fallos), comprueba que el juego exportado arranca y hace el `.zip`. El nombre y la versión del `.exe` salen de `project.godot`.
-- **Por qué:** el diseñador quiere compartir esta versión con sus colegas: que sepan jugar sin preguntar y que los fallos lleguen con la versión y el registro.
+- **Por qué:** el diseñador quiere compartir esta versión con sus colegas: que sepan jugar sin preguntar (el LEEME) y que los fallos lleguen con la versión y el registro. Hubo una ayuda de controles en pantalla al empezar la partida; al diseñador no le gustó y se quitó.
