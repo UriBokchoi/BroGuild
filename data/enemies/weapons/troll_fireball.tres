@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" uid="uid://dym5cqjgo8xu4" path="res://systems/combat/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://c4c5shncw1l7s" path="res://systems/combat/weapons/projectile_stats.gd" id="2_stats"]
+[ext_resource type="PackedScene" path="res://entities/enemies/shooter/shooter_gun.tscn" id="3_scene"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("2_stats")
+projectile_speed = 11.0
+damage = 20.0
+cooldown = 3.2
+projectiles = 3
+burst_interval = 0.25
+area = 160.0
+duration = 4.0
+reach = 28.0
+knockback = 4.0
+
+[resource]
+script = ExtResource("1_data")
+scene = ExtResource("3_scene")
+stats = SubResource("Resource_stats")
+id = &"troll_fireball"
+name_key = &"WEAPON_TROLL_FIREBALL_NAME"
+description_key = &"WEAPON_TROLL_FIREBALL_DESCRIPTION"

@@ -265,11 +265,11 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] El jefe, si está muy lejos, desaparece y aparece cerca del jugador
 - [x] Misiones: lo secreto también en el texto (la del Bárbaro decía «Bárbaro»); los nombres, por parámetros
 - [x] Lo desbloqueado sale en un aviso llamativo en los resultados
-- [ ] La bola roja, arreglada; también para el Trolleador Cara, que además dispara
+- [x] La bola roja, arreglada; también para el Trolleador Cara, que además dispara
 - [ ] La racha pasa a ser el Día de paga: más oro cuantos más enemigos matas, y escala con la dificultad
 - [ ] El aviso de interactuar, encima de la cosa y mirando a la cámara (en Opciones, se puede volver a abajo)
 - [ ] La experiencia y lo que brilla, ocultos muy lejos; una niebla lejana que esconde lo que no se ve
-- [ ] En invierno, las áreas de armas y ataques se ven mejor
+- [x] En invierno, las áreas de armas y ataques se ven mejor
 - [ ] Menú principal y pausa un poco más pequeños, y recolocados
 - [ ] Editor de interfaz en Opciones (menú, partida y pausa): perfiles, de serie, ocultar, opacidad y tamaño
 - [ ] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija

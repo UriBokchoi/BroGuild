@@ -122,7 +122,7 @@ Se actualiza al crear, mover o quitar un sistema o una carpeta, no al cambiar de
   - `shooter/`: el tirador, se queda a distancia y dispara bolas de fuego lentas (su arma y su proyectil van en la misma carpeta);
   - `sapling/`: el Bro-te, un arbolito con cinta en la frente, rápido y frágil, que solo sale como refuerzo del Ent-renador;
   - `ent_trainer/`: el Ent-renador, jefe del Brosque (ver «Jefe»);
-  - `trolleador/`: el Trolleador Cara, miniboss del Brosque (raíz `Boss`, con `Porrazo` y `Salto`). Su modelo (`troll_model.tscn`: cuerpo jorobado, porra en el brazo derecho y sonrisa de trollface) lo usan también los trolls de piedra de fuera del mapa;
+  - `trolleador/`: el Trolleador Cara, miniboss del Brosque (raíz `Boss`, con `Porrazo`, `Salto` y `BolaRoja`; dispara tres bolas de fuego grandes seguidas, `data/enemies/weapons/troll_fireball.tres`). Su modelo (`troll_model.tscn`: cuerpo jorobado, porra en el brazo derecho y sonrisa de trollface) lo usan también los trolls de piedra de fuera del mapa;
   - `target_dummy/`: muñeco de práctica inmortal con `DpsMeter`.
 
 ### Jefe — `entities/enemies/boss/`, `systems/boss/` y el portal
@@ -134,7 +134,7 @@ Se actualiza al crear, mover o quitar un sistema o una carpeta, no al cambiar de
   - Si se queda a más de `teleport_distance` (40 m) del jugador, se hunde en el suelo (`teleport_time`, sin hacer ni recibir daño) y sale como al aparecer a `teleport_reach` del jugador, por el lado por el que venía, en el suelo bajo su altura.
 - **Ataques** (`attacks/`, cada uno con sus números en `@export` de la escena del jefe):
   - `LeapAttack` (salta y, al caer, suelta una `Shockwave` por el suelo; un aro marca dónde caerá; el salto del Trolleador);
-  - `ChargedOrbAttack` (la bola roja del Ent-renador y Mr. Brolympia, que sustituye al Burpee: se planta y pone una bola roja en el suelo donde va el objetivo —su posición más su movimiento en `lead_time`, estimado de un tick a otro—; la bola le sigue `aim_time`, se queda quieta `lock_time` mientras crece y revienta con una `Shockwave` rápida de su radio);
+  - `ChargedOrbAttack` (la bola roja del Ent-renador, Mr. Brolympia y el Trolleador, que sustituye al Burpee: se planta y pone una bola roja que flota sobre el suelo donde va el objetivo —su posición más su movimiento en `lead_time`, estimado de un tick a otro, y en el suelo de debajo aunque salte—; la bola le sigue `aim_time`, se queda quieta `lock_time` mientras crece (`orb_radius`) y late, y un aro interior (`charge_marker`) se llena hasta el borde del área; al llenarse revienta con una `Shockwave` rápida de su radio);
   - `ChargeAttack` (apunta con una franja en el suelo y embiste en línea recta, varias veces, con más daño al tocar);
   - `SummonAttack` (pide refuerzos de un `EnemyData`, más con rabia);
   - `SlamAttack` (porrazo en área: se planta y levanta el arma —gira su `arm`— mientras un aro fijo marca hasta dónde llega y otro se abre desde sus pies; al llegar al borde cae el golpe, una `Shockwave` rápida que daña a todo lo de dentro).
@@ -240,7 +240,7 @@ Se actualiza al crear, mover o quitar un sistema o una carpeta, no al cambiar de
 - **`particles/`:** estallidos de un solo disparo (`GPUParticles3D` con `soft_dot_quad.tres`, un punto suave en billboard): `death_puff`, `hit_sparks`, `debris`, `gold_sparkles`, `slam_dust`, `spawn_dust` (el polvo de un enemigo que sale del suelo) y `step_dust` (el de los pasos del jugador, que lanza `StepDust`). `BurstEmitter` (en `RunSystems/Particles`, uno por efecto) escucha el `EventBus` (`enemy_died`, `enemy_damaged`, `breakable_broken`, `enemy_spawned`) y los saca de una reserva circular, con un tope por fotograma; el humo se tiñe del `EnemyData.color` del enemigo. Los propios de una escena van en ella, conectados por señal: los destellos del cofre (`Chest.opened`) y el polvo de la `Shockwave` (`started`; en la onda del dash está oculto).
 - **`speed_lines/`:** líneas de velocidad en pantalla.
 - **`time_stop/`:** `TimeStopFilter`, la pantalla teñida de azul mientras el tiempo está parado (una capa por debajo del HUD, con su shader).
-- **`shaders/`:** shaders compartidos: desenfoque de los menús, rejilla del greybox y columna de luz (`light_beam`: teletransporte, portal y llaves del jefe, power-ups), remolino del portal del jefe (`portal_vortex`), pared del borde del mapa (`boundary_wall`), aro en el suelo (`ground_ring`: onda y aviso del jefe, onda del dash y explosión de la caída del jugador, power-ups), fuego en el suelo (`ground_fire`: el rastro ardiente del slide) y destello de lo que se puede usar (`interact_glint`).
+- **`shaders/`:** shaders compartidos: desenfoque de los menús, rejilla del greybox y columna de luz (`light_beam`: teletransporte, portal y llaves del jefe, power-ups), remolino del portal del jefe (`portal_vortex`), pared del borde del mapa (`boundary_wall`), aro en el suelo (`ground_ring`: onda y aviso del jefe, onda del dash y explosión de la caída del jugador, power-ups; se mezcla con el suelo y lleva un contorno oscuro, para verse también en la nieve, como el tajo de la espada y la explosión del bastón), fuego en el suelo (`ground_fire`: el rastro ardiente del slide) y destello de lo que se puede usar (`interact_glint`).
 - **Shaders propios de una feature:** van con ella (tajo de la espada, plataforma del teletransporte, líneas de velocidad).
 
 ### UI — `ui/`

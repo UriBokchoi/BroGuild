@@ -1968,3 +1968,10 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Los textos de las misiones llevan huecos que se rellenan con sus datos (nivel, personaje, arma, enemigos). Lo secreto aún bloqueado sale como «???» (la misión del Bárbaro decía su nombre).
   - Lo desbloqueado sale en los resultados en un aviso grande: «¡DESBLOQUEADO!», una carta por cosa nueva, confeti y sonido.
 - **Por qué:** lo pidió el diseñador. Lo de las curvas es mío: con la dificultad entera, el tier 2 empezaría en la prórroga del 1 (vida ×9 y subiendo), imposible.
+
+## 2026-11-27 · La bola roja, arreglada, y áreas que se ven en la nieve
+- **Decisión:**
+  - La bola roja tenía tres fallos: la esfera medía la mitad de lo que se creía (casi no se veía), estaba medio enterrada en el suelo y, si el jugador saltaba, el aviso se quedaba flotando. Ahora va al suelo bajo el jugador, la bola flota encima (opaca y con brillo), crece y late cada vez más deprisa, y un aro interior se llena hasta el borde para avisar de cuándo revienta.
+  - El Trolleador también la usa, y escupe tres bolas de fuego grandes seguidas.
+  - Los aros del suelo, el tajo de la espada y la explosión del bastón sumaban su luz a lo de detrás: sobre la nieve blanca no se veían. Ahora se mezclan con el suelo y los aros llevan un contorno oscuro.
+- **Por qué:** lo pidió el diseñador: la bola roja no funcionaba bien y en invierno casi no se veían las áreas.

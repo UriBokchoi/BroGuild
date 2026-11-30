@@ -465,6 +465,8 @@ WEAPON_HAMMER_NAME,Martillo de guerra,War hammer
 WEAPON_HAMMER_DESCRIPTION,"Cae del cielo sobre el grupo de enemigos más apretado y aplasta a todos los de debajo.","Falls from the sky on the tightest group of enemies and crushes everyone under it."
 WEAPON_SHOOTER_GUN_NAME,Bola de fuego,Fireball
 WEAPON_SHOOTER_GUN_DESCRIPTION,"Disparo lento del tirador: da al primero que toca.","The shooter's slow shot: hits the first thing it touches."
+WEAPON_TROLL_FIREBALL_NAME,Bola de fuego trol,Troll fireball
+WEAPON_TROLL_FIREBALL_DESCRIPTION,"El Trolleador escupe tres bolas de fuego seguidas, grandes y lentas.","The Trolleador spits three big, slow fireballs in a row."
 STAT_GROUP_PROJECTILE,Proyectil,Projectile
 STAT_GROUP_STAFF,Bastón,Staff
 STAT_EXPLOSION_RADIUS,Radio de explosión,Explosion radius

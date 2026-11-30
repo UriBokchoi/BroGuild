@@ -1,7 +1,8 @@
 shader_type spatial;
 // Tajo en arco: una media luna que barre de un lado a otro delante del plano (hacia −Z) y se
 // desvanece. Se dibuja en un PlaneMesh centrado en quien golpea; el alcance (radio exterior) es 1.
-render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled;
+// Se mezcla (no se suma) con lo de detrás: así se ve también sobre la nieve.
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
 
 // Cuerpo del tajo y filo (el borde exterior, más brillante).
 uniform vec4 body_color : source_color = vec4(1.0, 0.72, 0.28, 1.0);
