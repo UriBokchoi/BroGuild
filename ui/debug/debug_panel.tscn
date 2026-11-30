@@ -7,6 +7,7 @@
 [ext_resource type="Theme" path="res://ui/debug/debug_theme.tres" id="5_theme"]
 [ext_resource type="Script" path="res://ui/debug/sections/stage_debug_section.gd" id="6_stage"]
 [ext_resource type="Script" path="res://ui/debug/sections/run_debug_section.gd" id="7_run"]
+[ext_resource type="Script" path="res://ui/debug/sections/tools_debug_section.gd" id="8_tools"]
 
 [node name="DebugPanel" type="CanvasLayer"]
 process_mode = 3
@@ -52,3 +53,7 @@ script = ExtResource("6_stage")
 [node name="Run" type="VBoxContainer" parent="Panel/Scroll/Sections"]
 layout_mode = 2
 script = ExtResource("7_run")
+
+[node name="Tools" type="VBoxContainer" parent="Panel/Scroll/Sections"]
+layout_mode = 2
+script = ExtResource("8_tools")

@@ -272,7 +272,7 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] En invierno, las áreas de armas y ataques se ven mejor
 - [x] Menú principal y pausa un poco más pequeños, y recolocados
 - [x] Editor de interfaz en Opciones (menú, partida y pausa): perfiles, de serie, ocultar, opacidad y tamaño
-- [ ] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija
+- [x] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija
 - [ ] Pruebas de dificultad con cada personaje y números equilibrados
 
 ## Backlog (sin orden)

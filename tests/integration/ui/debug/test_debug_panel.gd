@@ -1,5 +1,6 @@
 extends GutTest
-## Panel de depuración: F3 lo muestra y lo oculta, y sus secciones actúan sobre el jugador.
+## Panel de depuración: F3 lo muestra y lo oculta, y sus secciones actúan sobre el jugador (los trucos
+## de «tools», con sus campos aplicados a la vez al «actualizar»).
 
 const PlayerScene := preload("res://entities/player/player.tscn")
 const PanelScene := preload("res://ui/debug/debug_panel.tscn")
@@ -67,3 +68,27 @@ func test_god_mode_makes_the_player_immortal() -> void:
 func test_without_tiers_the_stages_section_hides() -> void:
 	var section := _panel.get_node(^"Panel/Scroll/Sections/Stages") as Control
 	assert_false(section.visible)
+
+
+func test_tools_apply_their_fields_at_once_and_give_what_is_picked() -> void:
+	var section := _panel.get_node(^"%Sections/Tools") as ToolsDebugSection
+	var gold := _player.wallet.get_gold()
+	var level := _player.experience.get_level()
+	section.get(&"_gold").value = 50.0
+	section.get(&"_levels").value = 2.0
+	section.get(&"_difficulty").value = 3.0
+	assert_eq(_player.wallet.get_gold(), gold, "hasta «actualizar», nada")
+	section.apply_fields()
+	assert_eq(_player.wallet.get_gold(), gold + 50.0)
+	assert_eq(_player.experience.get_level(), level + 2)
+	assert_almost_eq(_player.stats.get_value(&"difficulty"), 3.0, 0.001)
+	var weapons := _player.weapons.get_weapons().size()
+	var pick := section.get(&"_weapon_pick") as OptionButton
+	for index: int in pick.item_count:
+		var data := (section.get(&"_weapons") as Array)[index] as WeaponData
+		if not _player.weapons.has(data):
+			pick.select(index)
+			break
+	section.give_weapon()
+	assert_eq(_player.weapons.get_weapons().size(), weapons + 1, "da el arma elegida")
+	_player.stats.remove_modifiers_from(section)

@@ -1995,3 +1995,7 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - El menú principal y la pausa son de serie un 15 % más pequeños, encogiendo hacia sus bordes.
   - Las partes se escalan desde un punto suyo (el borde en el que están) para que no se salgan de la pantalla.
 - **Por qué:** lo pidió el diseñador. Qué partes hay es mío: grupos que se entienden (oro, reloj, vida y stamina…), no cada etiqueta.
+
+## 2026-11-27 · Más trucos en la consola de depuración
+- **Decisión:** el panel F3 tiene una sección `tools`. Sus campos (oro, niveles y dificultad de más) no hacen nada hasta pulsar «actualizar», que los aplica todos a la vez. Además, listas para dar el arma, la runa o el objeto que se elija (o subirlo si ya se lleva), sacar el enemigo elegido (cuántos y si élites), curar, matar a todos y sacar al jefe.
+- **Por qué:** lo pidió el diseñador, para probar sin jugar partidas enteras.
