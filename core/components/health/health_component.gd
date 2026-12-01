@@ -73,6 +73,7 @@ func is_invulnerable() -> bool:
 ## Recibe un golpe. Devuelve la vida que quitó de verdad (0 si lo esquiva, si ya estaba muerto, si
 ## es inmortal o si está en sus segundos de invulnerabilidad tras otro golpe).
 func take_damage(info: DamageInfo) -> float:
+	info.dealt = 0.0
 	if _dead or is_invulnerable():
 		return 0.0
 	if DamageCalc.evades(_data.evasion, rng):
@@ -83,6 +84,7 @@ func take_damage(info: DamageInfo) -> float:
 	if not immortal and removed >= _current - floor_health and _spares_death(removed):
 		removed = maxf(_current - maxf(floor_health, 1.0), 0.0)
 	_current -= removed
+	info.dealt = removed
 	damaged.emit(amount, info)
 	if removed > 0.0:
 		health_changed.emit(_current, _data.max_health)

@@ -110,7 +110,7 @@ Más ideas para después: más daño mientras estás en el aire · cada carga de
 | | Regeneración de vida | 0 /s | Vida por segundo |
 | | Defensa | 0 | Daño recibido × 100 / (100 + defensa): 100 de defensa = mitad de daño, nunca inmune (ese 100 está en `data/combat/rules.tres`) |
 | | Esquiva | 0 % (máx. 90 %) | Probabilidad de evitar un golpe entero |
-| | Robo de vida | 0 % | Parte del daño hecho que te cura |
+| | Robo de vida | 0 % | Parte de la vida que quitas que te cura (lo que sobra al matar no cuenta) |
 | Ataque | Daño | 100 % | Multiplica el daño de todas las armas |
 | | Probabilidad de crítico | 5 % (máx. 100 %) | |
 | | Daño crítico | 150 % | Un crítico hace este % del golpe |
