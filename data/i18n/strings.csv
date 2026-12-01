@@ -420,7 +420,7 @@ RUNE_HASTE_DESCRIPTION,"Más velocidad de ataque.","More attack speed."
 RUNE_VIGOR_NAME,Runa de Vigor,Rune of Vigor
 RUNE_VIGOR_DESCRIPTION,"Más vida máxima.","More max health."
 RUNE_KEEN_EYE_NAME,Runa del Ojo clínico,Rune of the Keen Eye
-RUNE_KEEN_EYE_DESCRIPTION,"Probabilidad de crítico: más golpes críticos.","Crit chance: more critical hits."
+RUNE_KEEN_EYE_DESCRIPTION,"Crítico: más golpes críticos y que peguen más.","Crits: more critical hits, and harder ones."
 RUNE_BLOODLUST_NAME,Runa de Sed de sangre,Rune of Bloodlust
 RUNE_BLOODLUST_DESCRIPTION,"Robo de vida: cada golpe te cura parte de la vida que quita.","Lifesteal: every hit heals you for part of the health it takes."
 RUNE_MULTIPLICITY_NAME,Runa de Multiplicidad,Rune of Multiplicity
