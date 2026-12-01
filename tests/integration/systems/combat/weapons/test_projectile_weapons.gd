@@ -1,9 +1,11 @@
 extends GutTest
 ## Bastón y daga con física real contra muñecos: el orbe explota y daña a todos en su radio (y no
 ## más allá), también al chocar con una pared; la daga da a uno solo y, con rebotes, salta al
-## siguiente con todo su daño.
+## siguiente con todo su daño. No atraviesan a un enemigo pegado (salen desde dentro de él) y el
+## orbe tiene grosor: explota contra quien roza.
 
 const STAFF := preload("res://data/weapons/staff.tres")
+const ORB := preload("res://systems/combat/weapons/staff/staff_orb.tscn")
 const DAGGER := preload("res://data/weapons/dagger.tres")
 const DummyScene := preload("res://entities/enemies/target_dummy/target_dummy.tscn")
 
@@ -44,6 +46,33 @@ func test_staff_orb_explodes_on_walls() -> void:
 	_inventory.add(STAFF)
 	await wait_physics_frames(40)
 	assert_signal_not_emitted(behind, "damaged", "la pared lo para y explota lejos")
+
+
+func test_staff_orb_hits_an_enemy_hugging_the_wielder() -> void:
+	var hugging := _dummy_health(Vector3(0.0, 0.0, -0.3))
+	_inventory.add(STAFF)
+	await wait_physics_frames(20)
+	assert_signal_emitted(hugging, "damaged", "sale desde dentro de él y le da igual")
+
+
+func test_dagger_hits_an_enemy_hugging_the_wielder() -> void:
+	var hugging := _dummy_health(Vector3(0.0, 0.0, -0.3))
+	_inventory.add(DAGGER)
+	await wait_physics_frames(20)
+	assert_signal_emitted(hugging, "damaged", "con un rayo, también")
+
+
+func test_staff_orb_explodes_on_an_enemy_it_grazes() -> void:
+	var staff := _inventory.add(STAFF) as ProjectileWeapon
+	staff.disarm()
+	# Su hurtbox (radio 0,45) queda a 0,2 m del centro del orbe: un rayo pasaría de largo.
+	var grazed := _dummy_health(Vector3(0.65, 0.0, -5.0))
+	await wait_physics_frames(2)
+	var orb := ORB.instantiate() as Projectile
+	add_child_autofree(orb)
+	orb.launch(staff, Vector3(0.0, 1.2, 0.0), Vector3.FORWARD)
+	await wait_physics_frames(30)
+	assert_signal_emitted(grazed, "damaged", "lo roza y explota")
 
 
 func test_dagger_hits_a_single_enemy() -> void:

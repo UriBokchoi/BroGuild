@@ -10,6 +10,7 @@
 script = ExtResource("2_stats")
 explosion_radius = 1.9
 projectile_speed = 15.0
+hit_radius = 0.3
 damage = 26.0
 cooldown = 1.5
 projectiles = 1

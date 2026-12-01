@@ -299,6 +299,7 @@ STAT_CRIT_DAMAGE,Daño crítico,Crit damage
 STAT_ATTACK_SPEED,Velocidad de ataque,Attack speed
 STAT_PROJECTILE_COUNT,Proyectiles extra,Extra projectiles
 STAT_PROJECTILE_SPEED,Velocidad de proyectil,Projectile speed
+STAT_HIT_RADIUS,Grosor del proyectil,Projectile size
 STAT_AREA,Área,Area
 STAT_DURATION,Duración,Duration
 STAT_KNOCKBACK,Retroceso,Knockback

@@ -32,6 +32,11 @@ func projectile_speed() -> float:
 	return own * _percent(_offense.projectile_speed if _offense else 100.0)
 
 
+## Grosor de sus proyectiles al chocar ([member ProjectileStats.hit_radius]; 0: un rayo).
+func hit_radius() -> float:
+	return (_weapon as ProjectileStats).hit_radius
+
+
 func _fire(target: Node3D, _index: int) -> void:
 	var projectile := _acquire()
 	if projectile == null:

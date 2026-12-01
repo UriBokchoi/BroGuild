@@ -1,8 +1,10 @@
 @abstract
 class_name Projectile
 extends Node3D
-## Un proyectil. Vuela recto y cada tick traza un rayo por el tramo que recorre, así no atraviesa
-## nada aunque vaya muy rápido. Se reutiliza: al terminar se oculta y avisa con finished.
+## Un proyectil. Vuela recto y cada tick traza un rayo por el tramo que recorre (o, con grosor,
+## barre una esfera: [method ProjectileWeapon.hit_radius]), así no atraviesa nada aunque vaya muy
+## rápido ni aunque salga desde dentro de un enemigo. Se reutiliza: al terminar se oculta y avisa
+## con finished.
 
 signal finished
 
@@ -20,6 +22,10 @@ var last_critical: bool = false
 
 var _life: float = 0.0
 var _query := PhysicsRayQueryParameters3D.new()
+## Con grosor: la esfera que barre su tramo.
+var _sweep := PhysicsShapeQueryParameters3D.new()
+var _sphere := SphereShape3D.new()
+var _hit_radius: float = 0.0
 var _exclude: Array[RID] = []
 var _rng: RandomNumberGenerator
 
@@ -29,6 +35,11 @@ func _ready() -> void:
 	top_level = true
 	_query.collide_with_areas = true
 	_query.collide_with_bodies = true
+	# Si sale desde dentro de un enemigo (pegado a quien lo lanza), también le da.
+	_query.hit_from_inside = true
+	_sweep.shape = _sphere
+	_sweep.collide_with_areas = true
+	_sweep.collide_with_bodies = true
 	_rng = Rng.stream(Rng.Stream.COMBAT)
 	_stop()
 
@@ -39,13 +50,10 @@ func _physics_process(delta: float) -> void:
 		_finish()
 		return
 	var from := global_position
-	_query.from = from
-	_query.to = from + velocity * delta
-	_query.collision_mask = hit_mask
-	_query.exclude = _exclude
-	var hit := get_world_3d().direct_space_state.intersect_ray(_query)
+	var motion := velocity * delta
+	var hit := _sweep_hit(from, motion) if _hit_radius > 0.0 else _ray_hit(from, motion)
 	if hit.is_empty():
-		global_position = _query.to
+		global_position = from + motion
 		return
 	var point: Vector3 = hit["position"]
 	global_position = point
@@ -62,6 +70,9 @@ func launch(from_weapon: ProjectileWeapon, origin: Vector3, direction: Vector3) 
 	global_position = origin
 	velocity = direction * weapon.projectile_speed()
 	_life = weapon.duration()
+	_hit_radius = weapon.hit_radius()
+	if _hit_radius > 0.0:
+		_sphere.radius = _hit_radius
 	_exclude.clear()
 	_face(direction)
 	visible = true
@@ -109,6 +120,42 @@ func renew_life() -> void:
 ## Lo retira antes de tiempo (su arma dejó de atacar): termina sin hacer nada más.
 func recall() -> void:
 	_finish()
+
+
+## El primer choque del rayo de [param from] a [param from] + [param motion] (vacío: ninguno).
+func _ray_hit(from: Vector3, motion: Vector3) -> Dictionary:
+	_query.from = from
+	_query.to = from + motion
+	_query.collision_mask = hit_mask
+	_query.exclude = _exclude
+	return get_world_3d().direct_space_state.intersect_ray(_query)
+
+
+## El primer choque de la esfera que barre de [param from] a [param from] + [param motion], con el
+## centro de la esfera al tocar como [code]position[/code] (vacío: ninguno). Si ya toca algo al
+## salir, choca ahí mismo (el barrido de Jolt no ve lo que ya toca al empezar).
+func _sweep_hit(from: Vector3, motion: Vector3) -> Dictionary:
+	var space := get_world_3d().direct_space_state
+	_sweep.collision_mask = hit_mask
+	_sweep.exclude = _exclude
+	_sweep.motion = Vector3.ZERO
+	_sweep.transform = Transform3D(Basis.IDENTITY, from)
+	var at := from
+	var contact := space.get_rest_info(_sweep)
+	if contact.is_empty():
+		_sweep.motion = motion
+		var fractions := space.cast_motion(_sweep)
+		if fractions[1] >= 1.0:
+			return {}
+		# Con qué choca: lo más cercano a la esfera ya tocando.
+		at = from + motion * fractions[0]
+		_sweep.motion = Vector3.ZERO
+		_sweep.transform = Transform3D(Basis.IDENTITY, from + motion * fractions[1])
+		contact = space.get_rest_info(_sweep)
+		if contact.is_empty():
+			return {}
+	var collider_id: int = contact["collider_id"]
+	return {"position": at, "collider": instance_from_id(collider_id)}
 
 
 ## Termina: se oculta y vuelve al pool.

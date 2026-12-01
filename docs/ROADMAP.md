@@ -288,6 +288,7 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Lo que importa, nítido: personaje, enemigos, recogibles y proyectiles sin pixelar ni grano; sin tramado; aún menos polígonos (6 lados)
 - [x] Opciones en pestañas (Audio, Pantalla, Controles, Interfaz), listas para añadir más
 - [x] El Mal de ojo, con misión propia: 3000 enemigos con el Brujo en una sola partida
+- [x] El orbe del bastón ya no atraviesa enemigos: tiene grosor y da a los que están pegados
 
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)

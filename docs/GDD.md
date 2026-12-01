@@ -82,7 +82,7 @@ Más ideas para después: más daño mientras estás en el aire · cada carga de
 - **Armas automáticas** (como en Megabonk o Vampire Survivors): atacan solas al objetivo más cercano o al grupo más denso que vean (no disparan a lo que hay detrás de un árbol o una pared); tú te centras en moverte. Ranuras: 4 de armas y 4 de runas, hasta nivel 10 las armas y 20 las runas; al empezar solo hay 2 de cada abiertas y las otras 2 se desbloquearán (cómo, por decidir; en el HUD se ven cerradas). Todo en datos.
 - **Armas iniciales**:
   - **Espada** (cuerpo a cuerpo): la cantidad de proyectiles también le afecta (más tajos).
-  - **Bastón de mago**: proyectiles que explotan al contacto, con daño en área.
+  - **Bastón de mago**: proyectiles que explotan al contacto, con daño en área. El orbe tiene grosor: explota contra lo que roza, también contra un enemigo pegado a ti.
   - **Daga**: proyectil rápido que da a un solo enemigo. Su **rebote** hace saltar el golpe con todo su daño al enemigo más cercano, hasta una distancia máxima: empieza con 7 y sus mejoras lo suben. Así limpia filas de la horda sin dejar de ser la mejor contra un solo enemigo.
   - Las armas de proyectiles (bastón y daga) también pueden mejorar la **velocidad de su proyectil** al subir de nivel.
 - **Más armas** (salen al subir de nivel):
