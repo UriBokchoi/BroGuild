@@ -51,8 +51,8 @@ rings = 1
 material = SubResource("Mat_knob")
 radius = 0.1
 height = 0.2
-radial_segments = 12
-rings = 6
+radial_segments = 8
+rings = 5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
 size = Vector3(1.4, 2, 1)
@@ -69,8 +69,8 @@ albedo_color = Color(1, 0.62, 0.15, 0.9)
 material = SubResource("Mat_blast")
 radius = 0.5
 height = 1.0
-radial_segments = 16
-rings = 8
+radial_segments = 8
+rings = 5
 
 [sub_resource type="FontVariation" id="FontVariation_sign"]
 variation_embolden = 0.9

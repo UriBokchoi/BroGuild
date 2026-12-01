@@ -16,8 +16,8 @@ roughness = 0.6
 material = SubResource("Mat_meat")
 radius = 0.2
 height = 0.34
-radial_segments = 12
-rings = 6
+radial_segments = 8
+rings = 5
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_bone"]
 material = SubResource("Mat_bone")

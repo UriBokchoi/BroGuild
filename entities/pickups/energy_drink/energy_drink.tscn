@@ -24,7 +24,7 @@ material = SubResource("Mat_can")
 top_radius = 0.12
 bottom_radius = 0.12
 height = 0.3
-radial_segments = 14
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_lid"]
@@ -32,7 +32,7 @@ material = SubResource("Mat_metal")
 top_radius = 0.1
 bottom_radius = 0.12
 height = 0.04
-radial_segments = 14
+radial_segments = 8
 rings = 1
 
 [sub_resource type="PrismMesh" id="PrismMesh_bolt"]

@@ -61,7 +61,7 @@ func test_a_crit_bursts_on_the_ones_around() -> void:
 	var beside := _dummy_health(Vector3(1.2, 0.0, -7.4))
 	var far := _dummy_health(Vector3(-12.0, 0.0, -7.0))
 	var weapon := _inventory.add(EVIL_EYE)
-	weapon.stats.add_modifier(StatModifier.create(&"bounces", StatModifier.Kind.FLAT, -2.0), self)
+	_no_bounces(weapon)
 	await wait_physics_frames(60)
 	assert_signal_emitted(target, "damaged")
 	assert_signal_emitted(beside, "damaged", "la explosión del crítico")
@@ -72,7 +72,7 @@ func test_without_a_crit_it_does_not_burst() -> void:
 	var target := _dummy_health(Vector3(0.0, 0.0, -7.0))
 	var beside := _dummy_health(Vector3(1.2, 0.0, -7.4))
 	var weapon := _inventory.add(EVIL_EYE)
-	weapon.stats.add_modifier(StatModifier.create(&"bounces", StatModifier.Kind.FLAT, -2.0), self)
+	_no_bounces(weapon)
 	await wait_physics_frames(60)
 	assert_signal_emitted(target, "damaged")
 	assert_signal_not_emitted(beside, "damaged", "sin crítico no revienta")
@@ -95,3 +95,9 @@ func _dummy_health(at: Vector3) -> HealthComponent:
 	var health := dummy.get_node(^"Health") as HealthComponent
 	watch_signals(health)
 	return health
+
+
+## Le quita todos los rebotes de sus datos (para mirar solo la explosión del primer golpe).
+func _no_bounces(weapon: Weapon) -> void:
+	var bounces := (EVIL_EYE.stats as EvilEyeStats).bounces
+	weapon.stats.add_modifier(StatModifier.create(&"bounces", StatModifier.Kind.FLAT, -float(bounces)), self)

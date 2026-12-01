@@ -46,8 +46,8 @@ roughness = 0.3
 material = SubResource("Mat_skin")
 radius = 0.36
 height = 0.66
-radial_segments = 12
-rings = 6
+radial_segments = 8
+rings = 5
 
 [sub_resource type="PrismMesh" id="Mesh_wing"]
 material = SubResource("Mat_wing")

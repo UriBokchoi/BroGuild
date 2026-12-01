@@ -17,21 +17,21 @@ emission_energy_multiplier = 2.0
 material = ExtResource("1_shadow")
 radius = 0.45
 height = 0.9
-radial_segments = 14
-rings = 7
+radial_segments = 8
+rings = 5
 
 [sub_resource type="TorusMesh" id="Mesh_collar"]
 material = ExtResource("1_shadow")
 inner_radius = 0.32
 outer_radius = 0.5
-rings = 18
-ring_segments = 8
+rings = 12
+ring_segments = 6
 
 [sub_resource type="TorusMesh" id="Mesh_trim"]
 material = SubResource("Mat_trim")
 inner_radius = 0.47
 outer_radius = 0.52
-rings = 18
+rings = 12
 ring_segments = 6
 
 [sub_resource type="CylinderMesh" id="Mesh_spike"]
@@ -46,7 +46,7 @@ rings = 1
 material = ExtResource("1_shadow")
 inner_radius = 0.38
 outer_radius = 0.45
-rings = 20
+rings = 12
 ring_segments = 6
 
 [sub_resource type="CylinderMesh" id="Mesh_buckle"]
@@ -54,7 +54,7 @@ material = ExtResource("2_gold")
 top_radius = 0.09
 bottom_radius = 0.09
 height = 0.04
-radial_segments = 10
+radial_segments = 8
 rings = 1
 
 [sub_resource type="SphereMesh" id="Mesh_gem"]

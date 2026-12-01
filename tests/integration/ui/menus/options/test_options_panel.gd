@@ -3,7 +3,7 @@ extends GutTest
 ## pantalla esperan a «Aplicar», que las aplica y las guarda, y «Volver» descarta las que no se
 ## aplicaron; la pantalla completa desactiva la resolución; al cerrar (Volver o Esc) se guarda. Cada
 ## acción que se puede cambiar tiene su botón: espera una tecla, la asigna (o lo deja con Esc) y no
-## coge las de la pausa.
+## coge las de la pausa. El estilo retro se aplica al momento.
 ## Trabaja sobre Save.settings, que aquí es una copia de prueba.
 
 const PanelScene := preload("res://ui/menus/options/options_panel.tscn")
@@ -207,3 +207,15 @@ func test_the_interface_editor_changes_the_profile_at_once() -> void:
 	assert_almost_eq(slider.value, 1.0, 0.001, "de serie")
 	(_panel.get_node(^"%UiDeleteProfile") as Button).pressed.emit()
 	assert_eq(Save.settings.ui.current, UiProfiles.DEFAULT)
+
+
+func test_the_retro_style_changes_at_once() -> void:
+	var list := _panel.get_node(^"%RetroStyle") as OptionButton
+	var retro: RetroData = _panel.retro
+	assert_eq(list.item_count, retro.styles.size(), "un estilo por fila")
+	assert_eq(list.selected, retro.index_of(Save.settings.retro_style), "marca el de ahora")
+	watch_signals(EventBus)
+	list.select(0)
+	list.item_selected.emit(0)
+	assert_eq(Save.settings.retro_style, retro.styles[0].id)
+	assert_signal_emitted(EventBus, "retro_style_changed")

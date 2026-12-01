@@ -2,7 +2,7 @@ extends GutTest
 ## GameSettings: empieza con los valores de SettingsData, se guarda y se lee de un ConfigFile sin
 ## perder nada, ignora lo que no vale (y limita el volumen entre 0 y 1), pone el volumen de cada bus
 ## en el AudioServer (a 0, silenciado), pone el idioma (de serie, el español), se copia y compara
-## sus opciones de pantalla y guarda las teclas cambiadas (si se repite una, se cambian).
+## sus opciones de pantalla y guarda las teclas cambiadas (si se repite una, se cambian) y el estilo retro.
 
 const DATA := preload("res://data/settings/settings.tres")
 
@@ -191,3 +191,14 @@ func test_the_interact_prompt_place_is_saved() -> void:
 	loaded.read_from(config)
 	assert_false(loaded.prompt_above)
 	assert_false(_settings.copy().prompt_above, "la copia, también")
+
+
+func test_the_retro_style_is_saved() -> void:
+	assert_eq(_settings.retro_style, DATA.default_retro_style, "de serie, el de los datos")
+	_settings.retro_style = &"off"
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_eq(loaded.retro_style, &"off")
+	assert_eq(_settings.copy().retro_style, &"off", "la copia, también")

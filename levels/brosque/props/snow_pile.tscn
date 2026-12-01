@@ -5,7 +5,7 @@
 
 [sub_resource type="SphereMesh" id="SphereMesh_snow"]
 material = ExtResource("1_snow")
-radial_segments = 10
+radial_segments = 8
 rings = 5
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_twig"]

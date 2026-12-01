@@ -170,6 +170,11 @@ OPTIONS_RESOLUTION_VALUE,%d × %d,%d × %d
 OPTIONS_VSYNC,VSync,VSync
 OPTIONS_FPS_LIMIT,Límite de FPS,FPS limit
 OPTIONS_FPS_UNLIMITED,Sin límite,Unlimited
+OPTIONS_RETRO_STYLE,Estilo retro,Retro style
+RETRO_STYLE_OFF,Desactivado,Off
+RETRO_STYLE_SOFT,Suave,Soft
+RETRO_STYLE_PS1,PS1,PS1
+RETRO_STYLE_STRONG,Fuerte,Strong
 OPTIONS_SCREEN_SHAKE,Temblor de pantalla,Screen shake
 OPTIONS_GROUP_CONTROLS,Controles,Controls
 OPTIONS_MOUSE_SENSITIVITY,Sensibilidad del ratón,Mouse sensitivity

@@ -38,6 +38,8 @@ var invert_y: bool = false
 var bindings: Dictionary[StringName, String] = {}
 ## Si el aviso de «interactuar» flota encima de la cosa (si no, abajo).
 var prompt_above: bool = true
+## Estilo retro del mundo 3D (el [code]id[/code] de un [RetroStyleData]; vacío: el primero).
+var retro_style: StringName = &""
 ## Los perfiles del editor de interfaz (tamaño, opacidad y si se ve cada parte).
 var ui: UiProfiles = UiProfiles.new()
 
@@ -53,6 +55,7 @@ static func create(data: SettingsData) -> GameSettings:
 	settings.screen_shake = data.default_screen_shake
 	settings.mouse_sensitivity = data.default_mouse_sensitivity
 	settings.prompt_above = data.default_prompt_above
+	settings.retro_style = data.default_retro_style
 	return settings
 
 
@@ -89,6 +92,9 @@ func read_from(config: ConfigFile) -> void:
 	var saved_locale: Variant = config.get_value(SECTION_GENERAL, "locale", locale)
 	if saved_locale is String and not (saved_locale as String).is_empty():
 		locale = saved_locale
+	var saved_retro: Variant = config.get_value(SECTION_DISPLAY, "retro_style", retro_style)
+	if saved_retro is String or saved_retro is StringName:
+		retro_style = StringName(str(saved_retro))
 	var saved_prompt_above: Variant = config.get_value(SECTION_INTERFACE, "prompt_above", prompt_above)
 	if saved_prompt_above is bool:
 		prompt_above = saved_prompt_above
@@ -112,6 +118,7 @@ func write_to(config: ConfigFile) -> void:
 	config.set_value(SECTION_DISPLAY, "vsync", vsync)
 	config.set_value(SECTION_DISPLAY, "fps_limit", fps_limit)
 	config.set_value(SECTION_DISPLAY, "screen_shake", screen_shake)
+	config.set_value(SECTION_DISPLAY, "retro_style", String(retro_style))
 	config.set_value(SECTION_CONTROLS, "mouse_sensitivity", mouse_sensitivity)
 	config.set_value(SECTION_CONTROLS, "invert_y", invert_y)
 	config.set_value(SECTION_GENERAL, "locale", locale)
@@ -195,6 +202,7 @@ func copy() -> GameSettings:
 	other.invert_y = invert_y
 	other.bindings = bindings.duplicate()
 	other.prompt_above = prompt_above
+	other.retro_style = retro_style
 	other.ui = ui.copy()
 	return other
 

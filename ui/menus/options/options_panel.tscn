@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://ui/menus/options/options_panel.gd" id="1_options"]
 [ext_resource type="Resource" path="res://data/settings/settings.tres" id="2_data"]
 [ext_resource type="Resource" path="res://data/settings/ui_elements.tres" id="3_ui_elements"]
+[ext_resource type="Resource" path="res://data/vfx/retro.tres" id="4_retro"]
 
 [node name="OptionsPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(640, 0)
@@ -11,6 +12,7 @@ size_flags_vertical = 3
 script = ExtResource("1_options")
 data = ExtResource("2_data")
 ui_elements = ExtResource("3_ui_elements")
+retro = ExtResource("4_retro")
 
 [node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -93,6 +95,18 @@ theme_type_variation = &"StatNameLabel"
 text = "OPTIONS_FPS_LIMIT"
 
 [node name="FpsLimit" type="OptionButton" parent="Content/Scroll/Groups/Display"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"SmallButton"
+
+[node name="RetroStyleLabel" type="Label" parent="Content/Scroll/Groups/Display"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatNameLabel"
+text = "OPTIONS_RETRO_STYLE"
+
+[node name="RetroStyle" type="OptionButton" parent="Content/Scroll/Groups/Display"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8

@@ -2024,3 +2024,20 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - Modo diablo: «MODO DIABLO» con su barra; el jugador se tiñe de rojo con un borde encendido, le salen cuernos y suelta brasas; el borde de la pantalla late en rojo como un corazón y suben brasas. Suena un gruñido al cogerlo. La bebida avisa de lo que le queda (`power_up_timer`).
   - Piezas comunes para lo que venga: `UiMotion.shake` y `flash`, `UiBursts` (confeti, monedas y chispas), `TimerMeter` y `PowerUpAura`.
 - **Por qué:** lo pidió el diseñador: le gustó el aviso de lo desbloqueado y quiere que lo demás se sienta igual, sobre todo el Día de paga y el modo diablo.
+
+## 2026-12-01 · Equilibrio con todo y estilo PS1 remasterizado
+- **Decisión (equilibrio):**
+  - Nuevas simulaciones: `tools/sim_content.gd` (el Guerrero con cada arma a nivel 1 y 10; lo que sube el daño cada runa a nivel 8 y cada objeto) y `tools/sim_waves.gd` (vida enemiga que entra por segundo en cada tier). `sim_balance.gd` y `sim_content.gd` comparten `tools/sim/sim_runner.gd`.
+  - Colonia: le faltaba la mejora de proyectiles (más pulsos), que tienen las demás armas. Con ella, a nivel 10 pasa del 59 % al 122 % de la media contra la horda y del 23 % al 52 % contra un solo enemigo (un aura: floja sola).
+  - Mal de ojo: daño 15 → 20, mejora de daño 3,5 → 4,5 y rebotes 2 → 4 (su explosión es solo con crítico, así que no ayudaba a la horda). El Brujo pasa del 41–74 % de la media contra la horda a ~100–120 %, y contra el jefe se queda en ~100 %.
+  - Daga: rebotes 4 → 7. El Pícaro sube contra la horda del 23–27 % al 33–34 % y sigue siendo el que más daña al jefe (126–142 %). Entre los dos escenarios, todos los personajes quedan entre el 80 % y el 120 % de la media.
+  - Multiplicidad a nivel 8 multiplica el daño ×11 contra la horda y ×5 contra el jefe (Fuerza, +89 %): el diseñador prefiere dejarla así, es la runa estrella.
+  - Objetos: la Mancuerna dorada (+1 proyectil) duplica el daño al empezar (con más proyectiles, cuenta menos); los demás de daño, de 0 a +40 %. Los de vida, oro o utilidad no se miden aquí.
+  - Tiers (vida/s en los minutos 1, 5 y 9): verano 76, 337 y 1140; otoño 330, 1166 y 1956; invierno 428, 1511 y 2536. Cada tier empieza por encima del inicio del anterior y crece.
+- **Decisión (estilo):** PS1 remasterizada: el mundo 3D pixelado (de serie, 360 líneas), con 32 tonos por canal (15 bits, como la PS1) y tramado Bayer 4 × 4; la interfaz por encima, nítida. Pocos polígonos (esferas 8 × 5, cilindros 8, cápsulas 8 × 2 y toros 12 × 6 como mucho: 235 mallas rebajadas, y las copas del bosque) y un grano pixelado de 32 × 32 en los materiales opacos (se aplica al aparecer, no en los archivos) y en el suelo (su shader). Sin bloom de más.
+- **Por qué así:**
+  - El pixelado es una capa de pantalla con el 3D a la resolución de sus píxeles (`scaling_3d_scale`): no hay que mover el mundo a un `SubViewport`, la interfaz no se toca y el 3D se dibuja a una novena parte de los píxeles (más FPS).
+  - El grano se pone al aparecer cada objeto y no en los ~160 materiales: así lo lleva también lo que se añada luego, y «Desactivado» deja el juego como antes.
+  - El sombreado por vértices (Gouraud, como la PS1) casi no se notaba con estas mallas, y es un ajuste global del proyecto: fuera.
+  - Los números de daño van en 3D: también se pixelan.
+- **Cómo se probó:** capturas antes y después en el Brosque; tests de los estilos, el grano (se pone, no a lo transparente, se quita), las opciones y los lados de las mallas.

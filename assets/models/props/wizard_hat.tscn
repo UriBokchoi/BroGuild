@@ -8,7 +8,7 @@ material = ExtResource("1_cloth")
 top_radius = 0.44
 bottom_radius = 0.44
 height = 0.03
-radial_segments = 24
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_crown"]
@@ -16,7 +16,7 @@ material = ExtResource("1_cloth")
 top_radius = 0.13
 bottom_radius = 0.27
 height = 0.32
-radial_segments = 16
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_band"]
@@ -24,7 +24,7 @@ material = ExtResource("2_gold")
 top_radius = 0.262
 bottom_radius = 0.274
 height = 0.07
-radial_segments = 16
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tip"]
@@ -32,7 +32,7 @@ material = ExtResource("1_cloth")
 top_radius = 0.0
 bottom_radius = 0.13
 height = 0.34
-radial_segments = 16
+radial_segments = 8
 rings = 1
 
 [node name="WizardHat" type="Node3D"]

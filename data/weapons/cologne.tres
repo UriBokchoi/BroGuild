@@ -28,6 +28,12 @@ stat = &"area"
 kind = 1
 value = 0.12
 
+[sub_resource type="Resource" id="Upgrade_projectiles"]
+script = ExtResource("90_upgrade")
+stat = &"projectiles"
+value = 1.0
+whole_numbers = true
+
 [sub_resource type="Resource" id="Upgrade_cooldown"]
 script = ExtResource("90_upgrade")
 stat = &"cooldown"
@@ -43,4 +49,4 @@ name_key = &"WEAPON_COLOGNE_NAME"
 description_key = &"WEAPON_COLOGNE_DESCRIPTION"
 icon = ExtResource("99_icon")
 level_cap = 10
-upgrade_stats = Array[ExtResource("90_upgrade")]([SubResource("Upgrade_damage"), SubResource("Upgrade_area"), SubResource("Upgrade_cooldown")])
+upgrade_stats = Array[ExtResource("90_upgrade")]([SubResource("Upgrade_damage"), SubResource("Upgrade_projectiles"), SubResource("Upgrade_area"), SubResource("Upgrade_cooldown")])

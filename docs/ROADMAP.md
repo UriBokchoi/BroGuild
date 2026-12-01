@@ -281,6 +281,11 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Día de paga: lluvia de monedas, borde dorado, contador con barra y «ka-ching» al subir
 - [x] Modo diablo: el jugador rojo con cuernos y brasas, borde rojo que late, contador y su sonido
 
+## Pedidos tras probar (7) (2026-12-01)
+- [x] Pruebas de equilibrio con todo: personajes, cada arma, runa y objeto, y la vida enemiga de cada tier (`sim_content.gd`, `sim_waves.gd`)
+- [x] Colonia con mejora de pulsos; Mal de ojo con más daño y rebotes; daga con más rebotes (Multiplicidad, como está)
+- [x] Estilo PS1 remasterizado: mundo pixelado con tramado (Opciones → Estilo retro), menos polígonos y grano pixelado
+
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)
 - Raíles/ziplines y plataformas de salto

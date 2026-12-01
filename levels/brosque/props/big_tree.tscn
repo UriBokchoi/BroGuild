@@ -10,7 +10,7 @@ material = ExtResource("1_bark")
 top_radius = 2.6
 bottom_radius = 2.9
 height = 6.25
-radial_segments = 14
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="Shape_trunk"]
@@ -22,7 +22,7 @@ material = ExtResource("2_plank")
 top_radius = 2.8
 bottom_radius = 2.8
 height = 0.5
-radial_segments = 14
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="Shape_deck"]
@@ -34,7 +34,7 @@ material = ExtResource("3_fungus")
 top_radius = 1.05
 bottom_radius = 0.75
 height = 0.3
-radial_segments = 10
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="Shape_shelf"]
@@ -57,8 +57,8 @@ rings = 1
 material = ExtResource("4_moss")
 radius = 2.0
 height = 3.4
-radial_segments = 12
-rings = 6
+radial_segments = 8
+rings = 5
 
 [node name="BigTree" type="StaticBody3D" groups=["climbable"]]
 collision_mask = 0

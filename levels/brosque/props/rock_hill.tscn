@@ -8,7 +8,7 @@ material = ExtResource("1_rock")
 top_radius = 5
 bottom_radius = 5
 height = 1.4
-radial_segments = 10
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="Shape_rock1"]
@@ -20,7 +20,7 @@ material = ExtResource("2_moss")
 top_radius = 4.8
 bottom_radius = 4.95
 height = 0.14
-radial_segments = 10
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="Mesh_rock2"]
@@ -28,7 +28,7 @@ material = ExtResource("1_rock")
 top_radius = 3.7
 bottom_radius = 3.7
 height = 2.8
-radial_segments = 10
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="Shape_rock2"]
@@ -40,7 +40,7 @@ material = ExtResource("2_moss")
 top_radius = 3.552
 bottom_radius = 3.663
 height = 0.14
-radial_segments = 10
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderMesh" id="Mesh_rock3"]
@@ -48,7 +48,7 @@ material = ExtResource("1_rock")
 top_radius = 2.5
 bottom_radius = 2.5
 height = 4.2
-radial_segments = 10
+radial_segments = 8
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="Shape_rock3"]
@@ -60,7 +60,7 @@ material = ExtResource("2_moss")
 top_radius = 2.4
 bottom_radius = 2.475
 height = 0.14
-radial_segments = 10
+radial_segments = 8
 rings = 1
 
 [sub_resource type="SphereMesh" id="Mesh_boulder"]

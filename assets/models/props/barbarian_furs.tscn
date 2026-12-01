@@ -16,8 +16,8 @@ roughness = 0.8
 material = SubResource("Mat_fur")
 inner_radius = 0.3
 outer_radius = 0.6
-rings = 16
-ring_segments = 8
+rings = 12
+ring_segments = 6
 
 [sub_resource type="SphereMesh" id="Mesh_tuft"]
 material = SubResource("Mat_fur_light")
@@ -30,14 +30,14 @@ rings = 4
 material = SubResource("Mat_fur")
 radius = 0.45
 height = 0.9
-radial_segments = 12
-rings = 6
+radial_segments = 8
+rings = 5
 
 [sub_resource type="TorusMesh" id="Mesh_belt"]
 material = SubResource("Mat_strap")
 inner_radius = 0.38
 outer_radius = 0.46
-rings = 20
+rings = 12
 ring_segments = 6
 
 [sub_resource type="BoxMesh" id="Mesh_loincloth"]

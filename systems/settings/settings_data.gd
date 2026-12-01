@@ -34,3 +34,5 @@ extends Resource
 @export var remappable_actions: Array[StringName] = []
 ## Si el aviso de «interactuar» flota encima de la cosa al estrenar el juego (si no, abajo).
 @export var default_prompt_above: bool = false
+## Estilo retro al estrenar el juego (el [code]id[/code] de un [RetroStyleData]).
+@export var default_retro_style: StringName = &""

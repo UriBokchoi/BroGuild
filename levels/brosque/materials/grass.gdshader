@@ -1,7 +1,8 @@
 shader_type spatial;
 // Hierba del Brosque: el verde de siempre, pero con manchas grandes más claras y más oscuras, calvas
 // de hierba seca, algún tramo de sendero de tierra pisada y un grano fino, todo por la posición en el
-// mundo (sin costuras). Sin texturas: ruido de valores en el propio shader.
+// mundo (sin costuras), y pintado por cuadraditos, como una textura pixelada de PS1. Sin texturas:
+// ruido de valores en el propio shader.
 
 uniform vec3 base_color : source_color = vec3(0.36, 0.6, 0.28);
 uniform vec3 dark_color : source_color = vec3(0.24, 0.47, 0.22);
@@ -15,6 +16,10 @@ uniform float dry_amount = 0.3;
 // Grano fino: tamaño (m) y cuánto se nota.
 uniform float grain_size = 1.3;
 uniform float grain_strength = 0.06;
+// Textura pixelada, como en la PS1: el suelo se pinta por cuadraditos de texel_size metros (0: liso),
+// cada uno con su propio tono (cuánto varía: texel_strength).
+uniform float texel_size = 0.14;
+uniform float texel_strength = 0.07;
 uniform float roughness_value = 0.95;
 // Senderos de tierra pisada: siguen las curvas de nivel de un ruido (path_size: metros por celda) y
 // solo se ven a tramos (path_segment_size; path_amount: qué parte del suelo los tiene, 0 = ninguno).
@@ -70,14 +75,19 @@ void vertex() {
 }
 
 void fragment() {
-	float shade = patches(world_xz / patch_size);
+	vec2 texel = texel_size > 0.0 ? floor(world_xz / texel_size) : vec2(0.0);
+	vec2 xz = texel_size > 0.0 ? (texel + 0.5) * texel_size : world_xz;
+	float shade = patches(xz / patch_size);
 	vec3 color = mix(dark_color, light_color, smoothstep(0.25, 0.75, shade));
 	color = mix(base_color, color, 0.75);
-	float dry = smoothstep(1.0 - dry_amount, 1.0 - dry_amount + 0.12, patches(world_xz / dry_size + vec2(40.0, 9.0)));
+	float dry = smoothstep(1.0 - dry_amount, 1.0 - dry_amount + 0.12, patches(xz / dry_size + vec2(40.0, 9.0)));
 	color = mix(color, dry_color, dry * 0.7);
-	float grain = value_noise(world_xz / grain_size) - 0.5;
-	color = mix(color, path_color, trail(world_xz, grain));
+	float grain = value_noise(xz / grain_size) - 0.5;
+	color = mix(color, path_color, trail(xz, grain));
 	color *= 1.0 + grain * grain_strength * 2.0;
+	if (texel_size > 0.0) {
+		color *= 1.0 + (hash(texel) - 0.5) * texel_strength * 2.0;
+	}
 	ALBEDO = color;
 	ROUGHNESS = roughness_value;
 }

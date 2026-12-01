@@ -1,8 +1,8 @@
 class_name OptionsPanel
 extends PanelContainer
-## Las opciones: volumen, pantalla completa, tamaño de ventana, VSync, límite de FPS, temblor y los
-## controles (sensibilidad del ratón, invertir el eje vertical y las teclas). El volumen, el temblor y
-## los controles se aplican al momento; lo de pantalla espera a «Aplicar». «Volver» o Esc guardan y
+## Las opciones: volumen, pantalla completa, tamaño de ventana, VSync, límite de FPS, estilo retro,
+## temblor y los controles (sensibilidad del ratón, invertir el eje vertical y las teclas). El volumen,
+## el estilo, el temblor y los controles se aplican al momento; lo de pantalla espera a «Aplicar». «Volver» o Esc guardan y
 ## cierran, descartando lo de pantalla sin aplicar.
 ##
 ## Cada acción que se puede cambiar ([member SettingsData.remappable_actions]) tiene un botón con su
@@ -31,6 +31,8 @@ signal closed
 ## Cómo se llama cada pantalla en el editor (claves de traducción, en el orden de
 ## [enum UiElementData.Screen]).
 @export var ui_screen_keys: Array[StringName] = [&"OPTIONS_UI_SCREEN_MENU", &"OPTIONS_UI_SCREEN_GAME", &"OPTIONS_UI_SCREEN_PAUSE"]
+## Los estilos retro que se pueden elegir.
+@export var retro: RetroData
 
 var _sliders: Dictionary[StringName, HSlider] = {}
 var _value_labels: Dictionary[StringName, Label] = {}
@@ -52,6 +54,7 @@ var _ui_opacity: Dictionary[StringName, HSlider] = {}
 @onready var _resolution: OptionButton = %Resolution
 @onready var _vsync: CheckButton = %VSync
 @onready var _fps_limit: OptionButton = %FpsLimit
+@onready var _retro_style: OptionButton = %RetroStyle
 @onready var _shake: HSlider = %ScreenShake
 @onready var _shake_value: Label = %ScreenShakeValue
 @onready var _sensitivity: HSlider = %MouseSensitivity
@@ -79,6 +82,9 @@ func _ready() -> void:
 	for limit: int in data.fps_limits:
 		_fps_limit.add_item(str(limit) if limit > 0 else tr(&"OPTIONS_FPS_UNLIMITED"))
 	_fps_limit.item_selected.connect(_on_fps_limit_selected)
+	for style: RetroStyleData in retro.styles:
+		_retro_style.add_item(tr(style.name_key))
+	_retro_style.item_selected.connect(_on_retro_style_selected)
 	_shake.value_changed.connect(_on_shake_changed)
 	_sensitivity.min_value = GameSettings.MIN_SENSITIVITY
 	_sensitivity.max_value = GameSettings.MAX_SENSITIVITY
@@ -267,6 +273,7 @@ func _show_settings() -> void:
 	_fullscreen.set_pressed_no_signal(_pending.fullscreen)
 	_vsync.set_pressed_no_signal(_pending.vsync)
 	_fps_limit.select(data.fps_limits.find(_pending.fps_limit))
+	_retro_style.select(retro.index_of(Save.settings.retro_style))
 	_fill_resolutions()
 	_refresh_apply()
 
@@ -461,3 +468,8 @@ func _on_vsync_toggled(on: bool) -> void:
 func _on_fps_limit_selected(index: int) -> void:
 	_pending.fps_limit = data.fps_limits[index]
 	_refresh_apply()
+
+
+func _on_retro_style_selected(index: int) -> void:
+	Save.settings.retro_style = retro.styles[index].id
+	EventBus.retro_style_changed.emit()

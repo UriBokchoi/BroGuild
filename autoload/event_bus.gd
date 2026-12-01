@@ -39,6 +39,8 @@ signal interaction_prompt_changed(prompt_key: StringName)
 signal interaction_target_changed(target: Node3D)
 ## Cambió algo de la interfaz en las opciones (dónde sale el aviso de interactuar…).
 signal interface_changed
+## Cambió el estilo retro en las opciones (pixelado y grano del mundo 3D).
+signal retro_style_changed
 ## Una tragaperras empezó a girar: sus datos (símbolos y ritmo) y lo que va a salir en cada rodillo.
 signal slot_spun(data: SlotMachineData, results: Array[SlotSymbol])
 ## Una tragaperras dio su resultado (o no se pudo pagar): el texto (clave; si lleva [code]%d[/code],

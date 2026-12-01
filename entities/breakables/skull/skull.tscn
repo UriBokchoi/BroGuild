@@ -13,8 +13,8 @@
 material = ExtResource("3_bone")
 radius = 0.32
 height = 0.6
-radial_segments = 12
-rings = 6
+radial_segments = 8
+rings = 5
 
 [sub_resource type="BoxMesh" id="BoxMesh_jaw"]
 material = ExtResource("3_bone")

@@ -7,7 +7,7 @@ material = ExtResource("1_crimson")
 top_radius = 0.4
 bottom_radius = 0.43
 height = 0.15
-radial_segments = 16
+radial_segments = 8
 rings = 1
 
 [sub_resource type="BoxMesh" id="Mesh_tail"]

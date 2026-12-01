@@ -21,7 +21,7 @@ material = SubResource("Mat_gold")
 top_radius = 0.16
 bottom_radius = 0.16
 height = 0.05
-radial_segments = 14
+radial_segments = 8
 rings = 1
 
 [sub_resource type="BoxMesh" id="BoxMesh_bill"]

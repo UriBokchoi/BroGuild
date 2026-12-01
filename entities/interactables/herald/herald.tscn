@@ -50,7 +50,7 @@ rings = 1
 material = SubResource("Mat_skin")
 radius = 0.22
 height = 0.44
-radial_segments = 10
+radial_segments = 8
 rings = 5
 
 [sub_resource type="CylinderMesh" id="Mesh_hat"]
@@ -110,7 +110,7 @@ material = SubResource("ShaderMaterial_beam")
 top_radius = 1.2
 bottom_radius = 1.2
 height = 14.0
-radial_segments = 16
+radial_segments = 8
 rings = 1
 cap_top = false
 cap_bottom = false
