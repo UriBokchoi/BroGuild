@@ -10,8 +10,8 @@ emission_energy_multiplier = 1.4
 material = SubResource("Mat_halo")
 inner_radius = 0.26
 outer_radius = 0.32
-rings = 12
-ring_segments = 6
+rings = 10
+ring_segments = 4
 
 [node name="Halo" type="Node3D"]
 

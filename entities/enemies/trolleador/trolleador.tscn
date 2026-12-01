@@ -90,8 +90,8 @@ emission_energy_multiplier = 1.5
 material = SubResource("StandardMaterial3D_orb")
 radius = 1.0
 height = 2.0
-radial_segments = 8
-rings = 5
+radial_segments = 6
+rings = 4
 
 [node name="Trolleador" type="RigidBody3D" node_paths=PackedStringArray("stats", "health", "hurtbox", "contact_hitbox", "visual")]
 collision_layer = 4

@@ -35,7 +35,7 @@ material = SubResource("Mat_robe")
 top_radius = 0.24
 bottom_radius = 0.46
 height = 1.4
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="CylinderMesh" id="Mesh_sash"]
@@ -43,22 +43,22 @@ material = SubResource("Mat_gold")
 top_radius = 0.33
 bottom_radius = 0.35
 height = 0.1
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="SphereMesh" id="Mesh_head"]
 material = SubResource("Mat_skin")
 radius = 0.22
 height = 0.44
-radial_segments = 8
-rings = 5
+radial_segments = 6
+rings = 4
 
 [sub_resource type="CylinderMesh" id="Mesh_hat"]
 material = SubResource("Mat_gold")
 top_radius = 0.0
 bottom_radius = 0.27
 height = 0.42
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="CylinderMesh" id="Mesh_staff"]
@@ -81,7 +81,7 @@ size = Vector3(0.22, 0.22, 0.07)
 material = SubResource("Mat_gold")
 radius = 0.08
 height = 0.16
-radial_segments = 8
+radial_segments = 6
 rings = 4
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
@@ -110,7 +110,7 @@ material = SubResource("ShaderMaterial_beam")
 top_radius = 1.2
 bottom_radius = 1.2
 height = 14.0
-radial_segments = 8
+radial_segments = 6
 rings = 1
 cap_top = false
 cap_bottom = false

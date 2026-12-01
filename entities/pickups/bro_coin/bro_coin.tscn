@@ -13,7 +13,7 @@ material = SubResource("ShaderMaterial_coin")
 top_radius = 0.24
 bottom_radius = 0.24
 height = 0.06
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [node name="BroCoin" type="Node3D"]

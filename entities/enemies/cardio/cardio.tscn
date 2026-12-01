@@ -13,8 +13,8 @@ albedo_color = Color(0.95, 0.2, 0.55, 1)
 material = SubResource("Mat_band")
 inner_radius = 0.33
 outer_radius = 0.42
-rings = 12
-ring_segments = 6
+rings = 10
+ring_segments = 4
 
 [node name="Cardio" instance=ExtResource("1_base")]
 

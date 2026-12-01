@@ -2041,3 +2041,9 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - El sombreado por vértices (Gouraud, como la PS1) casi no se notaba con estas mallas, y es un ajuste global del proyecto: fuera.
   - Los números de daño van en 3D: también se pixelan.
 - **Cómo se probó:** capturas antes y después en el Brosque; tests de los estilos, el grano (se pone, no a lo transparente, se quita), las opciones y los lados de las mallas.
+
+## 2026-12-01 · Estilo PS1: lo que importa, nítido
+- **Decisión:** el pixelado de toda la pantalla se veía borroso, y lo que importa para jugar (personaje, enemigos, recogibles) perdía detalle. Ahora solo se pixela el mundo: personaje, enemigos, recogibles y proyectiles se ven nítidos y sin grano. Fuera el tramado y los tonos de menos. Aún menos polígonos: esferas 6 × 4, cilindros 6, cápsulas 6 × 2 y toros 10 × 4 como mucho (269 mallas más), y el bosque con pinos y copas de 6 lados.
+- **Cómo:** el pixelado pasa de una capa 2D a un rectángulo 3D delante de todo, con prueba de stencil: los materiales de lo nítido escriben un 1 en el stencil (`RetroMaterials`, por el script de lo que los lleva: `RetroData.crisp_classes`) y el rectángulo no pinta esos píxeles. Las monedas y gemas lo escriben en su shader. Lo transparente (partículas, números de daño) va después del rectángulo, así que también sale nítido.
+- **Por qué así:** dibujar lo nítido en otra cámara rompía la oclusión con los árboles; con el stencil, cada cosa queda en su sitio y no hay que tocar escenas. A cambio, el 3D se dibuja otra vez a resolución completa (se pierde lo que se ganaba en FPS). Si un material lo comparten el mundo y algo nítido, gana lo nítido.
+- **Pendiente:** junto al borde de lo nítido, un bloque del mundo puede tomar su color; con estos tamaños no se nota.

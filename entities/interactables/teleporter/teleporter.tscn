@@ -18,7 +18,7 @@ material = SubResource("StandardMaterial3D_base")
 top_radius = 1.35
 bottom_radius = 1.45
 height = 0.06
-radial_segments = 8
+radial_segments = 6
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pad"]
 shader = ExtResource("2_pad")
@@ -35,7 +35,7 @@ material = SubResource("ShaderMaterial_beam")
 top_radius = 1.1
 bottom_radius = 1.1
 height = 3.0
-radial_segments = 8
+radial_segments = 6
 rings = 1
 cap_top = false
 cap_bottom = false

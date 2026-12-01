@@ -11,10 +11,10 @@ extends RefCounted
 const TRUNK_SHAPE := Vector4(0.22, 0.36, 3.0, 1.5)
 const PINE_PARTS: Array[Vector4] = [Vector4(0.0, 1.7, 2.4, 3.4), Vector4(0.0, 1.25, 2.0, 4.6), Vector4(0.0, 0.8, 1.6, 5.7)]
 const CROWN_SHAPE := Vector4(1.8, 3.2, 0.0, 4.2)
-const RADIAL_SEGMENTS := 8
+const RADIAL_SEGMENTS := 6
 ## Lados y anillos de las copas redondas: pocos, para que se vean las facetas (estilo PS1).
-const CROWN_SEGMENTS := 8
-const CROWN_RINGS := 5
+const CROWN_SEGMENTS := 6
+const CROWN_RINGS := 4
 
 
 ## Construye el bosque bajo [param parent]. [param occupied] son las piezas (x, z, radio). Devuelve

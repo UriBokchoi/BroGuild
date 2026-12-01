@@ -47,8 +47,8 @@ emission_energy_multiplier = 0.25
 material = SubResource("Mat_gold")
 inner_radius = 0.98
 outer_radius = 1.22
-rings = 12
-ring_segments = 6
+rings = 10
+ring_segments = 4
 
 [sub_resource type="BoxMesh" id="Mesh_plate"]
 material = SubResource("Mat_gold")
@@ -59,15 +59,15 @@ material = ExtResource("6_iron")
 top_radius = 0.11
 bottom_radius = 0.11
 height = 2.4
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="SphereMesh" id="Mesh_weight"]
 material = ExtResource("5_rock")
 radius = 0.6
 height = 1.1
-radial_segments = 8
-rings = 5
+radial_segments = 6
+rings = 4
 
 [sub_resource type="ShaderMaterial" id="Mat_edge"]
 render_priority = 0

@@ -7,15 +7,12 @@
 script = ExtResource("2_style")
 id = &"off"
 name_key = &"RETRO_STYLE_OFF"
-color_levels = 256.0
 
 [sub_resource type="Resource" id="Style_soft"]
 script = ExtResource("2_style")
 id = &"soft"
 name_key = &"RETRO_STYLE_SOFT"
 lines = 480
-color_levels = 48.0
-dither = 0.7
 grain = true
 
 [sub_resource type="Resource" id="Style_ps1"]
@@ -23,8 +20,6 @@ script = ExtResource("2_style")
 id = &"ps1"
 name_key = &"RETRO_STYLE_PS1"
 lines = 360
-color_levels = 32.0
-dither = 1.0
 grain = true
 
 [sub_resource type="Resource" id="Style_strong"]
@@ -32,8 +27,6 @@ script = ExtResource("2_style")
 id = &"strong"
 name_key = &"RETRO_STYLE_STRONG"
 lines = 240
-color_levels = 24.0
-dither = 1.0
 grain = true
 
 [sub_resource type="FastNoiseLite" id="Noise_grain"]
@@ -54,3 +47,4 @@ script = ExtResource("1_data")
 styles = Array[ExtResource("2_style")]([SubResource("Style_off"), SubResource("Style_soft"), SubResource("Style_ps1"), SubResource("Style_strong")])
 grain_texture = SubResource("Texture_grain")
 grain_scale = 0.35
+crisp_classes = Array[StringName]([&"Player", &"Enemy", &"Pickup", &"Projectile", &"CharacterModel"])

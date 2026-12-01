@@ -84,7 +84,7 @@ material = SubResource("Mat_beam")
 top_radius = 0.42
 bottom_radius = 0.42
 height = 1.0
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="BoxMesh" id="BoxMesh_bracket"]
@@ -100,7 +100,7 @@ material = SubResource("Mat_ale")
 top_radius = 0.2
 bottom_radius = 0.2
 height = 0.42
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_foam"]
@@ -108,7 +108,7 @@ material = SubResource("Mat_foam")
 top_radius = 0.23
 bottom_radius = 0.21
 height = 0.1
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_building"]

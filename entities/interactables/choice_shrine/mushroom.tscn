@@ -16,15 +16,15 @@ material = SubResource("Mat_stem")
 top_radius = 0.09
 bottom_radius = 0.12
 height = 0.36
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="SphereMesh" id="SphereMesh_cap"]
 material = SubResource("Mat_cap")
 radius = 0.3
 height = 0.34
-radial_segments = 8
-rings = 5
+radial_segments = 6
+rings = 4
 
 [sub_resource type="SphereMesh" id="SphereMesh_dot"]
 material = SubResource("Mat_dot")

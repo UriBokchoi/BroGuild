@@ -9,22 +9,22 @@ material = ExtResource("1_steel")
 top_radius = 0.3
 bottom_radius = 0.43
 height = 0.24
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="SphereMesh" id="Mesh_dome"]
 material = ExtResource("1_steel")
 radius = 0.31
 height = 0.62
-radial_segments = 8
-rings = 5
+radial_segments = 6
+rings = 4
 
 [sub_resource type="TorusMesh" id="Mesh_rim"]
 material = ExtResource("2_gold")
 inner_radius = 0.41
 outer_radius = 0.47
-rings = 12
-ring_segments = 6
+rings = 10
+ring_segments = 4
 
 [sub_resource type="BoxMesh" id="Mesh_crest"]
 material = ExtResource("3_crimson")

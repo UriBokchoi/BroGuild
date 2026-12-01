@@ -1,6 +1,8 @@
 shader_type spatial;
 // Moneda de oro: de pie, gira sobre sí misma y brilla (en el shader, sin coste por nodo), cada una
 // con su desfase según dónde está. Destella cuando se pone de cara (al girar) y su brillo late.
+// Marca sus píxeles en el stencil (1, RetroMaterials.STENCIL_MARK): el estilo retro no la pixela.
+stencil_mode write, compare_always, 1;
 
 uniform vec4 color : source_color = vec4(1.0, 0.78, 0.25, 1.0);
 uniform float glow = 0.9;

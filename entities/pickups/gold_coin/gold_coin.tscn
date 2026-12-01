@@ -11,7 +11,7 @@ material = SubResource("ShaderMaterial_coin")
 top_radius = 0.18
 bottom_radius = 0.18
 height = 0.05
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [node name="GoldCoin" type="Node3D"]

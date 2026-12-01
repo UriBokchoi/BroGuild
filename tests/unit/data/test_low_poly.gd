@@ -6,10 +6,10 @@ extends GutTest
 const ROOTS: Array[String] = ["res://entities", "res://levels", "res://systems", "res://assets", "res://vfx", "res://ui"]
 ## Tipo de malla → propiedad → [valor por defecto de Godot, tope].
 const CAPS: Dictionary[String, Dictionary] = {
-	"SphereMesh": {"radial_segments": [64, 8], "rings": [32, 5]},
-	"CylinderMesh": {"radial_segments": [64, 8]},
-	"CapsuleMesh": {"radial_segments": [64, 8], "rings": [8, 2]},
-	"TorusMesh": {"rings": [64, 12], "ring_segments": [32, 6]},
+	"SphereMesh": {"radial_segments": [64, 6], "rings": [32, 4]},
+	"CylinderMesh": {"radial_segments": [64, 6]},
+	"CapsuleMesh": {"radial_segments": [64, 6], "rings": [8, 2]},
+	"TorusMesh": {"rings": [64, 10], "ring_segments": [32, 4]},
 }
 
 
@@ -34,9 +34,9 @@ func test_primitive_meshes_are_low_poly() -> void:
 
 
 func test_forest_crowns_are_low_poly() -> void:
-	assert_true(ForestBuilder.CROWN_SEGMENTS <= 8)
-	assert_true(ForestBuilder.CROWN_RINGS <= 5)
-	assert_true(ForestBuilder.RADIAL_SEGMENTS <= 8)
+	assert_true(ForestBuilder.CROWN_SEGMENTS <= 6)
+	assert_true(ForestBuilder.CROWN_RINGS <= 4)
+	assert_true(ForestBuilder.RADIAL_SEGMENTS <= 6)
 
 
 ## Valor de [param property] en el bloque [param body] (o [param fallback] si no está).

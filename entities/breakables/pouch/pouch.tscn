@@ -13,30 +13,30 @@
 material = ExtResource("3_leather")
 radius = 0.34
 height = 0.56
-radial_segments = 8
-rings = 5
+radial_segments = 6
+rings = 4
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
 material = ExtResource("3_leather")
 top_radius = 0.13
 bottom_radius = 0.08
 height = 0.16
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="TorusMesh" id="TorusMesh_tie"]
 material = ExtResource("4_gold")
 inner_radius = 0.07
 outer_radius = 0.11
-rings = 12
-ring_segments = 6
+rings = 10
+ring_segments = 4
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_coin"]
 material = ExtResource("4_gold")
 top_radius = 0.1
 bottom_radius = 0.1
 height = 0.03
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_reach"]

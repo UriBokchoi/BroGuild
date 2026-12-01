@@ -9,7 +9,7 @@ material = ExtResource("1_wood")
 top_radius = 0.035
 bottom_radius = 0.04
 height = 0.85
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="PrismMesh" id="Mesh_blade"]
@@ -22,7 +22,7 @@ material = ExtResource("3_leather")
 top_radius = 0.045
 bottom_radius = 0.045
 height = 0.16
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [node name="BattleAxe" type="Node3D"]
