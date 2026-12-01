@@ -28,6 +28,7 @@ QUEST_PALADIN_DESC,Sube tu {item} a nivel {item_level} y gana una partida.,Get y
 QUEST_BARBARIAN_DESC,Sube tu {item} a nivel {item_level} y gana una partida.,Get your {item} to level {item_level} and win a run.
 QUEST_BLOODLUST_DESC,Llega a nivel {level} jugando con {character}.,Reach level {level} playing as {character}.
 QUEST_KEEN_EYE_DESC,Derrota a {kills} enemigos en una sola partida.,Defeat {kills} enemies in a single run.
+QUEST_EVIL_EYE_DESC,Derrota a {kills} enemigos en una sola partida con {character}.,Defeat {kills} enemies in a single run as {character}.
 CHARACTER_LOCKED,???,???
 CHARACTER_UNLOCK_HINT,Para desbloquearlo: %s,To unlock it: %s
 UPGRADES_TITLE,Bro-mejoras,Bro upgrades

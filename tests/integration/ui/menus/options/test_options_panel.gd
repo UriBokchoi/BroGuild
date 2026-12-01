@@ -3,7 +3,9 @@ extends GutTest
 ## pantalla esperan a «Aplicar», que las aplica y las guarda, y «Volver» descarta las que no se
 ## aplicaron; la pantalla completa desactiva la resolución; al cerrar (Volver o Esc) se guarda. Cada
 ## acción que se puede cambiar tiene su botón: espera una tecla, la asigna (o lo deja con Esc) y no
-## coge las de la pausa. El estilo retro se aplica al momento.
+## coge las de la pausa. El estilo retro se aplica al momento. Va en pestañas (Audio, Pantalla,
+## Controles, Interfaz): cambiar de pestaña sube el scroll y deja de esperar una tecla, y al volver a
+## abrir sigue en la última.
 ## Trabaja sobre Save.settings, que aquí es una copia de prueba.
 
 const PanelScene := preload("res://ui/menus/options/options_panel.tscn")
@@ -207,6 +209,38 @@ func test_the_interface_editor_changes_the_profile_at_once() -> void:
 	assert_almost_eq(slider.value, 1.0, 0.001, "de serie")
 	(_panel.get_node(^"%UiDeleteProfile") as Button).pressed.emit()
 	assert_eq(Save.settings.ui.current, UiProfiles.DEFAULT)
+
+
+func test_has_a_tab_per_group_and_starts_on_audio() -> void:
+	var tabs := _panel.get_tabs()
+	var titles: Array[String] = []
+	for tab: Button in tabs.get_tabs():
+		titles.append(tab.text)
+	assert_eq(titles, ["OPTIONS_GROUP_AUDIO", "OPTIONS_GROUP_DISPLAY", "OPTIONS_GROUP_CONTROLS", "OPTIONS_GROUP_INTERFACE"])
+	assert_true(tabs.get_current().is_ancestor_of(_panel.get_volume_slider(DATA.volume_buses[0])), "el volumen, en la primera")
+	assert_false(_panel.get_key_button(InputActions.JUMP).is_visible_in_tree(), "las teclas, en otra")
+
+
+func test_changing_tab_stops_waiting_for_a_key() -> void:
+	var tabs := _panel.get_tabs()
+	var controls := tabs.get_pages()[2]
+	tabs.show_page(controls)
+	var button := _panel.get_key_button(InputActions.JUMP)
+	assert_true(button.is_visible_in_tree(), "las teclas, en Controles")
+	button.pressed.emit()
+	tabs.get_tabs()[1].pressed.emit()
+	assert_eq(_panel.get_rebinding(), &"", "ya no espera")
+	assert_eq(tabs.get_current(), tabs.get_pages()[1])
+	assert_eq((_panel.get_node(^"%Scroll") as ScrollContainer).scroll_vertical, 0)
+
+
+func test_reopening_keeps_the_last_tab() -> void:
+	var tabs := _panel.get_tabs()
+	var interface := tabs.get_pages()[3]
+	tabs.show_page(interface)
+	_panel.close()
+	_panel.open()
+	assert_eq(tabs.get_current(), interface)
 
 
 func test_the_retro_style_changes_at_once() -> void:

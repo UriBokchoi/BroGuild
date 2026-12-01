@@ -1,8 +1,9 @@
 class_name OptionsPanel
 extends PanelContainer
-## Las opciones: volumen, pantalla completa, tamaño de ventana, VSync, límite de FPS, estilo retro,
-## temblor y los controles (sensibilidad del ratón, invertir el eje vertical y las teclas). El volumen,
-## el estilo, el temblor y los controles se aplican al momento; lo de pantalla espera a «Aplicar». «Volver» o Esc guardan y
+## Las opciones, en pestañas ([PageTabs]: una por página de la escena; al abrir, la última vista):
+## Audio (volumen), Pantalla (pantalla completa, tamaño de ventana, VSync, límite de FPS, estilo retro
+## y temblor), Controles (sensibilidad del ratón, invertir el eje vertical y las teclas) e Interfaz.
+## Todo se aplica al momento salvo lo de pantalla, que espera a «Aplicar». «Volver» o Esc guardan y
 ## cierran, descartando lo de pantalla sin aplicar.
 ##
 ## Cada acción que se puede cambiar ([member SettingsData.remappable_actions]) tiene un botón con su
@@ -49,6 +50,8 @@ var _ui_shown: Dictionary[StringName, CheckButton] = {}
 var _ui_scale: Dictionary[StringName, HSlider] = {}
 var _ui_opacity: Dictionary[StringName, HSlider] = {}
 
+@onready var _tabs: PageTabs = %Tabs
+@onready var _scroll: ScrollContainer = %Scroll
 @onready var _volumes: VBoxContainer = %Volumes
 @onready var _fullscreen: CheckButton = %Fullscreen
 @onready var _resolution: OptionButton = %Resolution
@@ -74,6 +77,7 @@ var _ui_opacity: Dictionary[StringName, HSlider] = {}
 
 
 func _ready() -> void:
+	_tabs.page_changed.connect(_on_page_changed)
 	for bus: StringName in data.volume_buses:
 		_add_volume_row(bus)
 	_fullscreen.toggled.connect(_on_fullscreen_toggled)
@@ -194,6 +198,11 @@ func stop_rebinding() -> void:
 		return
 	_rebinding = &""
 	_show_keys()
+
+
+## Las pestañas.
+func get_tabs() -> PageTabs:
+	return _tabs
 
 
 ## Tamaños de ventana que ofrece, en el orden de la lista.
@@ -468,6 +477,12 @@ func _on_vsync_toggled(on: bool) -> void:
 func _on_fps_limit_selected(index: int) -> void:
 	_pending.fps_limit = data.fps_limits[index]
 	_refresh_apply()
+
+
+## Otra pestaña: empieza arriba y deja de esperar una tecla.
+func _on_page_changed(_page: Control) -> void:
+	_scroll.scroll_vertical = 0
+	stop_rebinding()
 
 
 func _on_retro_style_selected(index: int) -> void:
