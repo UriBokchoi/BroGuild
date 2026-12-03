@@ -2,10 +2,10 @@ extends GutTest
 ## Panel de opciones: un deslizador por bus que cambia el volumen al momento; las opciones de
 ## pantalla esperan a «Aplicar», que las aplica y las guarda, y «Volver» descarta las que no se
 ## aplicaron; la pantalla completa desactiva la resolución; al cerrar (Volver o Esc) se guarda. Cada
-## acción que se puede cambiar tiene su botón: espera una tecla, la asigna (o lo deja con Esc) y no
-## coge las de la pausa. El estilo retro se aplica al momento. Va en pestañas (Audio, Pantalla,
-## Controles, Interfaz): cambiar de pestaña sube el scroll y deja de esperar una tecla, y al volver a
-## abrir sigue en la última.
+## acción que se puede cambiar tiene su tecla y su botón del mando: cada uno espera lo suyo, lo asigna
+## (o lo deja con Esc, o Menú en el mando) y no coge lo de la pausa. El estilo retro se aplica al
+## momento. Va en pestañas (Audio, Pantalla, Controles, Interfaz): cambiar de pestaña sube el scroll y
+## deja de esperar una tecla, y al volver a abrir sigue en la última.
 ## Trabaja sobre Save.settings, que aquí es una copia de prueba.
 
 const PanelScene := preload("res://ui/menus/options/options_panel.tscn")
@@ -146,7 +146,11 @@ func test_each_remappable_action_shows_its_key() -> void:
 		var button := _panel.get_key_button(action)
 		assert_not_null(button, "falta el botón de %s" % action)
 		if button:
-			assert_eq(button.text, KeyBindings.label(action))
+			assert_eq(button.text, KeyBindings.label_of(KeyBindings.current(action)))
+		var pad := _panel.get_key_list().get_pad_button(action)
+		assert_not_null(pad, "falta el botón del mando de %s" % action)
+	assert_true(_panel.get_key_list().get_pad_button(InputActions.MOVE_FORWARD).disabled, "moverse va con el stick: no se cambia")
+	assert_false(_panel.get_key_list().get_pad_button(InputActions.JUMP).disabled)
 	assert_null(_panel.get_key_button(InputActions.PAUSE), "la pausa no se cambia")
 	assert_true((_panel.get_node(^"%ResetKeys") as Button).disabled, "nada que restablecer")
 
@@ -157,7 +161,7 @@ func test_pressing_a_key_button_waits_and_takes_the_next_key() -> void:
 	button.pressed.emit()
 	assert_eq(_panel.get_rebinding(), InputActions.INTERACT)
 	assert_eq(button.text, tr(&"OPTIONS_PRESS_KEY"))
-	_panel._input(_key(KEY_F))
+	_panel.get_key_list()._input(_key(KEY_F))
 	assert_eq(_panel.get_rebinding(), &"", "ya no espera")
 	assert_eq(KeyBindings.label(InputActions.INTERACT), "F")
 	assert_eq(button.text, "F")
@@ -168,7 +172,7 @@ func test_pressing_a_key_button_waits_and_takes_the_next_key() -> void:
 
 func test_escape_stops_waiting_without_closing() -> void:
 	_panel.get_key_button(InputActions.JUMP).pressed.emit()
-	_panel._input(_key(KEY_ESCAPE))
+	_panel.get_key_list()._input(_key(KEY_ESCAPE))
 	assert_eq(_panel.get_rebinding(), &"")
 	assert_true(_panel.visible, "sigue abierto")
 	assert_eq(KeyBindings.label(InputActions.JUMP), tr(&"KEY_SPACE"), "sin cambios")
@@ -177,9 +181,33 @@ func test_escape_stops_waiting_without_closing() -> void:
 func test_keys_of_fixed_actions_cannot_be_taken() -> void:
 	_panel.get_key_button(InputActions.JUMP).pressed.emit()
 	var debug_key := KeyBindings.current(InputActions.TOGGLE_DEBUG) as InputEventKey
-	_panel._input(_key(debug_key.physical_keycode))
+	_panel.get_key_list()._input(_key(debug_key.physical_keycode))
 	assert_eq(_panel.get_rebinding(), InputActions.JUMP, "sigue esperando otra")
 	assert_eq(KeyBindings.label(InputActions.JUMP), tr(&"KEY_SPACE"))
+
+
+func test_a_pad_button_waits_and_takes_the_next_pad_button() -> void:
+	var list := _panel.get_key_list()
+	var button := list.get_pad_button(InputActions.DASH)
+	button.pressed.emit()
+	assert_true(list.is_rebinding_pad())
+	assert_eq(button.text, tr(&"OPTIONS_PRESS_BUTTON"))
+	list._input(_key(KEY_F))
+	assert_eq(_panel.get_rebinding(), InputActions.DASH, "una tecla no vale: sigue esperando")
+	list._input(_pad(JOY_BUTTON_LEFT_SHOULDER))
+	assert_eq(_panel.get_rebinding(), &"", "ya no espera")
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.DASH, true)), "pad:%d" % JOY_BUTTON_LEFT_SHOULDER)
+	assert_eq(button.text, KeyBindings.label_of(_pad(JOY_BUTTON_LEFT_SHOULDER)))
+	assert_eq(_panel.get_key_button(InputActions.DASH).text, KeyBindings.label_of(KeyBindings.current(InputActions.DASH)), "la tecla, igual")
+	assert_false((_panel.get_node(^"%ResetKeys") as Button).disabled)
+
+
+func test_the_pause_button_of_the_pad_stops_waiting() -> void:
+	var list := _panel.get_key_list()
+	list.get_pad_button(InputActions.JUMP).pressed.emit()
+	list._input(_pad(JOY_BUTTON_START))
+	assert_eq(_panel.get_rebinding(), &"", "Menú es de la pausa: deja de esperar")
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.JUMP, true)), "pad:%d" % JOY_BUTTON_A, "sin cambios")
 
 
 func test_reset_keys_restores_the_defaults() -> void:
@@ -187,6 +215,13 @@ func test_reset_keys_restores_the_defaults() -> void:
 	(_panel.get_node(^"%ResetKeys") as Button).pressed.emit()
 	assert_eq(KeyBindings.label(InputActions.INTERACT), "E")
 	assert_eq(_panel.get_key_button(InputActions.INTERACT).text, "E")
+
+
+func _pad(index: JoyButton) -> InputEventJoypadButton:
+	var button := InputEventJoypadButton.new()
+	button.button_index = index
+	button.pressed = true
+	return button
 
 
 func _key(keycode: Key) -> InputEventKey:

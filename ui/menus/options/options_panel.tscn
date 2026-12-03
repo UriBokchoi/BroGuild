@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://data/settings/ui_elements.tres" id="3_ui_elements"]
 [ext_resource type="Resource" path="res://data/vfx/retro.tres" id="4_retro"]
 [ext_resource type="Script" path="res://ui/widgets/page_tabs.gd" id="5_tabs"]
+[ext_resource type="Script" path="res://ui/menus/options/key_binding_list.gd" id="6_keys"]
 
 [node name="OptionsPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(640, 0)
@@ -226,7 +227,8 @@ size_flags_horizontal = 8
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"OptionsGrid"
-columns = 2
+columns = 3
+script = ExtResource("6_keys")
 
 [node name="ResetKeys" type="Button" parent="Content/Scroll/Pages/Controls"]
 unique_name_in_owner = true

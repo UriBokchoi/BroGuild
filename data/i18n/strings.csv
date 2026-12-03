@@ -212,7 +212,11 @@ UI_ELEMENT_HUD_CROSSHAIR,Mira,Crosshair
 UI_ELEMENT_PAUSE_MENU,Botones,Buttons
 UI_ELEMENT_PAUSE_STATS,Estadísticas,Stats
 OPTIONS_PRESS_KEY,Pulsa una tecla…,Press a key…
-OPTIONS_RESET_KEYS,Teclas de serie,Default keys
+OPTIONS_PRESS_BUTTON,Pulsa un botón…,Press a button…
+OPTIONS_NO_BUTTON,—,—
+OPTIONS_KEYBOARD,Teclado,Keyboard
+OPTIONS_PAD,Mando,Controller
+OPTIONS_RESET_KEYS,Controles de serie,Default controls
 ACTION_MOVE_FORWARD,Avanzar,Move forward
 ACTION_MOVE_BACK,Retroceder,Move back
 ACTION_MOVE_LEFT,Izquierda,Move left

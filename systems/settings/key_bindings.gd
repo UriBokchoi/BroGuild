@@ -167,6 +167,12 @@ static func is_pad_bindable(event: InputEvent) -> bool:
 	return motion != null and BINDABLE_AXES.has(motion.axis) and motion.axis_value >= AXIS_PRESS
 
 
+## ¿Es un stick del mando (un eje que no es un gatillo)? Lo que va con un stick no se cambia.
+static func is_stick(event: InputEvent) -> bool:
+	var motion := event as InputEventJoypadMotion
+	return motion != null and not BINDABLE_AXES.has(motion.axis)
+
+
 ## ¿Es [param event] lo de alguna de [param actions] (en su misma familia: teclado o mando)?
 static func is_used_by(event: InputEvent, actions: Array[StringName]) -> bool:
 	var code := code_of(event)
