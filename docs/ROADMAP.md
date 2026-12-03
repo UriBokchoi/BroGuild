@@ -130,13 +130,13 @@ Lo que salió en la segunda tanda de pruebas; va antes que el resto.
 - [x] El Brosque más grande: paredes a 110 m (antes 80), casi el doble de área, con más piezas, rompibles y árboles en proporción
 - [x] El Brosque: más detalle (decoración, variedad del suelo, props de gimnasio, sonido ambiente); la v1 llegó en el Hito 3. Lo último, el sonido de fondo de cada estación
 - [x] Brosque: el miniboss Trolleador Cara a los 4:30 (barra propia bajo la del jefe, porrazo en área y salto) y dos trolls de piedra fuera de la pared este (guiño a El Hobbit); los jefes ya trepan por las pesas
-- [ ] La Torre del Mago
+- [ ] La Torre del Mago (su Nivel 1, en «La actualización de la Torre del Mago», abajo)
 - [ ] La Mazmorra
 - [x] Tiers de nivel: cada nivel tiene 3. Superar uno abre el siguiente en la selección de nivel; elegir el 2 es jugar el 1 y, al cruzar su portal, pasar al 2 conservando todo (y así con el 3). Más grande y más difícil cada uno. El Brosque: verano, otoño (130 m) e invierno (150 m), con sus colores y su clima y las mismas piezas
 - [x] Tras el tier 3, la arena del jefe final (la misma para todos los niveles): solo el jefe, Mr. Brolympia; al vencerlo aparece el portal y ya es victoria, pero sigue la oleada infinita hasta morir o cruzarlo
 - [x] Más dificultad, más experiencia y oro: los enemigos sueltan más cuanto más alta es
 - [x] Detalles del Guerrero (yelmo, hombreras y cinturón) y del Pícaro (pañuelo y cinturón con bolsitas)
-- [ ] Élites con afijos (rápido, vampiro, explosivo…), solo en tier 2 o más; con más probabilidad de soltar cofre que un élite normal
+- Élites con afijos: descartados (2026-12-04), no convencen al diseñador
 
 ## Hito 7 — El torneo
 - [x] Élites: todos tienen una probabilidad de soltar un cofre
@@ -149,7 +149,7 @@ Lo que salió en la segunda tanda de pruebas; va antes que el resto.
 ## Hito 8 — Cierre de partida y meta
 - [x] Portal del jefe en lugar del altar: el jefe se invoca en él y, tras vencerlo, hay que cruzarlo para pasar el nivel. Al vencerlo, un texto lo explica y una flecha amarilla señala el portal unos 3 s
 - [x] Pasado el minuto 10, con el jefe vencido, morir también cuenta como victoria
-- [ ] Jefes de la Torre del Mago y la Mazmorra (el del Brosque llega en el Hito 3)
+- [ ] Jefe de la Mazmorra (el del Brosque llegó en el Hito 3; el de la Torre, en su actualización)
 - [ ] ¿Retirarse o seguir? y torneos siguientes
 - [x] Resumen de partida (la pantalla de resultados)
 - [x] Desbloqueos (personajes, armas, ventajas) y condiciones para conseguirlos (las misiones)
@@ -171,6 +171,7 @@ Lo que salió en la segunda tanda de pruebas; va antes que el resto.
 10. Hito 7 (2026-11-24): cofres de élite, apuntar y fijar al jefe, racha como power-up y pactos con el heraldo. Los afijos y los tiers, más adelante (Hito 6).
 
 11. Hito 6 (2026-11-25): tiers con desbloqueo, arena del jefe final, más recompensa con la dificultad y detalles del Guerrero y el Pícaro. Todo en un solo PR junto con el Hito 7. Los afijos de los élites, después.
+12. (2026-12-04) «Pedidos tras probar (8)» y, después, la actualización de la Torre del Mago. Los afijos de los élites, descartados.
 
 ## Pulido antes de la Torre del Mago (2026-11-25)
 Lo que pidió el diseñador antes de seguir con niveles nuevos, de fácil a difícil.
@@ -302,12 +303,30 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Habilidades (3): Lluvia de dagas (Pícaro) y Maldición (Brujo)
 - [x] Selección de personaje para muchos personajes (rejilla de retratos, ficha con scroll, «Al azar») y de nivel en tarjetas; las dos con su mejor partida de los récords
 
+## Pedidos tras probar (8) (2026-12-04)
+Va antes que la Torre del Mago; de fácil a difícil.
+- [ ] Robo de vida, aún más flojo: sigue roto
+- [ ] La animación de conseguir un arma o una runa, solo la primera vez (al conseguirla, no al subirla de nivel)
+- [ ] Letras de los títulos y de las armas (las inclinadas) más separadas: que no se pisen las letras ni las tildes
+- [ ] Personajes con nombre propio y, debajo, una breve descripción de lo que son; el lore de cada uno en el Archivo
+- [ ] El Brosque: árboles gigantes de fondo, de vez en cuando
+- [ ] Tele de tubo: opción para ver el juego como en una tele antigua, de recompensa por pasarse el Nivel 1 del Brosque
+- [ ] Ideas y conceptos de la Torre del Mago (`docs/CONCEPTOS_TORRE.md`), sin hacerla aún
+
+## La actualización de la Torre del Mago
+Objetivo: mejorar el juego y sacar el primer nivel de la Torre. Se parte en subtareas al empezarla, a partir de los conceptos.
+- [ ] La Torre del Mago, Nivel 1: se desbloquea al pasarse el Nivel 2 del Brosque. Rollo Shadow Wizard Money Gang: fajos de billetes, calderos, cadenas de oro, orbes y memes. Con tragaperras, cofres y heraldo; sin taberna
+- [ ] El jefe de la Torre
+- [ ] Personajes nuevos: el Bardo, un cerdo y un ruso con un nombre ruso de los de siempre
+- [ ] Skins de los personajes que se desbloquean con misiones
+- [ ] Un buen logo de Bro Guild
+- [ ] Que el juego parezca hecho por una persona, no genérico
+
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)
 - Raíles/ziplines y plataformas de salto
 - Más armas, enemigos y personajes con movimiento propio
 - Nuevas arenas; generación procedural
 - Retos diarios con semilla compartida
-- Soporte de mando
 - Actualizar a Godot 4.8 cuando sea estable
 - Que el juego pese menos: plantillas de exportación propias (sin los módulos que no usamos, `optimize=size`); hace falta instalar Python y SCons
