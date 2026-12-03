@@ -1,7 +1,7 @@
 class_name InputActions
 ## Nombres de las acciones del InputMap. El código usa estas constantes, nunca
-## cadenas sueltas. Las teclas se asignan en Project Settings > Input Map (teclas
-## físicas, para que no dependan de la distribución del teclado), no aquí.
+## cadenas sueltas. Las teclas y los botones del mando se asignan en Project Settings > Input Map
+## (teclas físicas, para que no dependan de la distribución del teclado), no aquí.
 ## Una tecla con varios usos es UNA acción; cada estado decide qué significa.
 
 const MOVE_FORWARD: StringName = &"move_forward"
@@ -25,6 +25,11 @@ const RETRY: StringName = &"retry"
 const AIM: StringName = &"aim"
 ## Fijar al jefe como objetivo o soltarlo (clic central).
 const LOCK_TARGET: StringName = &"lock_target"
+## Mirar con el stick derecho del mando (con el ratón se mira moviéndolo, sin acción).
+const LOOK_LEFT: StringName = &"look_left"
+const LOOK_RIGHT: StringName = &"look_right"
+const LOOK_UP: StringName = &"look_up"
+const LOOK_DOWN: StringName = &"look_down"
 
 ## Todas las acciones propias del juego (sin las ui_* de Godot).
 const ALL: Array[StringName] = [
@@ -42,4 +47,8 @@ const ALL: Array[StringName] = [
 	RETRY,
 	AIM,
 	LOCK_TARGET,
+	LOOK_LEFT,
+	LOOK_RIGHT,
+	LOOK_UP,
+	LOOK_DOWN,
 ]

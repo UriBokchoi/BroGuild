@@ -2,7 +2,8 @@ class_name OptionsPanel
 extends PanelContainer
 ## Las opciones, en pestañas ([PageTabs]: una por página de la escena; al abrir, la última vista):
 ## Audio (volumen), Pantalla (pantalla completa, tamaño de ventana, VSync, límite de FPS, estilo retro
-## y temblor), Controles (sensibilidad del ratón, invertir el eje vertical y las teclas) e Interfaz.
+## y temblor), Controles (sensibilidad del ratón y del mando, invertir el eje vertical y las teclas)
+## e Interfaz.
 ## Todo se aplica al momento salvo lo de pantalla, que espera a «Aplicar». «Volver» o Esc guardan y
 ## cierran, descartando lo de pantalla sin aplicar.
 ##
@@ -62,6 +63,8 @@ var _ui_opacity: Dictionary[StringName, HSlider] = {}
 @onready var _shake_value: Label = %ScreenShakeValue
 @onready var _sensitivity: HSlider = %MouseSensitivity
 @onready var _sensitivity_value: Label = %MouseSensitivityValue
+@onready var _stick_sensitivity: HSlider = %StickSensitivity
+@onready var _stick_sensitivity_value: Label = %StickSensitivityValue
 @onready var _invert_y: CheckButton = %InvertY
 @onready var _keys: GridContainer = %Keys
 @onready var _prompt_above: CheckButton = %PromptAbove
@@ -93,6 +96,9 @@ func _ready() -> void:
 	_sensitivity.min_value = GameSettings.MIN_SENSITIVITY
 	_sensitivity.max_value = GameSettings.MAX_SENSITIVITY
 	_sensitivity.value_changed.connect(_on_sensitivity_changed)
+	_stick_sensitivity.min_value = GameSettings.MIN_SENSITIVITY
+	_stick_sensitivity.max_value = GameSettings.MAX_SENSITIVITY
+	_stick_sensitivity.value_changed.connect(_on_stick_sensitivity_changed)
 	_invert_y.toggled.connect(_on_invert_y_toggled)
 	for action: StringName in data.remappable_actions:
 		_add_key_row(action)
@@ -275,6 +281,8 @@ func _show_settings() -> void:
 	_show_shake()
 	_sensitivity.set_value_no_signal(Save.settings.mouse_sensitivity)
 	_show_sensitivity()
+	_stick_sensitivity.set_value_no_signal(Save.settings.stick_sensitivity)
+	_show_stick_sensitivity()
 	_invert_y.set_pressed_no_signal(Save.settings.invert_y)
 	_show_keys()
 	_prompt_above.set_pressed_no_signal(Save.settings.prompt_above)
@@ -363,6 +371,15 @@ func _show_sensitivity() -> void:
 func _on_sensitivity_changed(value: float) -> void:
 	Save.settings.mouse_sensitivity = value
 	_show_sensitivity()
+
+
+func _show_stick_sensitivity() -> void:
+	_stick_sensitivity_value.text = tr(&"OPTIONS_VOLUME_VALUE") % roundi(_stick_sensitivity.value * 100.0)
+
+
+func _on_stick_sensitivity_changed(value: float) -> void:
+	Save.settings.stick_sensitivity = value
+	_show_stick_sensitivity()
 
 
 func _on_invert_y_toggled(on: bool) -> void:

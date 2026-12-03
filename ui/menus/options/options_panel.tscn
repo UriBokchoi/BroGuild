@@ -187,6 +187,30 @@ layout_mode = 2
 theme_type_variation = &"OptionsValueLabel"
 horizontal_alignment = 2
 
+[node name="StickSensitivityLabel" type="Label" parent="Content/Scroll/Pages/Controls/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"StatNameLabel"
+text = "OPTIONS_STICK_SENSITIVITY"
+
+[node name="StickSensitivityRow" type="HBoxContainer" parent="Content/Scroll/Pages/Controls/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OptionsRow"
+
+[node name="StickSensitivity" type="HSlider" parent="Content/Scroll/Pages/Controls/Grid/StickSensitivityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 0.05
+
+[node name="StickSensitivityValue" type="Label" parent="Content/Scroll/Pages/Controls/Grid/StickSensitivityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"OptionsValueLabel"
+horizontal_alignment = 2
+
 [node name="InvertLabel" type="Label" parent="Content/Scroll/Pages/Controls/Grid"]
 layout_mode = 2
 size_flags_horizontal = 3

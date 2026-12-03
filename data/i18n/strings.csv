@@ -179,6 +179,7 @@ RETRO_STYLE_STRONG,Fuerte,Strong
 OPTIONS_SCREEN_SHAKE,Temblor de pantalla,Screen shake
 OPTIONS_GROUP_CONTROLS,Controles,Controls
 OPTIONS_MOUSE_SENSITIVITY,Sensibilidad del ratón,Mouse sensitivity
+OPTIONS_STICK_SENSITIVITY,Sensibilidad del mando,Controller sensitivity
 OPTIONS_INVERT_Y,Invertir eje vertical,Invert vertical axis
 OPTIONS_GROUP_INTERFACE,Interfaz,Interface
 OPTIONS_PROMPT_ABOVE,Aviso de interactuar encima de la cosa,Interact prompt above the object
@@ -249,6 +250,49 @@ KEY_MOUSE_3,Clic central,Middle click
 KEY_MOUSE_8,Botón lateral atrás,Mouse back
 KEY_MOUSE_9,Botón lateral adelante,Mouse forward
 KEY_MOUSE_OTHER,Ratón %d,Mouse %d
+PAD_BUTTON_0,A,A
+PAD_BUTTON_1,B,B
+PAD_BUTTON_2,X,X
+PAD_BUTTON_3,Y,Y
+PAD_BUTTON_4,Vista,View
+PAD_BUTTON_5,Guía,Guide
+PAD_BUTTON_6,Menú,Menu
+PAD_BUTTON_7,LS,LS
+PAD_BUTTON_8,RS,RS
+PAD_BUTTON_9,LB,LB
+PAD_BUTTON_10,RB,RB
+PAD_BUTTON_11,Cruceta arriba,D-pad up
+PAD_BUTTON_12,Cruceta abajo,D-pad down
+PAD_BUTTON_13,Cruceta izquierda,D-pad left
+PAD_BUTTON_14,Cruceta derecha,D-pad right
+PAD_BUTTON_15,Compartir,Share
+PAD_BUTTON_20,Panel táctil,Touchpad
+PAD_BUTTON_OTHER,Botón %d,Button %d
+PAD_AXIS_0_NEG,Stick izq. a la izquierda,Left stick left
+PAD_AXIS_0_POS,Stick izq. a la derecha,Left stick right
+PAD_AXIS_1_NEG,Stick izq. arriba,Left stick up
+PAD_AXIS_1_POS,Stick izq. abajo,Left stick down
+PAD_AXIS_2_NEG,Stick der. a la izquierda,Right stick left
+PAD_AXIS_2_POS,Stick der. a la derecha,Right stick right
+PAD_AXIS_3_NEG,Stick der. arriba,Right stick up
+PAD_AXIS_3_POS,Stick der. abajo,Right stick down
+PAD_AXIS_4_POS,LT,LT
+PAD_AXIS_5_POS,RT,RT
+PAD_AXIS_OTHER,Eje %d,Axis %d
+PAD_PS_BUTTON_0,Cruz,Cross
+PAD_PS_BUTTON_1,Círculo,Circle
+PAD_PS_BUTTON_2,Cuadrado,Square
+PAD_PS_BUTTON_3,Triángulo,Triangle
+PAD_PS_BUTTON_4,Crear,Create
+PAD_PS_BUTTON_5,PS,PS
+PAD_PS_BUTTON_6,Options,Options
+PAD_PS_BUTTON_7,L3,L3
+PAD_PS_BUTTON_8,R3,R3
+PAD_PS_BUTTON_9,L1,L1
+PAD_PS_BUTTON_10,R1,R1
+PAD_PS_BUTTON_15,Micrófono,Mute
+PAD_PS_AXIS_4_POS,L2,L2
+PAD_PS_AXIS_5_POS,R2,R2
 OPTIONS_APPLY,Aplicar,Apply
 OPTIONS_BACK,Volver,Back
 OPTIONS_WINDOW_LOCKED,"Dentro del editor (pestaña Juego), la ventana es del editor: para cambiar pantalla completa o resolución, ejecuta el juego en su propia ventana.","Inside the editor (Game tab) the window belongs to the editor: run the game in its own window to change fullscreen or resolution."

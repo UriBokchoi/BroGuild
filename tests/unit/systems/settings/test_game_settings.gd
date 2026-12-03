@@ -170,7 +170,50 @@ func test_binding_a_key_used_by_another_action_swaps_them() -> void:
 	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.DASH)), jump_key)
 	assert_ne(KeyBindings.code_of(KeyBindings.current(InputActions.JUMP)), jump_key, "saltar se queda con la del dash")
 	assert_false(KeyBindings.label(InputActions.JUMP).is_empty(), "y sigue teniendo tecla")
-	assert_eq(InputMap.action_get_events(InputActions.DASH).size(), 1, "una tecla por acción")
+	var keys := InputMap.action_get_events(InputActions.DASH).filter(func(event: InputEvent) -> bool: return not KeyBindings.is_pad(event))
+	assert_eq(keys.size(), 1, "una tecla por acción")
+	assert_not_null(KeyBindings.current(InputActions.DASH, true), "y su botón del mando sigue")
+
+
+func test_pad_buttons_are_bound_apart_from_the_keys() -> void:
+	var actions: Array[StringName] = DATA.remappable_actions
+	var dash_key := KeyBindings.code_of(KeyBindings.current(InputActions.DASH))
+	var jump_button := KeyBindings.code_of(KeyBindings.current(InputActions.JUMP, true))
+	_settings.bind(InputActions.DASH, KeyBindings.event_of(jump_button), actions)
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.DASH, true)), jump_button)
+	assert_ne(KeyBindings.code_of(KeyBindings.current(InputActions.JUMP, true)), jump_button, "saltar se queda con el del dash")
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.DASH)), dash_key, "la tecla no cambia")
+	assert_true(_settings.bindings.is_empty())
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_eq(loaded.pad_bindings, _settings.pad_bindings, "se guardan")
+	assert_eq(_settings.copy().pad_bindings, _settings.pad_bindings, "la copia, igual")
+	_settings.reset_bindings()
+	assert_true(_settings.pad_bindings.is_empty(), "y vuelven a los de serie")
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.JUMP, true)), jump_button)
+
+
+func test_a_key_where_a_pad_button_goes_is_ignored() -> void:
+	var config := ConfigFile.new()
+	config.set_value(GameSettings.SECTION_PAD_BINDINGS, String(InputActions.JUMP), "key:%d" % KEY_Q)
+	config.set_value(GameSettings.SECTION_BINDINGS, String(InputActions.JUMP), "pad:%d" % JOY_BUTTON_Y)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_true(loaded.pad_bindings.is_empty())
+	assert_true(loaded.bindings.is_empty())
+
+
+func test_the_stick_sensitivity_is_saved() -> void:
+	assert_eq(_settings.stick_sensitivity, DATA.default_stick_sensitivity)
+	_settings.stick_sensitivity = 1.6
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_almost_eq(loaded.stick_sensitivity, 1.6, 0.001)
+	assert_almost_eq(_settings.copy().stick_sensitivity, 1.6, 0.001)
 
 
 func test_reset_goes_back_to_the_project_keys() -> void:

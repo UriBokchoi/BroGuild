@@ -1,11 +1,14 @@
 extends GutTest
-## KeyBindings: guarda una tecla o un botón del ratón en un texto corto y lo recupera; enseña su
-## nombre traducido (o el del motor, si no tiene traducción); solo deja asignar teclas al pulsarlas y
-## botones del ratón que no sean el izquierdo ni la rueda; y sabe si una tecla es de otra acción.
+## KeyBindings: guarda una tecla, un botón del ratón o del mando o un gatillo en un texto corto y lo
+## recupera; enseña su nombre traducido (o el del motor, si no tiene traducción), del mando el de Xbox
+## o el de PlayStation; solo deja asignar teclas al pulsarlas, botones del ratón que no sean el
+## izquierdo ni la rueda y, del mando, botones y gatillos; y sabe si algo es de otra acción, en su
+## misma familia (teclado o mando).
 
 
 func after_each() -> void:
 	InputMap.load_from_project_settings()
+	KeyBindings.showing_pad = false
 
 
 func test_a_key_round_trips_through_its_code() -> void:
@@ -27,7 +30,7 @@ func test_a_mouse_button_round_trips_through_its_code() -> void:
 
 
 func test_a_bad_code_gives_nothing() -> void:
-	for code: String in ["", "key:", "key:abc", "key:0", "mouse:-1", "pad:3"]:
+	for code: String in ["", "key:", "key:abc", "key:0", "mouse:-1", "pad:-1", "pad:x", "axis:4", "axis:99:+", "axis:4:*"]:
 		assert_null(KeyBindings.event_of(code), "«%s» no vale" % code)
 
 
@@ -64,6 +67,74 @@ func test_knows_whether_a_key_belongs_to_some_action() -> void:
 	var fixed: Array[StringName] = [InputActions.PAUSE]
 	assert_true(KeyBindings.is_used_by(_key(KEY_ESCAPE), fixed))
 	assert_false(KeyBindings.is_used_by(_key(KEY_Q), fixed))
+	assert_true(KeyBindings.is_used_by(_pad(JOY_BUTTON_START), fixed), "también en el mando")
+	assert_false(KeyBindings.is_used_by(_pad(JOY_BUTTON_A), fixed))
+
+
+func test_pad_buttons_and_triggers_round_trip_through_their_code() -> void:
+	var code := KeyBindings.code_of(_pad(JOY_BUTTON_RIGHT_SHOULDER))
+	assert_eq(code, "pad:%d" % JOY_BUTTON_RIGHT_SHOULDER)
+	var button := KeyBindings.event_of(code) as InputEventJoypadButton
+	assert_not_null(button)
+	if button:
+		assert_eq(button.button_index, JOY_BUTTON_RIGHT_SHOULDER)
+		assert_eq(button.device, -1, "vale para cualquier mando")
+	var trigger_code := KeyBindings.code_of(_trigger(JOY_AXIS_TRIGGER_LEFT, 1.0))
+	assert_eq(trigger_code, "axis:%d:+" % JOY_AXIS_TRIGGER_LEFT)
+	var trigger := KeyBindings.event_of(trigger_code) as InputEventJoypadMotion
+	assert_not_null(trigger)
+	if trigger:
+		assert_eq(trigger.axis, JOY_AXIS_TRIGGER_LEFT)
+		assert_eq(trigger.axis_value, 1.0)
+
+
+func test_each_action_has_its_key_and_its_pad_button() -> void:
+	assert_true(KeyBindings.current(InputActions.JUMP) is InputEventKey)
+	var pad_jump := KeyBindings.current(InputActions.JUMP, true) as InputEventJoypadButton
+	assert_not_null(pad_jump)
+	if pad_jump:
+		assert_eq(pad_jump.button_index, JOY_BUTTON_A, "saltar, la A")
+
+
+func test_with_a_pad_the_labels_are_its_buttons() -> void:
+	KeyBindings.showing_pad = true
+	assert_eq(KeyBindings.label(InputActions.JUMP), tr(&"PAD_BUTTON_0"))
+	assert_eq(KeyBindings.label(InputActions.AIM), tr(&"PAD_AXIS_4_POS"), "apuntar, el gatillo izquierdo")
+	assert_eq(KeyBindings.label(InputActions.TOGGLE_DEBUG), KeyBindings.label_of(KeyBindings.current(InputActions.TOGGLE_DEBUG)), "sin botón, su tecla")
+	KeyBindings.showing_pad = false
+	assert_eq(KeyBindings.label(InputActions.JUMP), tr(&"KEY_SPACE"))
+
+
+func test_playstation_pads_are_known_by_their_name() -> void:
+	assert_true(KeyBindings.is_playstation_name("PS5 Controller"))
+	assert_true(KeyBindings.is_playstation_name("Sony DualSense"))
+	assert_false(KeyBindings.is_playstation_name("Xbox Series Controller"))
+	assert_false(KeyBindings.is_playstation_name(""))
+
+
+func test_pad_buttons_and_squeezed_triggers_can_be_bound() -> void:
+	assert_true(KeyBindings.is_pad_bindable(_pad(JOY_BUTTON_Y)))
+	var released := _pad(JOY_BUTTON_Y)
+	released.pressed = false
+	assert_false(KeyBindings.is_pad_bindable(released), "al soltar, no")
+	assert_true(KeyBindings.is_pad_bindable(_trigger(JOY_AXIS_TRIGGER_RIGHT, 0.9)))
+	assert_false(KeyBindings.is_pad_bindable(_trigger(JOY_AXIS_TRIGGER_RIGHT, 0.1)), "rozarlo, no")
+	assert_false(KeyBindings.is_pad_bindable(_trigger(JOY_AXIS_LEFT_X, 1.0)), "los sticks, no")
+	assert_false(KeyBindings.is_pad_bindable(_key(KEY_Q)), "las teclas, aparte")
+
+
+func _pad(index: JoyButton) -> InputEventJoypadButton:
+	var button := InputEventJoypadButton.new()
+	button.button_index = index
+	button.pressed = true
+	return button
+
+
+func _trigger(axis: JoyAxis, value: float) -> InputEventJoypadMotion:
+	var motion := InputEventJoypadMotion.new()
+	motion.axis = axis
+	motion.axis_value = value
+	return motion
 
 
 func _key(keycode: Key) -> InputEventKey:

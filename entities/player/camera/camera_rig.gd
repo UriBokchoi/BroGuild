@@ -1,7 +1,8 @@
 class_name CameraRig
 extends Node3D
-## Cámara en tercera persona: orbita alrededor del jugador con el ratón y se aleja un poco con su
-## nivel. El brazo solo choca con el mundo, para no meterse en paredes ni en el suelo.
+## Cámara en tercera persona: orbita alrededor del jugador con el ratón o el stick derecho del mando
+## y se aleja un poco con su nivel. El brazo solo choca con el mundo, para no meterse en paredes ni en
+## el suelo.
 ##
 ## Va suelta (top_level) y sin interpolación de física: se mueve en _process siguiendo la posición
 ## interpolada del jugador, así va fluida a cualquier tasa de refresco.
@@ -43,6 +44,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_follow_target()
+	_look_with_stick(delta)
 	_update_fov(delta)
 
 
@@ -71,16 +73,33 @@ func _unhandled_input(event: InputEvent) -> void:
 func rotate_view(pixels: Vector2) -> void:
 	var settings := Save.settings
 	var factor := settings.mouse_sensitivity if settings else 1.0
-	var radians_per_pixel := deg_to_rad(data.mouse_sensitivity * factor)
-	var vertical := -pixels.y if settings and settings.invert_y else pixels.y
-	_yaw = wrapf(_yaw - pixels.x * radians_per_pixel, -PI, PI)
-	_pitch = clampf(_pitch - vertical * radians_per_pixel, data.pitch_min, data.pitch_max)
-	_apply_rotation()
+	_turn(pixels * deg_to_rad(data.mouse_sensitivity * factor))
 
 
 ## Giro horizontal de la cámara en radianes: define el «adelante» del movimiento.
 func get_yaw() -> float:
 	return _yaw
+
+
+## Gira según el stick derecho en [param delta] segundos: lo empujado (con su curva) por la velocidad
+## de la cámara y la sensibilidad del mando de las opciones.
+func _look_with_stick(delta: float) -> void:
+	var stick := Input.get_vector(InputActions.LOOK_LEFT, InputActions.LOOK_RIGHT, InputActions.LOOK_UP, InputActions.LOOK_DOWN)
+	if stick == Vector2.ZERO:
+		return
+	var settings := Save.settings
+	var factor := settings.stick_sensitivity if settings else 1.0
+	var push := stick * pow(stick.length(), data.stick_curve - 1.0)
+	_turn(Vector2(deg_to_rad(data.stick_speed.x), deg_to_rad(data.stick_speed.y)) * push * factor * delta)
+
+
+## Gira [param radians] (x: hacia la derecha; y: hacia abajo), con el eje vertical de las opciones.
+func _turn(radians: Vector2) -> void:
+	var settings := Save.settings
+	var vertical := -radians.y if settings and settings.invert_y else radians.y
+	_yaw = wrapf(_yaw - radians.x, -PI, PI)
+	_pitch = clampf(_pitch - vertical, data.pitch_min, data.pitch_max)
+	_apply_rotation()
 
 
 func _apply_rotation() -> void:

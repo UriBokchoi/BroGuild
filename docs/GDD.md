@@ -139,7 +139,9 @@ Dirección: **medieval con humor moderno**, nada realista; los anacronismos son 
 ## 8. Controles
 WASD mover · Ratón cámara · Espacio saltar · Shift dash · Ctrl slide (doble Ctrl en el aire: caída rápida) · E interactuar / cobrar · Tab estadísticas (mientras se mantiene, sin pausar; la rueda las desplaza) · Clic derecho (mantener) apuntar: las armas van a por lo que hay en la mira, en el centro de la pantalla · Clic central fijar al jefe (o al miniboss) como objetivo: todas las armas le disparan mientras esté a su alcance; otra vez, lo suelta · Esc pausa · R reintentar (en los resultados). Todo remapeable.
 
-**Menú de pausa (Esc):** a la izquierda, Continuar, Opciones, Reintentar y Salir; a la derecha, un panel fijo con todas las stats del personaje, resaltando las que han cambiado mejoras o maldiciones. Mando: más adelante.
+**Mando** (estilo shooter; nombres de Xbox): stick izquierdo mover · stick derecho cámara · A saltar · B deslizar (caída rápida en el aire) · X interactuar / cobrar · RB dash · LT (mantener) apuntar · RT fijar al jefe · Vista estadísticas · Menú pausa · Y reintentar (en los resultados). Los avisos dicen el botón del mando si es lo último que has tocado (con un mando de PlayStation, Cruz, Círculo, Cuadrado, Triángulo, L1, R2…). La sensibilidad del stick tiene su propio ajuste en Opciones → Controles.
+
+**Menú de pausa (Esc):** a la izquierda, Continuar, Opciones, Reintentar y Salir; a la derecha, un panel fijo con todas las stats del personaje, resaltando las que han cambiado mejoras o maldiciones.
 
 ## 9. Partida y progresión
 - **Ronda**: ~10 min (dificultad normal; nivel ~30 al minuto 10 si se mata casi todo). Élites por probabilidad, cada vez más a menudo.

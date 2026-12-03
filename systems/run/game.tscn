@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/meta/upgrades.tres" id="5_upgrades"]
 [ext_resource type="Resource" path="res://data/meta/quests.tres" id="6_quests"]
 [ext_resource type="PackedScene" path="res://vfx/retro/retro_style.tscn" id="7_retro"]
+[ext_resource type="Script" path="res://systems/settings/input_device.gd" id="8_device"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1_game")
@@ -17,3 +18,6 @@ upgrades = ExtResource("5_upgrades")
 quests = ExtResource("6_quests")
 
 [node name="RetroStyle" parent="." instance=ExtResource("7_retro")]
+
+[node name="InputDevice" type="Node" parent="."]
+script = ExtResource("8_device")

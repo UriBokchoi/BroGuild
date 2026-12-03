@@ -293,6 +293,10 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Equilibrio con todo (2): bastón más flojo al empezar (igual a nivel 10), espada con menos área por nivel y Ojo clínico con más crítico y daño crítico
 - [x] Conseguir mejoras, con fiesta: cartas repartidas, chispas por rareza (confeti y borde de su color las de leyenda), el icono vuela a su ranura y un aro de luz en el personaje
 - [x] Día de paga: el oro de los enemigos, al momento (sin moneda que recoger), y su moneda vuela al contador
+- [x] Mando (1): botones estilo shooter, cámara con el stick derecho (con su sensibilidad en Opciones) y los avisos dicen el botón del mando, con nombres de PlayStation si lo es
+- [ ] Mando (2): menús y paneles de elegir con el mando (foco, B para volver)
+- [ ] Mando (3): cambiar los botones del mando en Opciones, como las teclas
+- [ ] Mando (4): vibración (con su opción)
 
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)
