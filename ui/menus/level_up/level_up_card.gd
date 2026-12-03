@@ -52,7 +52,8 @@ func _init(offered: LevelUpOption) -> void:
 	height += ICON_HEIGHT if option.item.icon else 0.0
 	height += DESCRIPTION_HEIGHT if shows_description else 0.0
 	custom_minimum_size = Vector2(CARD_WIDTH, height)
-	focus_mode = Control.FOCUS_NONE
+	# Con foco, para el mando; con teclado, el panel no se lo da (Espacio elegiría sin querer).
+	focus_mode = Control.FOCUS_ALL
 	var column := CardParts.column(self)
 	if option.item.icon:
 		CardParts.icon(column, option.item.icon, ICON_HEIGHT)
@@ -79,6 +80,9 @@ func _ready() -> void:
 	var rarity := option.rarity()
 	if rarity and not _spinning:
 		CardParts.rarity_border(self, rarity)
+	# Con el foco (el mando) crece un poco, como los demás botones con el ratón encima.
+	focus_entered.connect(_on_focus_changed.bind(true))
+	focus_exited.connect(_on_focus_changed.bind(false))
 
 
 func _exit_tree() -> void:
@@ -161,6 +165,11 @@ func _reveal() -> void:
 	_pop.tween_property(self, ^"scale", Vector2.ONE, REVEAL_POP_TIME)
 	EventBus.upgrade_revealed.emit(rarity)
 	revealed.emit()
+
+
+func _on_focus_changed(focused: bool) -> void:
+	if not _spinning:
+		UiMotion.scale_to(self, UiMotion.DATA.hover_scale if focused else 1.0)
 
 
 func _show_rarity(rarity: Rarity) -> void:

@@ -22,7 +22,7 @@ func _input(event: InputEvent) -> void:
 	# En _input, antes que el menú de pausa: Esc cierra este panel sin abrir la pausa.
 	if not visible:
 		return
-	if event.is_action_pressed(InputActions.PAUSE) or event.is_action_pressed(InputActions.INTERACT):
+	if InputActions.is_back(event) or event.is_action_pressed(InputActions.INTERACT):
 		get_viewport().set_input_as_handled()
 		close()
 

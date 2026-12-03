@@ -66,14 +66,12 @@ theme_type_variation = &"CardRow"
 [node name="Reroll" type="Button" parent="Center/Content/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
-focus_mode = 0
 theme_type_variation = &"SmallButton"
 text = "PACT_REROLL"
 
 [node name="Reject" type="Button" parent="Center/Content/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
-focus_mode = 0
 theme_type_variation = &"SmallButton"
 text = "PACT_REJECT"
 

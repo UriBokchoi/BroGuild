@@ -67,7 +67,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if not visible:
 		return
-	var closes := event.is_action_pressed(&"ui_accept") or event.is_action_pressed(InputActions.PAUSE) \
+	var closes := event.is_action_pressed(InputActions.UI_ACCEPT) or InputActions.is_back(event) \
 		or event.is_action_pressed(InputActions.RETRY)
 	if closes:
 		close()

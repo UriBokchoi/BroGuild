@@ -31,6 +31,11 @@ const LOOK_RIGHT: StringName = &"look_right"
 const LOOK_UP: StringName = &"look_up"
 const LOOK_DOWN: StringName = &"look_down"
 
+## Las de la interfaz de Godot que usa el juego: aceptar (Intro, Espacio, A del mando) y cancelar
+## (Esc, B del mando).
+const UI_ACCEPT: StringName = &"ui_accept"
+const UI_CANCEL: StringName = &"ui_cancel"
+
 ## Todas las acciones propias del juego (sin las ui_* de Godot).
 const ALL: Array[StringName] = [
 	MOVE_FORWARD,
@@ -52,3 +57,8 @@ const ALL: Array[StringName] = [
 	LOOK_UP,
 	LOOK_DOWN,
 ]
+
+
+## ¿Es «volver» en un menú? Esc (la pausa) o cancelar (B en el mando).
+static func is_back(event: InputEvent) -> bool:
+	return event.is_action_pressed(PAUSE) or event.is_action_pressed(UI_CANCEL)

@@ -178,6 +178,10 @@ func _add_small_buttons(theme: Theme) -> void:
 func _add_cards(theme: Theme) -> void:
 	theme.set_type_variation(&"CardButton", &"Button")
 	_button_boxes(theme, &"CardButton", Vector2(20, 20), 14)
+	# Con el mando, la carta elegida se ve bien sobre cualquier borde de rareza: blanca y gruesa.
+	var card_focus := _box(Color.TRANSPARENT, 14, Vector2(20, 20), Color.WHITE, 4, 4)
+	card_focus.draw_center = false
+	theme.set_stylebox(&"focus", &"CardButton", card_focus)
 	_separation(theme, &"CardColumn", &"VBoxContainer", 8)
 	_separation(theme, &"CardRow", &"HBoxContainer", 24)
 

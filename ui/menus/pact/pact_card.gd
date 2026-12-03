@@ -15,7 +15,8 @@ func _init(given: PactData, stats: StatsComponent = null) -> void:
 	pact = given
 	theme_type_variation = &"CardButton"
 	custom_minimum_size = Vector2(WIDTH, HEIGHT)
-	focus_mode = Control.FOCUS_NONE
+	# Con foco, para el mando; con teclado, el panel no se lo da (Espacio elegiría sin querer).
+	focus_mode = Control.FOCUS_ALL
 	var column := CardParts.column(self)
 	CardParts.label(column, pact.name_key, &"HeaderLabel")
 	CardParts.label(column, pact.flavor_key, &"StatBaseLabel")

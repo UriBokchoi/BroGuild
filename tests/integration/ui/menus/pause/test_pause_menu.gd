@@ -41,6 +41,15 @@ func test_escape_opens_and_closes_pausing_the_game() -> void:
 	assert_false(get_tree().paused)
 
 
+func test_cancel_closes_it_but_does_not_open_it() -> void:
+	_menu._unhandled_input(_press(InputActions.UI_CANCEL))
+	assert_false(_menu.visible, "B en la partida es deslizar, no pausa")
+	_menu.open()
+	_menu._unhandled_input(_press(InputActions.UI_CANCEL))
+	assert_false(_menu.visible, "abierto, B lo cierra")
+	assert_false(get_tree().paused)
+
+
 func test_continue_resumes_the_game() -> void:
 	_menu.open()
 	(_menu.get_node(^"%Continue") as Button).pressed.emit()

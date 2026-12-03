@@ -1,7 +1,8 @@
 extends GutTest
 ## Doble o nada en el panel de subir de nivel: al elegir una mejora que puede subir, se decide si
 ## quedársela o apostarla; la apuesta gira y cae en la carta ganadora (más rara) o se pierde (en
-## gris, sin opción). Las míticas y los objetos nuevos no se apuestan.
+## gris, sin opción). Las míticas y los objetos nuevos no se apuestan. Con el mando, el foco va a
+## «Quedármela» y B deshace la elección.
 
 const PanelScene := preload("res://ui/menus/level_up/level_up_panel.tscn")
 const SWORD := preload("res://data/weapons/sword.tres")
@@ -20,6 +21,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	get_tree().paused = false
+	InputDevice.use(false)
 
 
 func test_choosing_an_upgrade_asks_keep_or_bet() -> void:
@@ -51,6 +53,21 @@ func test_a_right_click_undoes_the_choice() -> void:
 	assert_eq(_panel.get_phase(), LevelUpPanel.Phase.BETTING, "y puede escoger otra")
 	(_panel.get_node(^"%Keep") as Button).pressed.emit()
 	assert_signal_emitted_with_parameters(_panel, "chosen", [cards[1].option])
+
+
+func test_with_a_pad_keep_gets_the_focus_and_cancel_undoes() -> void:
+	InputDevice.use(true)
+	var cards := _open([_upgrade(RARE), _upgrade(RARE)])
+	cards[0].pressed.emit()
+	assert_true((_panel.get_node(^"%Keep") as Button).has_focus(), "el foco, en «Quedármela»")
+	var label := (_panel.get_node(^"%Subtitle") as Label).text
+	assert_string_contains(label, KeyBindings.label_of(KeyBindings.current(InputActions.UI_CANCEL, true)), "dice el botón para deshacer")
+	var cancel := InputEventAction.new()
+	cancel.action = InputActions.UI_CANCEL
+	cancel.pressed = true
+	_panel._input(cancel)
+	assert_eq(_panel.get_phase(), LevelUpPanel.Phase.CHOOSING, "B deshace")
+	assert_true(cards[0].has_focus() or cards[1].has_focus(), "y el foco vuelve a las cartas")
 
 
 func test_betting_asks_for_the_result() -> void:

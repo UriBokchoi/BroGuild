@@ -40,6 +40,16 @@ func test_each_card_says_how_the_stats_change() -> void:
 
 func after_each() -> void:
 	get_tree().paused = false
+	InputDevice.use(false)
+
+
+func test_with_a_pad_the_first_card_gets_the_focus() -> void:
+	InputDevice.use(true)
+	EventBus.item_choice_offered.emit([HORSESHOE, TORCH] as Array[PassiveItemData])
+	await wait_process_frames(1)
+	assert_true(_panel.get_cards()[0].has_focus())
+	_panel.get_cards()[0].pressed.emit()
+	assert_null(_panel.get_viewport().gui_get_focus_owner(), "al cerrarse, nada se queda con el foco")
 
 
 func test_shows_the_offer_and_gives_the_chosen_one() -> void:

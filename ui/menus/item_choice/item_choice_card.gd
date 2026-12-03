@@ -23,7 +23,8 @@ func _init(offered: PassiveItemData, stats: StatsComponent = null) -> void:
 	var extra_lines := maxi(effects.size() - 1, 0)
 	var height := BASE_HEIGHT + (ICON_HEIGHT if item.icon else 0.0) + LINE_HEIGHT * extra_lines
 	custom_minimum_size = Vector2(WIDTH, height)
-	focus_mode = Control.FOCUS_NONE
+	# Con foco, para el mando; con teclado, el panel no se lo da (Espacio elegiría sin querer).
+	focus_mode = Control.FOCUS_ALL
 	var column := CardParts.column(self)
 	if item.icon:
 		CardParts.icon(column, item.icon, ICON_HEIGHT)

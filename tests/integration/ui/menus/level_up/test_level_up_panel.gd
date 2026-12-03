@@ -19,6 +19,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	get_tree().paused = false
+	InputDevice.use(false)
 
 
 func test_cards_stop_one_after_another() -> void:
@@ -78,6 +79,24 @@ func test_big_cards_shrink_to_fit_the_screen() -> void:
 	assert_true(screen.grow(1.0).encloses(drawn), "se ve entero: %s en %s" % [drawn, screen])
 	if content.size.y > screen.size.y:
 		assert_lt(_panel.get_fit(), 1.0, "más alto que la pantalla: encogido")
+
+
+func test_with_a_pad_the_first_card_gets_the_focus_when_they_stop() -> void:
+	InputDevice.use(true)
+	_panel.open(_options(), 3, &"", 10, true)
+	await wait_process_frames(1)
+	assert_string_contains((_panel.get_node(^"%Subtitle") as Label).text, tr(&"PAD_BUTTON_0"), "«Pulsa A para parar»")
+	assert_null(_panel.get_viewport().gui_get_focus_owner(), "mientras giran, nada")
+	_panel.stop_spins()
+	assert_true(_panel.get_cards()[0].has_focus(), "al pararse, la primera")
+
+
+func test_with_the_keyboard_nothing_gets_the_focus() -> void:
+	_panel.open(_options(), 3, &"", 10, true)
+	_panel.stop_spins()
+	await wait_process_frames(1)
+	assert_null(_panel.get_viewport().gui_get_focus_owner(), "Espacio no elige sin querer")
+	assert_eq((_panel.get_node(^"%Subtitle") as Label).text, "LEVEL_UP_CHOOSE")
 
 
 func test_the_chosen_card_flies_off_in_its_rarity_color() -> void:

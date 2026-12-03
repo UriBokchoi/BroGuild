@@ -6,7 +6,7 @@ extends ModalPanel
 ## Las cartas de mejora giran como una ruleta y se paran una tras otra; un clic las para todas.
 ## «Volver a tirar» pide cartas nuevas. Al elegir una mejora que aún puede subir de rareza se puede
 ## apostar a doble o nada: el controlador decide y el panel lo enseña con resolve_double. Antes de
-## decidir, el clic derecho deshace la elección y deja escoger otra carta.
+## decidir, el clic derecho (o cancelar, B en el mando) deshace la elección y deja escoger otra carta.
 ##
 ## Con la mejora del menú, «Saltar» (verde) se salta la elección y «Vetar» (rojo) espera a que se
 ## pulse una carta para vetarla (el controlador la quita del resto de la partida y saca otras).
@@ -108,7 +108,8 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	super(event)
-	if visible and _phase == Phase.BETTING and _is_right_click(event):
+	var undoes := _is_right_click(event) or event.is_action_pressed(InputActions.UI_CANCEL)
+	if visible and _phase == Phase.BETTING and undoes:
 		cancel_bet()
 		get_viewport().set_input_as_handled()
 		return
@@ -324,14 +325,37 @@ func _refresh() -> void:
 	_bet_row.visible = _phase == Phase.BETTING
 	match _phase:
 		Phase.BETTING:
-			_subtitle.text = "LEVEL_UP_BET"
+			_subtitle.text = _with_pad(&"LEVEL_UP_BET", InputActions.UI_CANCEL)
 		Phase.RESOLVING:
-			_subtitle.text = "LEVEL_UP_SPINNING"
+			_subtitle.text = _with_pad(&"LEVEL_UP_SPINNING", InputActions.UI_ACCEPT)
 		_:
 			if _banning:
 				_subtitle.text = "LEVEL_UP_BAN_PICK"
+			elif spinning:
+				_subtitle.text = _with_pad(&"LEVEL_UP_SPINNING", InputActions.UI_ACCEPT)
 			else:
-				_subtitle.text = "LEVEL_UP_SPINNING" if spinning else "LEVEL_UP_CHOOSE"
+				_subtitle.text = "LEVEL_UP_CHOOSE"
+	if not spinning:
+		focus_for_pad()
+
+
+## La clave [param key] o, con el mando, su versión que dice el botón de [param action]
+## ([code]<key>_PAD[/code]: «Pulsa A para parar la ruleta»).
+func _with_pad(key: StringName, action: StringName) -> String:
+	if not KeyBindings.showing_pad:
+		return key
+	return tr(StringName(String(key) + "_PAD")) % KeyBindings.label_of(KeyBindings.current(action, true))
+
+
+## Con el mando, mientras se decide la apuesta, el foco va a «Quedármela».
+func _pad_focus_target() -> Control:
+	return _keep if _phase == Phase.BETTING else super()
+
+
+func _on_controls_changed() -> void:
+	if is_open():
+		_refresh()
+	super()
 
 
 ## Las rarezas en el orden de la tabla.
@@ -406,7 +430,7 @@ static func _skips_spin(event: InputEvent) -> bool:
 	var click := event as InputEventMouseButton
 	if click and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
 		return true
-	return event.is_action_pressed(&"ui_accept")
+	return event.is_action_pressed(InputActions.UI_ACCEPT)
 
 
 func _on_card_pressed(card: LevelUpCard) -> void:
@@ -427,6 +451,8 @@ func _on_card_pressed(card: LevelUpCard) -> void:
 			other.disabled = true
 			other.modulate = DIMMED
 	_refresh()
+	if KeyBindings.showing_pad:
+		_keep.grab_focus()
 
 
 func _on_skip_pressed() -> void:

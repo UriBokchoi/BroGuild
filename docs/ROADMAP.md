@@ -294,7 +294,7 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Conseguir mejoras, con fiesta: cartas repartidas, chispas por rareza (confeti y borde de su color las de leyenda), el icono vuela a su ranura y un aro de luz en el personaje
 - [x] Día de paga: el oro de los enemigos, al momento (sin moneda que recoger), y su moneda vuela al contador
 - [x] Mando (1): botones estilo shooter, cámara con el stick derecho (con su sensibilidad en Opciones) y los avisos dicen el botón del mando, con nombres de PlayStation si lo es
-- [ ] Mando (2): menús y paneles de elegir con el mando (foco, B para volver)
+- [x] Mando (2): menús y paneles de elegir con el mando (foco, B para volver)
 - [ ] Mando (3): cambiar los botones del mando en Opciones, como las teclas
 - [ ] Mando (4): vibración (con su opción)
 
