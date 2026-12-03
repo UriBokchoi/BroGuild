@@ -1,4 +1,4 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://b45d2e3pvavsq"]
 
 [ext_resource type="Texture2D" path="res://assets/textures/icons/ui/toggle_on.svg" id="1_muu7h"]
 [ext_resource type="Texture2D" path="res://assets/textures/icons/ui/toggle_off.svg" id="2_6dn1j"]
