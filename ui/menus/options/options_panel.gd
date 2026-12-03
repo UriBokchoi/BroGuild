@@ -2,8 +2,8 @@ class_name OptionsPanel
 extends PanelContainer
 ## Las opciones, en pestañas ([PageTabs]: una por página de la escena; al abrir, la última vista):
 ## Audio (volumen), Pantalla (pantalla completa, tamaño de ventana, VSync, límite de FPS, estilo retro
-## y temblor), Controles (sensibilidad del ratón y del mando, invertir el eje vertical y las teclas)
-## e Interfaz.
+## y temblor), Controles (sensibilidad del ratón y del mando, invertir el eje vertical, vibración del
+## mando y las teclas) e Interfaz.
 ## Todo se aplica al momento salvo lo de pantalla, que espera a «Aplicar». «Volver» o Esc guardan y
 ## cierran, descartando lo de pantalla sin aplicar.
 ##
@@ -61,6 +61,8 @@ var _ui_opacity: Dictionary[StringName, HSlider] = {}
 @onready var _stick_sensitivity: HSlider = %StickSensitivity
 @onready var _stick_sensitivity_value: Label = %StickSensitivityValue
 @onready var _invert_y: CheckButton = %InvertY
+@onready var _vibration: HSlider = %Vibration
+@onready var _vibration_value: Label = %VibrationValue
 @onready var _keys: KeyBindingList = %Keys
 @onready var _prompt_above: CheckButton = %PromptAbove
 @onready var _ui_profile: OptionButton = %UiProfile
@@ -95,6 +97,7 @@ func _ready() -> void:
 	_stick_sensitivity.max_value = GameSettings.MAX_SENSITIVITY
 	_stick_sensitivity.value_changed.connect(_on_stick_sensitivity_changed)
 	_invert_y.toggled.connect(_on_invert_y_toggled)
+	_vibration.value_changed.connect(_on_vibration_changed)
 	_keys.button_width = key_button_width
 	_keys.setup(data.remappable_actions)
 	_keys.bindings_changed.connect(_show_keys)
@@ -233,6 +236,8 @@ func _show_settings() -> void:
 	_stick_sensitivity.set_value_no_signal(Save.settings.stick_sensitivity)
 	_show_stick_sensitivity()
 	_invert_y.set_pressed_no_signal(Save.settings.invert_y)
+	_vibration.set_value_no_signal(Save.settings.vibration)
+	_show_vibration()
 	_show_keys()
 	_prompt_above.set_pressed_no_signal(Save.settings.prompt_above)
 	_show_ui()
@@ -329,6 +334,15 @@ func _show_stick_sensitivity() -> void:
 func _on_stick_sensitivity_changed(value: float) -> void:
 	Save.settings.stick_sensitivity = value
 	_show_stick_sensitivity()
+
+
+func _show_vibration() -> void:
+	_vibration_value.text = tr(&"OPTIONS_VOLUME_VALUE") % roundi(_vibration.value * 100.0)
+
+
+func _on_vibration_changed(value: float) -> void:
+	Save.settings.vibration = value
+	_show_vibration()
 
 
 func _on_invert_y_toggled(on: bool) -> void:

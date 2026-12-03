@@ -2091,3 +2091,8 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
 ## 2026-12-03 · Mando (3): cambiar los botones del mando
 - **Decisión:** en Opciones → Controles, cada acción tiene también su botón del mando, que se cambia igual que la tecla (el diseñador lo pidió así): se pulsa y se aprieta el botón o el gatillo nuevo; si otra acción lo tenía, se cambian. Menú (la pausa) no se puede coger y deja de esperar. Moverse va siempre con el stick izquierdo: su botón sale desactivado. «Teclas de serie» pasa a «Controles de serie» y deshace las dos cosas.
 - **Cómo:** la lista de teclas sale de `OptionsPanel` (ya pasaba de 500 líneas) a su propio script, `KeyBindingList`, en el nodo `%Keys`; el panel le delega cambiar, deshacer y dejar de esperar. La tecla de cada acción se lee siempre de su familia (`KeyBindings.current`), no de `label`, que con el mando enseñaría el botón.
+
+## 2026-12-03 · Mando (4): vibración
+- **Decisión:** el mando vibra con lo gordo: al recibir daño (corto y agudo), al subir de nivel (suave), al morir (largo y grave), con la bomba, con el premio gordo de la tragaperras y al vencer a un jefe. Opciones → Controles tiene «Vibración del mando» (0–100 %, de serie 100 %). Solo vibra si se juega con mando, y el mando que se usa.
+- **Cómo:** `Rumble` (en la escena `Game`) escucha el `EventBus` como el resto del juice (regla 9) y cada vibración es un `RumbleCue` en `data/vfx/rumble.tres`. El daño se saca de que baje la vida (`player_health_changed`); el primer aviso de cada partida no cuenta.
+- **Por qué así:** con la horda encima, el daño llega muy seguido: un golpe corto (0,12 s) no se convierte en un zumbido sin fin. Cuánto vibra cada cosa se ajusta en el `.tres` jugando.

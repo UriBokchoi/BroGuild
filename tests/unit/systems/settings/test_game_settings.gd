@@ -205,15 +205,19 @@ func test_a_key_where_a_pad_button_goes_is_ignored() -> void:
 	assert_true(loaded.bindings.is_empty())
 
 
-func test_the_stick_sensitivity_is_saved() -> void:
+func test_the_stick_sensitivity_and_the_vibration_are_saved() -> void:
 	assert_eq(_settings.stick_sensitivity, DATA.default_stick_sensitivity)
+	assert_eq(_settings.vibration, DATA.default_vibration)
 	_settings.stick_sensitivity = 1.6
+	_settings.vibration = 0.4
 	var config := ConfigFile.new()
 	_settings.write_to(config)
 	var loaded := GameSettings.create(DATA)
 	loaded.read_from(config)
 	assert_almost_eq(loaded.stick_sensitivity, 1.6, 0.001)
+	assert_almost_eq(loaded.vibration, 0.4, 0.001)
 	assert_almost_eq(_settings.copy().stick_sensitivity, 1.6, 0.001)
+	assert_almost_eq(_settings.copy().vibration, 0.4, 0.001)
 
 
 func test_reset_goes_back_to_the_project_keys() -> void:

@@ -1,9 +1,9 @@
 class_name GameSettings
 extends RefCounted
 ## Las opciones del jugador: idioma, volumen, pantalla completa, tamaño de ventana, VSync, límite de
-## FPS, temblor de pantalla, sensibilidad del ratón y del mando, invertir el eje vertical, las teclas y
-## los botones del mando cambiados y la interfaz (dónde sale el aviso de interactuar y los perfiles
-## del editor, [UiProfiles]).
+## FPS, temblor de pantalla, sensibilidad del ratón y del mando, invertir el eje vertical, vibración
+## del mando, las teclas y los botones del mando cambiados y la interfaz (dónde sale el aviso de
+## interactuar y los perfiles del editor, [UiProfiles]).
 ## Se guardan en un ConfigFile y se aplican al motor (la sensibilidad la lee la cámara); Save las
 ## carga al arrancar.
 
@@ -37,6 +37,8 @@ var mouse_sensitivity: float = 1.0
 var stick_sensitivity: float = 1.0
 ## Si mover el ratón (o el stick) hacia arriba baja la cámara.
 var invert_y: bool = false
+## Cuánto vibra el mando, de 0 (nada) a 1 (lo normal).
+var vibration: float = 1.0
 ## Teclas cambiadas: de cada acción, su tecla ([method KeyBindings.code_of]). Las que no están tienen
 ## la del proyecto.
 var bindings: Dictionary[StringName, String] = {}
@@ -61,6 +63,7 @@ static func create(data: SettingsData) -> GameSettings:
 	settings.screen_shake = data.default_screen_shake
 	settings.mouse_sensitivity = data.default_mouse_sensitivity
 	settings.stick_sensitivity = data.default_stick_sensitivity
+	settings.vibration = data.default_vibration
 	settings.prompt_above = data.default_prompt_above
 	settings.retro_style = data.default_retro_style
 	return settings
@@ -100,6 +103,10 @@ func read_from(config: ConfigFile) -> void:
 	var saved_invert: Variant = config.get_value(SECTION_CONTROLS, "invert_y", invert_y)
 	if saved_invert is bool:
 		invert_y = saved_invert
+	var saved_vibration: Variant = config.get_value(SECTION_CONTROLS, "vibration", vibration)
+	if saved_vibration is float or saved_vibration is int:
+		var strength: float = saved_vibration
+		vibration = clampf(strength, 0.0, 1.0)
 	var saved_locale: Variant = config.get_value(SECTION_GENERAL, "locale", locale)
 	if saved_locale is String and not (saved_locale as String).is_empty():
 		locale = saved_locale
@@ -127,6 +134,7 @@ func write_to(config: ConfigFile) -> void:
 	config.set_value(SECTION_CONTROLS, "mouse_sensitivity", mouse_sensitivity)
 	config.set_value(SECTION_CONTROLS, "stick_sensitivity", stick_sensitivity)
 	config.set_value(SECTION_CONTROLS, "invert_y", invert_y)
+	config.set_value(SECTION_CONTROLS, "vibration", vibration)
 	config.set_value(SECTION_GENERAL, "locale", locale)
 	config.set_value(SECTION_INTERFACE, "prompt_above", prompt_above)
 	ui.write_to(config)
@@ -232,6 +240,7 @@ func copy() -> GameSettings:
 	other.mouse_sensitivity = mouse_sensitivity
 	other.stick_sensitivity = stick_sensitivity
 	other.invert_y = invert_y
+	other.vibration = vibration
 	other.bindings = bindings.duplicate()
 	other.pad_bindings = pad_bindings.duplicate()
 	other.prompt_above = prompt_above
