@@ -26,11 +26,17 @@ static func label(lines: VBoxContainer, text_value: String, variation: StringNam
 ## Pinta el borde de [param card] del color de [param rarity] (sobre el estilo de la carta del tema).
 ## Llamar ya en el árbol (con el tema puesto).
 static func rarity_border(card: Button, rarity: Rarity) -> void:
-	for state: StringName in RARITY_STATES:
+	color_border(card, rarity.color, RARITY_STATES)
+
+
+## Pinta el borde de [param card] de [param color] en [param states] (sobre el estilo del tema). Llamar
+## ya en el árbol (con el tema puesto).
+static func color_border(card: Button, color: Color, states: Array[StringName]) -> void:
+	for state: StringName in states:
 		var box := card.get_theme_stylebox(state).duplicate() as StyleBoxFlat
 		if box == null:
 			continue
-		box.border_color = rarity.color
+		box.border_color = color
 		box.set_border_width_all(RARITY_BORDER)
 		card.add_theme_stylebox_override(state, box)
 

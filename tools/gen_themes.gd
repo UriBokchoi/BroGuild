@@ -96,6 +96,10 @@ func _add_options(theme: Theme) -> void:
 	theme.set_type_variation(&"OptionsGrid", &"GridContainer")
 	theme.set_constant(&"h_separation", &"OptionsGrid", 24)
 	theme.set_constant(&"v_separation", &"OptionsGrid", 10)
+	# Rejilla de casillas (los personajes de la selección).
+	theme.set_type_variation(&"TileGrid", &"GridContainer")
+	theme.set_constant(&"h_separation", &"TileGrid", 12)
+	theme.set_constant(&"v_separation", &"TileGrid", 12)
 	_label_variation(theme, &"OptionsValueLabel", 20, GOLD)
 	theme.set_constant(&"minimum_character_width", &"OptionsValueLabel", 5)
 	# Deslizador: pista oscura, relleno dorado.

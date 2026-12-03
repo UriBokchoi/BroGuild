@@ -300,6 +300,7 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Habilidades (1): la base (Q / LB, 3 min de recarga, lista al empezar, icono abajo a la derecha, bro-mejora de recarga a 2:30, en la selección de personaje), Luz sagrada (Paladín) y Nova arcana (Mago)
 - [x] Habilidades (2): Escudazo (Guerrero) y Porrazo (Bárbaro)
 - [x] Habilidades (3): Lluvia de dagas (Pícaro) y Maldición (Brujo)
+- [x] Selección de personaje para muchos personajes (rejilla de retratos, ficha con scroll, «Al azar») y de nivel en tarjetas; las dos con su mejor partida de los récords
 
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)

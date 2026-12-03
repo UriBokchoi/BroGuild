@@ -32,6 +32,22 @@ func get_entries() -> Array[RunRecord]:
 	return _entries.duplicate()
 
 
+## La mejor partida con el personaje [param character_id] (o [code]null[/code] si no hay ninguna).
+func best_with(character_id: StringName) -> RunRecord:
+	for record: RunRecord in _entries:
+		if record.character_id == character_id:
+			return record
+	return null
+
+
+## La mejor partida en el nivel de nombre [param level_name_key] (o [code]null[/code]).
+func best_on(level_name_key: StringName) -> RunRecord:
+	for record: RunRecord in _entries:
+		if record.level_name_key == level_name_key:
+			return record
+	return null
+
+
 func write_to(config: ConfigFile) -> void:
 	var runs: Array[Dictionary] = []
 	for record: RunRecord in _entries:
