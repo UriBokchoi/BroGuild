@@ -37,6 +37,17 @@ func hit_radius() -> float:
 	return (_weapon as ProjectileStats).hit_radius
 
 
+## Lanza un proyectil recto hacia [param direction] desde donde dispara, sin objetivo (la lluvia de
+## dagas). Devuelve si salió.
+func fire_toward(direction: Vector3) -> bool:
+	var projectile := _acquire()
+	if projectile == null:
+		return false
+	projectile.chase_target = null
+	projectile.launch(self, aim_origin(), direction.normalized())
+	return true
+
+
 func _fire(target: Node3D, _index: int) -> void:
 	var projectile := _acquire()
 	if projectile == null:

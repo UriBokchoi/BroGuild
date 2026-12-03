@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/props/warlock_horns.tscn" id="7_warlock_horns"]
 [ext_resource type="PackedScene" path="res://assets/models/props/warlock_robe.tscn" id="8_warlock_robe"]
 [ext_resource type="Texture2D" uid="uid://da2hv62uylqo4" path="res://assets/textures/icons/characters/warlock.svg" id="98_icon"]
+[ext_resource type="PackedScene" path="res://entities/player/abilities/curse/curse.tscn" id="99_ability"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/abilities/curse.svg" id="100_ability_icon"]
 
 [sub_resource type="Resource" id="Resource_eye"]
 script = ExtResource("5_attachment")
@@ -67,5 +69,9 @@ starting_weapon = ExtResource("3_weapon")
 passive = ExtResource("4_passive")
 passive_name_key = &"PASSIVE_HEX_NAME"
 passive_description_key = &"PASSIVE_HEX_DESCRIPTION"
+ability = ExtResource("99_ability")
+ability_icon = ExtResource("100_ability_icon")
+ability_name_key = &"ABILITY_CURSE_NAME"
+ability_description_key = &"ABILITY_CURSE_DESCRIPTION"
 attachments = Array[ExtResource("5_attachment")]([SubResource("Resource_eye"), SubResource("Resource_horns"), SubResource("Resource_robe")])
 stat_modifiers = Array[ExtResource("2_modifier")]([SubResource("Modifier_max_health"), SubResource("Modifier_crit_chance"), SubResource("Modifier_crit_damage"), SubResource("Modifier_area"), SubResource("Modifier_air_dashes"), SubResource("Modifier_health_regen")])

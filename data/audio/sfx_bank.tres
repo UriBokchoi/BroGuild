@@ -18,6 +18,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/ability_nova.wav" id="62_ability_nova"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/ability_shield_bash.wav" id="63_ability_shield_bash"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/ability_slam.wav" id="64_ability_slam"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ability_dagger_rain.wav" id="65_ability_dagger_rain"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ability_curse.wav" id="66_ability_curse"]
 [ext_resource type="AudioStream" uid="uid://3hsru75e5u7c" path="res://assets/audio/sfx/pickup_bomb.wav" id="21_pickup_bomb"]
 [ext_resource type="AudioStream" uid="uid://cmbmie2i8mcqa" path="res://assets/audio/sfx/pickup_experience.wav" id="23_pickup_experience"]
 [ext_resource type="AudioStream" uid="uid://b110a3v8v2ayj" path="res://assets/audio/sfx/pickup_gold.wav" id="24_pickup_gold"]
@@ -153,6 +155,16 @@ max_voices = 1
 [sub_resource type="Resource" id="Cue_ability_slam"]
 script = ExtResource("2_cue")
 stream = ExtResource("64_ability_slam")
+max_voices = 1
+
+[sub_resource type="Resource" id="Cue_ability_dagger_rain"]
+script = ExtResource("2_cue")
+stream = ExtResource("65_ability_dagger_rain")
+max_voices = 1
+
+[sub_resource type="Resource" id="Cue_ability_curse"]
+script = ExtResource("2_cue")
+stream = ExtResource("66_ability_curse")
 max_voices = 1
 
 [sub_resource type="Resource" id="Cue_mini_boss_spawned"]
@@ -295,7 +307,9 @@ abilities = Dictionary[StringName, ExtResource("2_cue")]({
 &"holy_light": SubResource("Cue_ability_holy_light"),
 &"nova": SubResource("Cue_ability_nova"),
 &"shield_bash": SubResource("Cue_ability_shield_bash"),
-&"slam": SubResource("Cue_ability_slam")
+&"slam": SubResource("Cue_ability_slam"),
+&"dagger_rain": SubResource("Cue_ability_dagger_rain"),
+&"curse": SubResource("Cue_ability_curse")
 })
 enemy_hit = SubResource("Cue_enemy_hit")
 enemy_died = SubResource("Cue_enemy_died")

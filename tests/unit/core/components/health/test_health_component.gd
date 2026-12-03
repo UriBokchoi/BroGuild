@@ -1,6 +1,7 @@
 extends GutTest
-## HealthComponent: recibe golpes con defensa y esquiva, muere una sola vez, regenera, sube con la
-## vida máxima y, si tiene invulnerabilidad, no recibe daño un momento tras cada golpe.
+## HealthComponent: recibe golpes con defensa y esquiva (y con su daño de más, la maldición), muere
+## una sola vez, regenera, sube con la vida máxima y, si tiene invulnerabilidad, no recibe daño un
+## momento tras cada golpe; también cuando se la piden (sin avisar del parpadeo).
 
 const TICK := 1.0 / 60.0
 
@@ -35,6 +36,20 @@ func test_damage_lowers_health_and_notifies() -> void:
 	assert_eq(_health.take_damage(DamageInfo.create(30.0)), 30.0)
 	assert_eq(_health.get_current(), 70.0)
 	assert_signal_emitted_with_parameters(_health, "health_changed", [70.0, 100.0])
+
+
+func test_vulnerability_adds_damage() -> void:
+	_stats.add_modifier(StatModifier.create(&"vulnerability", StatModifier.Kind.FLAT, 50.0), self)
+	assert_eq(_health.take_damage(DamageInfo.create(10.0)), 15.0, "un 50 % más")
+	_stats.remove_modifiers_from(self)
+
+
+func test_it_can_be_made_invulnerable_without_the_blink() -> void:
+	watch_signals(_health)
+	_health.make_invulnerable(5.0)
+	assert_true(_health.is_invulnerable())
+	assert_eq(_health.take_damage(DamageInfo.create(10.0)), 0.0)
+	assert_signal_not_emitted(_health, "invulnerability_started")
 
 
 func test_armor_reduces_damage() -> void:

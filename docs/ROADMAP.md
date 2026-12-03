@@ -210,7 +210,7 @@ De fácil a difícil, como pidió el diseñador.
 - [x] En vez de las mesetas cuadradas, montañitas o árboles grandes con parkour para subir (árbol con setas de repisa en espiral y montañita de rocas escalonadas)
 - [x] El arma del Brujo: proyectil dirigido que rebota, rojo con estela, que explota en área al hacer crítico (el Mal de ojo; se desbloquea con la misión del Mago a nivel 30)
 - [x] Personajes nuevos: Paladín, Bárbaro y Brujo
-- [ ] Habilidades únicas (una por personaje, 3 min de recarga, 2:30 con mejora; icono abajo a la derecha con su indicador sin números)
+- [x] Habilidades únicas (una por personaje, 3 min de recarga, 2:30 con mejora; icono abajo a la derecha con su indicador sin números)
 
 ## Pedidos tras probar (3) (2026-11-26)
 De fácil a difícil.
@@ -299,7 +299,7 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Mando (4): vibración (con su opción)
 - [x] Habilidades (1): la base (Q / LB, 3 min de recarga, lista al empezar, icono abajo a la derecha, bro-mejora de recarga a 2:30, en la selección de personaje), Luz sagrada (Paladín) y Nova arcana (Mago)
 - [x] Habilidades (2): Escudazo (Guerrero) y Porrazo (Bárbaro)
-- [ ] Habilidades (3): Lluvia de dagas (Pícaro) y Maldición (Brujo)
+- [x] Habilidades (3): Lluvia de dagas (Pícaro) y Maldición (Brujo)
 
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)

@@ -85,7 +85,7 @@ func take_damage(info: DamageInfo) -> float:
 	if DamageCalc.evades(_data.evasion, rng):
 		evaded.emit(info)
 		return 0.0
-	var amount := DamageCalc.after_armor(info.amount, _data.armor, rules)
+	var amount := DamageCalc.after_armor(info.amount * (1.0 + _data.vulnerability / 100.0), _data.armor, rules)
 	var removed := 0.0 if immortal else minf(amount, _current)
 	if not immortal and removed >= _current - floor_health and _spares_death(removed):
 		removed = maxf(_current - maxf(floor_health, 1.0), 0.0)

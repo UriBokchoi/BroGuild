@@ -1,6 +1,7 @@
 class_name HealthData
 extends Resource
-## Stats de supervivencia: vida, regeneración, defensa, esquiva y robo de vida. Genérico (jugador y
+## Stats de supervivencia: vida, regeneración, defensa, esquiva, robo de vida y daño recibido de más
+## (la maldición del Brujo a los enemigos). Genérico (jugador y
 ## enemigos). Los valores viven en su [code].tres[/code] de [code]data/[/code]; aquí todo vale 0 a
 ## propósito (ver DECISIONES, «Valores de datos solo en el .tres»). Cada número es una stat
 ## mejorable. Cómo afecta cada una al combate está en el GDD (§6, «Stats del personaje»).
@@ -19,3 +20,5 @@ extends Resource
 @export_range(0.0, 5.0, 0.01, "or_greater", "suffix:s") var invulnerability_time: float = 0.0
 ## Parte del daño que haces que te cura.
 @export_range(0.0, 100.0, 0.5, "or_greater", "suffix:%") var lifesteal: float = 0.0
+## Daño de más que recibe (antes de la defensa): 50 = un 50 % más.
+@export_range(0.0, 500.0, 1.0, "or_greater", "suffix:%") var vulnerability: float = 0.0

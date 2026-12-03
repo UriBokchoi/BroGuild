@@ -3,13 +3,17 @@ extends GutTest
 ## dice su stat (con la bro-mejora, 2:30) y avisa al HUD; muerto no se lanza; cambiar de personaje
 ## cambia de habilidad. La Luz sagrada cura del todo y deja unos segundos sin recibir daño, con su
 ## burbuja; la Nova lanza su onda desde los pies; el Escudazo carga sin recibir daño y quita una parte
-## de la vida a lo que arrolla; el Porrazo salta, cae con su onda y pide aturdir a lo que alcanza.
+## de la vida a lo que arrolla; el Porrazo salta, cae con su onda y pide aturdir a lo que alcanza; la
+## Lluvia de dagas dispara ráfagas en círculo unos segundos; la Maldición hace que los enemigos
+## cercanos reciban más daño y se vean morados, y al acabar los deja como estaban.
 
 const PlayerScene := preload("res://entities/player/player.tscn")
 const PALADIN := preload("res://data/characters/paladin.tres")
 const MAGE := preload("res://data/characters/mage.tres")
 const WARRIOR := preload("res://data/characters/warrior.tres")
 const BARBARIAN := preload("res://data/characters/barbarian.tres")
+const ROGUE := preload("res://data/characters/rogue.tres")
+const WARLOCK := preload("res://data/characters/warlock.tres")
 const SWARMER := preload("res://data/enemies/swarmer.tres")
 const RULES := preload("res://data/combat/rules.tres")
 const COOLDOWN_UPGRADE := -30.0
@@ -193,3 +197,48 @@ func _add_floor() -> void:
 	shape.shape = box
 	ground.add_child(shape)
 	add_child_autofree(ground)
+
+
+func test_dagger_rain_throws_bursts_for_a_while() -> void:
+	_add_floor()
+	_player.set_character(ROGUE)
+	_player.weapons.remove(ROGUE.starting_weapon)
+	var rain := _player.abilities.ability as DaggerRainAbility
+	var target := _enemy_hurtbox(_player.global_position + Vector3(3.0, 0.0, 0.0))
+	await wait_physics_frames(2)
+	_player.abilities.try_use()
+	assert_true(rain.is_raining())
+	await wait_seconds(0.6)
+	assert_gt(_flying(rain.get_weapon()), rain.daggers_per_volley, "varias ráfagas en el aire")
+	assert_lt(target.get_current(), 100.0, "le llueven dagas")
+	await wait_seconds(rain.duration)
+	assert_false(rain.is_raining(), "acabó")
+
+
+func test_curse_makes_enemies_take_more_damage_and_turn_purple() -> void:
+	_player.set_character(WARLOCK)
+	var curse := _player.abilities.ability as CurseAbility
+	var swarm := EnemySwarm.new()
+	add_child_autofree(swarm)
+	var enemy := swarm.spawn(SWARMER, _player.global_position + Vector3(3.0, 0.0, 0.0))
+	var mesh := enemy.visual.find_children("*", "GeometryInstance3D", true, false)[0] as GeometryInstance3D
+	var before := mesh.material_overlay
+	await wait_seconds(1.0)
+	_player.abilities.try_use()
+	assert_true(curse.is_cursed(enemy))
+	assert_eq(enemy.health.stats.get_value(&"vulnerability"), curse.vulnerability)
+	assert_same(mesh.material_overlay, curse.overlay, "morado")
+	curse._physics_process(curse.duration + 0.1)
+	assert_false(curse.is_cursed(enemy))
+	assert_eq(enemy.health.stats.get_value(&"vulnerability"), 0.0, "sin daño de más")
+	assert_same(mesh.material_overlay, before, "como estaba")
+
+
+## Proyectiles de [param weapon] en vuelo (visibles).
+func _flying(weapon: ProjectileWeapon) -> int:
+	var count := 0
+	for child: Node in weapon.get_children():
+		var projectile := child as Projectile
+		if projectile and projectile.visible:
+			count += 1
+	return count
