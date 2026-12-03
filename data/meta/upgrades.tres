@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/icons/upgrades/weapon_level.svg" id="13_weapon_level"]
 [ext_resource type="Texture2D" path="res://assets/textures/icons/upgrades/rune_level.svg" id="14_rune_level"]
 [ext_resource type="Texture2D" path="res://assets/textures/icons/upgrades/skip_ban.svg" id="15_skip_ban"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/upgrades/ability_cooldown.svg" id="16_ability"]
 
 [sub_resource type="Resource" id="Upgrade_damage"]
 script = ExtResource("90_upgrade")
@@ -175,6 +176,17 @@ stats = Array[StringName]([&"skips", &"bans"])
 values = PackedFloat32Array(1, 2, 3)
 costs = PackedInt32Array(150, 300, 600)
 
+[sub_resource type="Resource" id="Upgrade_ability_cooldown"]
+script = ExtResource("90_upgrade")
+id = &"ability_cooldown"
+name_key = &"UPGRADE_ABILITY_COOLDOWN_NAME"
+description_key = &"UPGRADE_ABILITY_COOLDOWN_DESC"
+icon = ExtResource("16_ability")
+stats = Array[StringName]([&"ability_cooldown"])
+values = PackedFloat32Array(-30)
+value_key = &"UPGRADE_VALUE_SECONDS"
+costs = PackedInt32Array(200)
+
 [resource]
 script = ExtResource("1_catalog")
-upgrades = Array[ExtResource("90_upgrade")]([SubResource("Upgrade_damage"), SubResource("Upgrade_area"), SubResource("Upgrade_crit_chance"), SubResource("Upgrade_max_health"), SubResource("Upgrade_armor"), SubResource("Upgrade_speed"), SubResource("Upgrade_luck"), SubResource("Upgrade_difficulty"), SubResource("Upgrade_greed"), SubResource("Upgrade_weapon_slots"), SubResource("Upgrade_rune_slots"), SubResource("Upgrade_weapon_level"), SubResource("Upgrade_rune_level"), SubResource("Upgrade_skips_bans")])
+upgrades = Array[ExtResource("90_upgrade")]([SubResource("Upgrade_damage"), SubResource("Upgrade_area"), SubResource("Upgrade_crit_chance"), SubResource("Upgrade_max_health"), SubResource("Upgrade_armor"), SubResource("Upgrade_speed"), SubResource("Upgrade_luck"), SubResource("Upgrade_difficulty"), SubResource("Upgrade_greed"), SubResource("Upgrade_weapon_slots"), SubResource("Upgrade_rune_slots"), SubResource("Upgrade_weapon_level"), SubResource("Upgrade_rune_level"), SubResource("Upgrade_skips_bans"), SubResource("Upgrade_ability_cooldown")])

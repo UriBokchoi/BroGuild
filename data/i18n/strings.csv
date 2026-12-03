@@ -42,6 +42,7 @@ UPGRADES_REFUNDED,Te devuelven %d bro-monedas,%d bro coins refunded
 UPGRADE_VALUE_PERCENT,+%s %%,+%s%%
 UPGRADE_VALUE_FLAT,+%s,+%s
 UPGRADE_VALUE_LEVELS,+%s niveles,+%s levels
+UPGRADE_VALUE_SECONDS,%s s,%s s
 UPGRADE_SPEED_NAME,Velocidad,Speed
 UPGRADE_GREED_NAME,Oro y bro-monedas,Gold and bro coins
 UPGRADE_WEAPON_LEVEL_NAME,Nivel máximo de las armas,Weapon max level
@@ -80,6 +81,7 @@ SELECT_BACK,Volver,Back
 SELECT_STATS,Sus diferencias,What sets them apart
 SELECT_WEAPON,Arma principal,Main weapon
 SELECT_PASSIVE,Habilidad pasiva,Passive ability
+SELECT_ABILITY,Habilidad (%s),Ability (%s)
 BROSQUE_INTRO_WELCOME,Bienvenido al Brosque,Welcome to the Brorest
 BROSQUE_INTRO_NO_PAIN,"No pain, no gain","No pain, no gain"
 BROSQUE_INTRO_LEG_DAY,Hoy toca pierna,It's leg day
@@ -116,6 +118,7 @@ COMPASS_E,E,E
 COMPASS_S,S,S
 COMPASS_W,O,W
 STAT_BRO_COIN_GAIN,Bro-monedas ganadas,Bro coins gained
+STAT_ABILITY_COOLDOWN,Recarga de la habilidad,Ability cooldown
 STAT_SKIPS,Saltos al subir de nivel,Level-up skips
 STAT_BANS,Vetos al subir de nivel,Level-up bans
 STAT_WEAPON_LEVEL_BONUS,Niveles de más en las armas,Extra weapon levels
@@ -124,6 +127,8 @@ LEVEL_UP_BAN,Vetar (%d),Ban (%d)
 LEVEL_UP_BAN_PICK,Elige la carta que vetas: no volverá a salir en esta partida.,Pick the card to ban: it won't show up again this run.
 UPGRADE_SKIPS_BANS_NAME,Saltar y vetar,Skip and ban
 UPGRADE_SKIPS_BANS_DESC,"Al subir de nivel, saltarte una elección (verde) o vetar una carta para el resto de la partida (rojo). Veces por partida.","On level up, skip a choice (green) or ban a card for the rest of the run (red). Uses per run."
+UPGRADE_ABILITY_COOLDOWN_NAME,Recarga de habilidad,Ability cooldown
+UPGRADE_ABILITY_COOLDOWN_DESC,"La habilidad de tu personaje se recarga antes: 2:30 en vez de 3:00.","Your character's ability recharges sooner: 2:30 instead of 3:00."
 STAT_RUNE_LEVEL_BONUS,Niveles de más en las runas,Extra rune levels
 RESULTS_LEVEL,Nivel,Level
 RESULTS_KILLS,Enemigos derrotados,Enemies defeated
@@ -209,6 +214,7 @@ UI_ELEMENT_HUD_BOSS,Jefes y avisos,Bosses and announcements
 UI_ELEMENT_HUD_VITALS,Vida y stamina,Health and stamina
 UI_ELEMENT_HUD_XP,Experiencia,Experience
 UI_ELEMENT_HUD_COMPASS,Brújula,Compass
+UI_ELEMENT_HUD_ABILITY,Habilidad,Ability
 UI_ELEMENT_HUD_CROSSHAIR,Mira,Crosshair
 UI_ELEMENT_PAUSE_MENU,Botones,Buttons
 UI_ELEMENT_PAUSE_STATS,Estadísticas,Stats
@@ -229,6 +235,7 @@ ACTION_INTERACT,Interactuar,Interact
 ACTION_SHOW_STATS,Ver tus estadísticas (mantener),Show your stats (hold)
 ACTION_AIM,Apuntar (mantener),Aim (hold)
 ACTION_LOCK_TARGET,Fijar al jefe,Lock on the boss
+ACTION_ABILITY,Habilidad,Ability
 ACTION_RETRY,Reintentar (en los resultados),Retry (on the results)
 KEY_SPACE,Espacio,Space
 KEY_SHIFT,Mayús,Shift
@@ -360,6 +367,7 @@ STAT_LUCK,Suerte,Luck
 STAT_PICKUP_RANGE,Radio de recogida,Pickup range
 STAT_DIFFICULTY,Dificultad,Difficulty
 STAT_DROP_CHANCE,Probabilidad de botín,Drop chance
+STAT_GROUP_ABILITY,Habilidad,Ability
 STAT_GROUP_SLOTS,Ranuras,Slots
 STAT_WEAPON_SLOTS,Ranuras de armas,Weapon slots
 STAT_RUNE_SLOTS,Ranuras de runas,Rune slots
@@ -577,6 +585,10 @@ CHARACTER_WARLOCK_NAME,Brujo,Warlock
 CHARACTER_WARLOCK_DESCRIPTION,"Frágil pero letal: más crítico, daño crítico y área, y un dash más en el aire.","Fragile but deadly: more crit, crit damage and area, and one more air dash."
 PASSIVE_DEVOTION_NAME,Devoción,Devotion
 PASSIVE_DEVOTION_DESCRIPTION,"+1 % de vida máxima por cada nivel.","+1% max health per level."
+ABILITY_HOLY_LIGHT_NAME,Luz sagrada,Holy Light
+ABILITY_HOLY_LIGHT_DESCRIPTION,"Se cura del todo y no recibe daño durante 5 s.","Fully heals and takes no damage for 5 s."
+ABILITY_NOVA_NAME,Nova arcana,Arcane Nova
+ABILITY_NOVA_DESCRIPTION,"Un anillo de energía quita un 30 % de la vida a todo lo cercano y lo empuja lejos (a los jefes, un 3 %).","An energy ring takes 30% of the health of everything nearby and knocks it away (bosses: 3%)."
 PASSIVE_FURY_NAME,Furia,Fury
 PASSIVE_FURY_DESCRIPTION,"La primera vez que fueras a morir, te quedas a 1 de vida y no puedes morir durante 10 s: te pones rojo de rabia y tus stats suben un 30 %.","The first time you would die, you stay at 1 health and can't die for 10 s: you go red with rage and your stats rise 30%."
 PASSIVE_HEX_NAME,Maleficio,Hex

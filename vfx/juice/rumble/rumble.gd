@@ -1,7 +1,7 @@
 class_name Rumble
 extends Node
-## Hace vibrar el mando con lo gordo: al recibir daño, al subir de nivel, al morir, con la bomba, el
-## premio gordo de la tragaperras y al vencer a un jefe ([RumbleData]). Solo si se juega con mando
+## Hace vibrar el mando con lo gordo: al recibir daño, al subir de nivel, al morir, al lanzar la
+## habilidad, con la bomba, el premio gordo de la tragaperras y al vencer a un jefe ([RumbleData]). Solo si se juega con mando
 ## (el que se usa) y tanto como diga la opción «Vibración del mando» (0: nada). Va en la escena Game.
 
 @export var data: RumbleData
@@ -18,6 +18,7 @@ func _ready() -> void:
 	EventBus.player_health_changed.connect(_on_health_changed)
 	EventBus.player_leveled_up.connect(func(_level: int) -> void: play(data.level_up))
 	EventBus.player_died.connect(func() -> void: play(data.death))
+	EventBus.ability_used.connect(func(_ability_id: StringName) -> void: play(data.ability))
 	EventBus.pickup_collected.connect(_on_pickup_collected)
 	EventBus.slot_resolved.connect(_on_slot_resolved)
 	EventBus.boss_defeated.connect(func(_key: StringName, _seconds: float, _bonus: float) -> void: play(data.boss_defeated))

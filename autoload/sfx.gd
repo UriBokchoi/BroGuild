@@ -43,6 +43,8 @@ func _ready() -> void:
 	EventBus.player_health_changed.connect(_on_player_health_changed)
 	EventBus.player_died.connect(func() -> void: play(bank.player_died))
 	EventBus.player_leveled_up.connect(func(_level: int) -> void: play(bank.level_up))
+	EventBus.ability_ready.connect(func() -> void: play(bank.ability_ready))
+	EventBus.ability_used.connect(_on_ability_used)
 	EventBus.enemy_damaged.connect(func(_at: Vector3, _amount: float, _info: DamageInfo) -> void: play(bank.enemy_hit))
 	EventBus.enemy_died.connect(func(_enemy: Enemy) -> void: play(bank.enemy_died))
 	EventBus.boss_spawned.connect(func(_name: StringName) -> void: play(bank.boss_spawned))
@@ -185,6 +187,11 @@ func _on_slot_resolved(text_key: StringName, _value: float, jackpot: bool) -> vo
 		play(bank.slot_results[text_key])
 	else:
 		play(bank.slot_won)
+
+
+func _on_ability_used(ability_id: StringName) -> void:
+	var cue: SoundCue = bank.abilities.get(ability_id)
+	play(cue)
 
 
 func _on_double_resolved(won: bool) -> void:

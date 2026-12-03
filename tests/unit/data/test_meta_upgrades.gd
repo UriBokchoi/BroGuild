@@ -1,7 +1,8 @@
 extends GutTest
 ## Las mejoras permanentes de data/meta/upgrades.tres: ids distintos, nombre y descripción traducidos,
 ## icono, las stats que cambian existen en el jugador, un precio por nivel (positivo) y cada nivel
-## suma más que el anterior. Están las que pidió el diseñador.
+## cambia más que el anterior (suma más o, la recarga de la habilidad, resta más). Están las que pidió
+## el diseñador.
 
 const UPGRADES := preload("res://data/meta/upgrades.tres")
 const STRINGS_PATH := "res://data/i18n/strings.csv"
@@ -21,7 +22,7 @@ func before_all() -> void:
 func test_the_requested_upgrades_exist() -> void:
 	for id: StringName in [&"damage", &"area", &"crit_chance", &"max_health", &"armor", &"speed",
 			&"luck", &"difficulty", &"greed", &"weapon_slots", &"rune_slots", &"weapon_level",
-			&"rune_level", &"skips_bans"]:
+			&"rune_level", &"skips_bans", &"ability_cooldown"]:
 		assert_not_null(UPGRADES.find(id), "falta «%s»" % id)
 
 
@@ -42,5 +43,5 @@ func test_every_upgrade_is_complete() -> void:
 		assert_eq(upgrade.values.size(), upgrade.costs.size(), "%s: un precio por nivel" % label)
 		for level: int in range(1, upgrade.max_level() + 1):
 			assert_gt(upgrade.cost_of(level), 0, "%s: nivel %d gratis" % [label, level])
-			assert_gt(upgrade.value_at(level), upgrade.value_at(level - 1),
-				"%s: el nivel %d no suma más" % [label, level])
+			assert_gt(absf(upgrade.value_at(level)), absf(upgrade.value_at(level - 1)),
+				"%s: el nivel %d no cambia más" % [label, level])

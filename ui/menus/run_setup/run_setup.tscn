@@ -190,6 +190,34 @@ layout_mode = 2
 theme_type_variation = &"StatBaseLabel"
 autowrap_mode = 3
 
+[node name="AbilityHeader" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatGroupLabel"
+
+[node name="AbilityRow" type="HBoxContainer" parent="UI/Margin/Layout/Panel/Content/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GoldRow"
+
+[node name="AbilityIcon" type="TextureRect" parent="UI/Margin/Layout/Panel/Content/Info/AbilityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AbilityName" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/AbilityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatNameLabel"
+
+[node name="AbilityDescription" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatBaseLabel"
+autowrap_mode = 3
+
 [node name="Choose" type="Button" parent="UI/Margin/Layout/Panel/Content/Info"]
 unique_name_in_owner = true
 layout_mode = 2

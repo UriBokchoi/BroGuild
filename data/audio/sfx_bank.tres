@@ -13,6 +13,9 @@
 [ext_resource type="AudioStream" uid="uid://rcgvn8qq0o2m" path="res://assets/audio/sfx/enemy_hit.wav" id="18_enemy_hit"]
 [ext_resource type="AudioStream" uid="uid://choqtpq2sqh2y" path="res://assets/audio/sfx/item_revealed.wav" id="19_item_revealed"]
 [ext_resource type="AudioStream" uid="uid://bpfdo8oxtnacy" path="res://assets/audio/sfx/level_up.wav" id="20_level_up"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ability_ready.wav" id="60_ability_ready"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ability_holy_light.wav" id="61_ability_holy_light"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ability_nova.wav" id="62_ability_nova"]
 [ext_resource type="AudioStream" uid="uid://3hsru75e5u7c" path="res://assets/audio/sfx/pickup_bomb.wav" id="21_pickup_bomb"]
 [ext_resource type="AudioStream" uid="uid://cmbmie2i8mcqa" path="res://assets/audio/sfx/pickup_experience.wav" id="23_pickup_experience"]
 [ext_resource type="AudioStream" uid="uid://b110a3v8v2ayj" path="res://assets/audio/sfx/pickup_gold.wav" id="24_pickup_gold"]
@@ -35,8 +38,8 @@
 [ext_resource type="AudioStream" uid="uid://bkpbp4leuuyjw" path="res://assets/audio/sfx/portal_entered.wav" id="47_portal_entered"]
 [ext_resource type="AudioStream" uid="uid://ch5ctble471mi" path="res://assets/audio/sfx/weights_lifted.wav" id="48_weights_lifted"]
 [ext_resource type="AudioStream" uid="uid://nxop4qws82jw" path="res://assets/audio/sfx/boss_key_collected.wav" id="49_boss_key"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/payday_cash.wav" id="51_payday_cash"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/devil_mode.wav" id="52_devil_mode"]
+[ext_resource type="AudioStream" uid="uid://d2p2mdr535o2u" path="res://assets/audio/sfx/payday_cash.wav" id="51_payday_cash"]
+[ext_resource type="AudioStream" uid="uid://cidslka5s114t" path="res://assets/audio/sfx/devil_mode.wav" id="52_devil_mode"]
 
 [sub_resource type="Resource" id="Cue_boss_defeated"]
 script = ExtResource("2_cue")
@@ -125,6 +128,21 @@ script = ExtResource("2_cue")
 stream = ExtResource("20_level_up")
 max_voices = 1
 
+[sub_resource type="Resource" id="Cue_ability_ready"]
+script = ExtResource("2_cue")
+stream = ExtResource("60_ability_ready")
+max_voices = 1
+
+[sub_resource type="Resource" id="Cue_ability_holy_light"]
+script = ExtResource("2_cue")
+stream = ExtResource("61_ability_holy_light")
+max_voices = 1
+
+[sub_resource type="Resource" id="Cue_ability_nova"]
+script = ExtResource("2_cue")
+stream = ExtResource("62_ability_nova")
+max_voices = 1
+
 [sub_resource type="Resource" id="Cue_mini_boss_spawned"]
 script = ExtResource("2_cue")
 stream = ExtResource("11_boss_spawned")
@@ -136,15 +154,15 @@ script = ExtResource("2_cue")
 stream = ExtResource("46_pact_sealed")
 max_voices = 1
 
-[sub_resource type="Resource" id="Cue_pickup_bomb"]
-script = ExtResource("2_cue")
-stream = ExtResource("21_pickup_bomb")
-max_voices = 1
-
 [sub_resource type="Resource" id="Cue_payday"]
 script = ExtResource("2_cue")
 stream = ExtResource("51_payday_cash")
 max_voices = 2
+
+[sub_resource type="Resource" id="Cue_pickup_bomb"]
+script = ExtResource("2_cue")
+stream = ExtResource("21_pickup_bomb")
+max_voices = 1
 
 [sub_resource type="Resource" id="Cue_devil_mode"]
 script = ExtResource("2_cue")
@@ -260,6 +278,11 @@ volume_db = -6.0
 player_hurt = SubResource("Cue_player_hurt")
 player_died = SubResource("Cue_player_died")
 level_up = SubResource("Cue_level_up")
+ability_ready = SubResource("Cue_ability_ready")
+abilities = Dictionary[StringName, ExtResource("2_cue")]({
+&"holy_light": SubResource("Cue_ability_holy_light"),
+&"nova": SubResource("Cue_ability_nova")
+})
 enemy_hit = SubResource("Cue_enemy_hit")
 enemy_died = SubResource("Cue_enemy_died")
 boss_spawned = SubResource("Cue_boss_spawned")
@@ -268,7 +291,6 @@ herald_arrived = SubResource("Cue_herald_arrived")
 pact_sealed = SubResource("Cue_pact_sealed")
 portal_entered = SubResource("Cue_portal_entered")
 boss_defeated = SubResource("Cue_boss_defeated")
-silent_pickups = Array[StringName]([&"bro_coin"])
 pickups = Dictionary[StringName, ExtResource("2_cue")]({
 &"bomb": SubResource("Cue_pickup_bomb"),
 &"energy": SubResource("Cue_devil_mode"),
@@ -279,6 +301,7 @@ pickups = Dictionary[StringName, ExtResource("2_cue")]({
 &"payday": SubResource("Cue_payday"),
 &"time_stop": SubResource("Cue_pickup_time_stop")
 })
+silent_pickups = Array[StringName]([&"bro_coin"])
 streak_reward = &"experience"
 streak_window = 0.4
 streak_max_semitones = 12

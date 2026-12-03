@@ -17,6 +17,11 @@ signal started(center: Vector3)
 @export_range(0.1, 5.0, 0.05, "suffix:m") var reach_height: float = 1.3
 ## Empuje hacia fuera de lo que alcanza.
 @export_range(0.0, 50.0, 0.5, "or_greater", "suffix:m/s") var knockback: float = 0.0
+## Si no es 0, en vez del daño de [method start] quita esa parte de la vida máxima de cada uno (la
+## nova del Mago: vale igual al principio que con la dificultad alta), y a los jefes,
+## [member boss_health_fraction].
+@export_range(0.0, 1.0, 0.01) var health_fraction: float = 0.0
+@export_range(0.0, 1.0, 0.005) var boss_health_fraction: float = 0.0
 ## A quién daña (capas de hurtbox).
 @export_flags_3d_physics var hit_mask: int = 0
 ## Hurtbox que mira como mucho en cada tick (también las que ya golpeó, más cerca del centro):
@@ -113,4 +118,13 @@ func _hit_edge(edge: float) -> void:
 			continue
 		_hit[hurtbox.get_instance_id()] = true
 		var push := DamageCalc.push(global_position, at, knockback)
-		hurtbox.receive(DamageCalc.attack(_damage, _offense, rng, self, push))
+		hurtbox.receive(DamageCalc.attack(_damage_for(hurtbox), _offense, rng, self, push))
+
+
+## El daño para [param hurtbox]: el de [method start] o, con [member health_fraction], esa parte de
+## su vida máxima (la de los jefes, aparte).
+func _damage_for(hurtbox: HurtboxComponent) -> float:
+	if health_fraction <= 0.0:
+		return _damage
+	var boss := hurtbox.owner != null and hurtbox.owner.is_in_group(Boss.GROUP)
+	return hurtbox.health.get_maximum() * (boss_health_fraction if boss else health_fraction)

@@ -25,6 +25,8 @@ const RETRY: StringName = &"retry"
 const AIM: StringName = &"aim"
 ## Fijar al jefe como objetivo o soltarlo (clic central).
 const LOCK_TARGET: StringName = &"lock_target"
+## Lanzar la habilidad del personaje (Q; LB en el mando).
+const ABILITY: StringName = &"ability"
 ## Mirar con el stick derecho del mando (con el ratón se mira moviéndolo, sin acción).
 const LOOK_LEFT: StringName = &"look_left"
 const LOOK_RIGHT: StringName = &"look_right"
@@ -52,6 +54,7 @@ const ALL: Array[StringName] = [
 	RETRY,
 	AIM,
 	LOCK_TARGET,
+	ABILITY,
 	LOOK_LEFT,
 	LOOK_RIGHT,
 	LOOK_UP,

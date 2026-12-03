@@ -297,6 +297,9 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Mando (2): menús y paneles de elegir con el mando (foco, B para volver)
 - [x] Mando (3): cambiar los botones del mando en Opciones, como las teclas
 - [x] Mando (4): vibración (con su opción)
+- [x] Habilidades (1): la base (Q / LB, 3 min de recarga, lista al empezar, icono abajo a la derecha, bro-mejora de recarga a 2:30, en la selección de personaje), Luz sagrada (Paladín) y Nova arcana (Mago)
+- [ ] Habilidades (2): Escudazo (Guerrero) y Porrazo (Bárbaro)
+- [ ] Habilidades (3): Lluvia de dagas (Pícaro) y Maldición (Brujo)
 
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)

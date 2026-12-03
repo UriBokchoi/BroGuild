@@ -15,6 +15,9 @@ extends Resource
 @export var player_hurt: SoundCue
 @export var player_died: SoundCue
 @export var level_up: SoundCue
+## La habilidad otra vez lista, y lo que suena al lanzar cada una (por su id).
+@export var ability_ready: SoundCue
+@export var abilities: Dictionary[StringName, SoundCue] = {}
 
 @export_group("combat")
 @export var enemy_hit: SoundCue

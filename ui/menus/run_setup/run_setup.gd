@@ -52,6 +52,11 @@ var _tier_group := ButtonGroup.new()
 @onready var _weapon_name: Label = %WeaponName
 @onready var _passive_name: Label = %PassiveName
 @onready var _passive_description: Label = %PassiveDescription
+@onready var _ability_header: Label = %AbilityHeader
+@onready var _ability_row: Control = %AbilityRow
+@onready var _ability_icon: TextureRect = %AbilityIcon
+@onready var _ability_name: Label = %AbilityName
+@onready var _ability_description: Label = %AbilityDescription
 
 
 func _ready() -> void:
@@ -100,6 +105,20 @@ func show_character(character: CharacterData) -> void:
 	_weapon_name.text = weapon.name_key if weapon else &""
 	_passive_name.text = character.passive_name_key
 	_passive_description.text = character.passive_description_key
+	_show_ability(character)
+
+
+## Su habilidad, con la tecla que la lanza (sin habilidad, nada).
+func _show_ability(character: CharacterData) -> void:
+	var has_ability := character != null and character.ability != null
+	for part: Control in [_ability_header, _ability_row, _ability_description]:
+		part.visible = has_ability
+	if not has_ability:
+		return
+	_ability_header.text = tr(&"SELECT_ABILITY") % KeyBindings.label(InputActions.ABILITY)
+	_ability_icon.texture = character.ability_icon
+	_ability_name.text = character.ability_name_key
+	_ability_description.text = character.ability_description_key
 
 
 ## ¿Está bloqueado y su tipo se oculta mientras lo esté (los personajes)?
@@ -118,6 +137,7 @@ func _show_secret(character: CharacterData) -> void:
 	_weapon_name.text = secret
 	_passive_name.text = secret
 	_passive_description.text = ""
+	_show_ability(null)
 
 
 ## Elige a [param character]: la ficha se cambia por la lista de niveles, sin ninguno marcado. Si

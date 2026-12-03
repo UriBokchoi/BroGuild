@@ -73,6 +73,13 @@ signal gold_banked(at: Vector3, amount: float)
 ## Se cogió [param item] (un arma, una runa o un objeto) desde [param from] (su carta, en la pantalla):
 ## su [param icon] vuela hasta su ranura del HUD y todo brilla de [param color] (el de su rareza).
 signal upgrade_taken(item: Resource, icon: Texture2D, color: Color, from: Vector2)
+## La habilidad del jugador ([param icon]; sin icono, no tiene) va por [param charge] de su recarga
+## (1: lista). Avisa a cada paso mientras se recarga.
+signal ability_changed(icon: Texture2D, charge: float)
+## El jugador lanzó su habilidad ([param ability_id]).
+signal ability_used(ability_id: StringName)
+## La habilidad del jugador ya está lista otra vez (no al empezar).
+signal ability_ready
 ## Cambió la experiencia del jugador ([param current] de [param needed]) o su nivel.
 signal player_xp_changed(current: float, needed: float, level: int)
 ## El jugador subió al nivel [param level].

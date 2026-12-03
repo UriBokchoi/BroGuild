@@ -51,6 +51,9 @@ func play() -> void:
 		(node as GPUParticles3D).restart()
 	if _tween:
 		_tween.kill()
+	# Solo partículas: nada que animar (un tween vacío da error).
+	if rings.is_empty() and risers.is_empty():
+		return
 	_tween = create_tween().set_parallel()
 	for ring: GeometryInstance3D in rings:
 		ring.visible = true

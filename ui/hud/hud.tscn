@@ -32,6 +32,7 @@
 [ext_resource type="Script" path="res://ui/hud/power_up_aura.gd" id="98_aura"]
 [ext_resource type="Texture2D" path="res://assets/textures/fx/coin.svg" id="99_coin"]
 [ext_resource type="Script" path="res://ui/hud/hud_flights.gd" id="100_flights"]
+[ext_resource type="Script" path="res://ui/hud/ability_slot.gd" id="101_ability"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -547,6 +548,36 @@ script = ExtResource("21_crosshair")
 unique_name_in_owner = true
 floating = true
 
+[node name="AbilitySlot" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -190.0
+offset_right = -28.0
+offset_bottom = -66.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+script = ExtResource("101_ability")
+
+[node name="AbilityRing" type="Control" parent="AbilitySlot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="AbilityKey" type="Label" parent="AbilitySlot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LoadoutLevelLabel"
+horizontal_alignment = 1
+
 [node name="HudFlights" type="Control" parent="." node_paths=PackedStringArray("gold_target", "loadout", "passives")]
 unique_name_in_owner = true
 layout_mode = 3
@@ -635,3 +666,9 @@ script = ExtResource("95_ui_element")
 id = &"hud_crosshair"
 target = NodePath("../../Crosshair")
 pivot = Vector2(0.5, 0.5)
+
+[node name="Ability" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_ability"
+target = NodePath("../../AbilitySlot")
+pivot = Vector2(1, 1)

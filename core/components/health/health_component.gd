@@ -65,9 +65,15 @@ func is_dead() -> bool:
 	return _dead
 
 
-## ¿Está en sus segundos sin recibir daño tras un golpe?
+## ¿Está en sus segundos sin recibir daño (tras un golpe o por [method make_invulnerable])?
 func is_invulnerable() -> bool:
 	return PhysicsClock.now() < _invulnerable_until
+
+
+## No recibe daño durante [param seconds] (si ya no lo recibía más tiempo, se queda con ese). No avisa
+## por [signal invulnerability_started]: el parpadeo es de los golpes; quien lo pide enseña lo suyo.
+func make_invulnerable(seconds: float) -> void:
+	_invulnerable_until = maxf(_invulnerable_until, PhysicsClock.now() + seconds)
 
 
 ## Recibe un golpe. Devuelve la vida que quitó de verdad (0 si lo esquiva, si ya estaba muerto, si

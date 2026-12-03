@@ -25,6 +25,10 @@ extends Resource
 ## objetos y runas.
 @export_range(0.0, 100.0, 0.01, "suffix:%") var drop_chance: float = 0.0
 
+@export_group("ability")
+## Segundos que tarda en recargarse la habilidad del personaje.
+@export_range(10.0, 600.0, 1.0, "or_greater", "suffix:s") var ability_cooldown: float = 0.0
+
 @export_group("slots")
 ## Armas que puede llevar a la vez: las ranuras abiertas. Nunca pasan de las que hay
 ## ([member LevelUpData.max_weapon_slots]); el resto se ven cerradas en el HUD.

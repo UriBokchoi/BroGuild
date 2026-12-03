@@ -21,6 +21,12 @@ weak = 0.6
 strong = 1.0
 duration = 0.6
 
+[sub_resource type="Resource" id="Cue_ability"]
+script = ExtResource("2_cue")
+weak = 0.5
+strong = 0.7
+duration = 0.35
+
 [sub_resource type="Resource" id="Cue_jackpot"]
 script = ExtResource("2_cue")
 weak = 0.7
@@ -44,6 +50,7 @@ script = ExtResource("1_data")
 hurt = SubResource("Cue_hurt")
 level_up = SubResource("Cue_level_up")
 death = SubResource("Cue_death")
+ability = SubResource("Cue_ability")
 jackpot = SubResource("Cue_jackpot")
 boss_defeated = SubResource("Cue_boss")
 pickups = Dictionary[StringName, ExtResource("2_cue")]({
