@@ -1,7 +1,8 @@
 extends GutTest
 ## Efectos de los power-ups: al coger uno, su efecto sale en el suelo bajo el jugador (también si lo
 ## coge en el aire), con su temblor y su destello; la bomba, como una explosión nuclear que llega tan
-## lejos como su daño. Lo que no es un power-up no saca nada.
+## lejos como su daño. Lo que no es un power-up no saca nada. Al coger una mejora, un aro del color
+## de su rareza.
 
 const FxScene := preload("res://vfx/juice/power_up_fx/power_up_fx.tscn")
 const SystemsScene := preload("res://levels/common/run_systems.tscn")
@@ -74,3 +75,13 @@ func _add_floor() -> void:
 	shape.shape = box
 	ground.add_child(shape)
 	add_child_autofree(ground)
+
+
+func test_taking_an_upgrade_lights_a_ring_of_its_color() -> void:
+	await wait_physics_frames(2)
+	EventBus.upgrade_taken.emit(null, null, Color.RED, Vector2.ZERO)
+	var burst := _fx.get_taken_burst()
+	assert_true(burst.is_playing())
+	assert_almost_eq(burst.global_position, Vector3(3.0, 0.0, -1.0), Vector3.ONE * 0.01, "en el suelo, bajo el jugador")
+	var tint: Color = burst.rings[0].get_instance_shader_parameter(&"tint")
+	assert_eq(tint, Color.RED, "de su color")

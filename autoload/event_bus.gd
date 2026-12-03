@@ -66,6 +66,12 @@ signal enemy_vanished(enemy: Enemy)
 signal breakable_broken(data: BreakableData, at: Vector3)
 ## Se recogió un recogible que da [param reward] (p. ej. [code]experience[/code]) por [param amount].
 signal pickup_collected(reward: StringName, amount: float)
+## El oro de un enemigo muerto en [param at] entró directo, sin moneda que recoger (en el Día de
+## paga): su moneda vuela por el HUD hasta el oro.
+signal gold_banked(at: Vector3, amount: float)
+## Se cogió [param item] (un arma, una runa o un objeto) desde [param from] (su carta, en la pantalla):
+## su [param icon] vuela hasta su ranura del HUD y todo brilla de [param color] (el de su rareza).
+signal upgrade_taken(item: Resource, icon: Texture2D, color: Color, from: Vector2)
 ## Cambió la experiencia del jugador ([param current] de [param needed]) o su nivel.
 signal player_xp_changed(current: float, needed: float, level: int)
 ## El jugador subió al nivel [param level].

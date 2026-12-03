@@ -5,7 +5,8 @@ extends Node
 ## trozos). A veces también un extra, como un power-up, según la probabilidad de botín del jugador.
 ##
 ## Suelta como mucho max_drops_per_tick por tick y deja el resto para los siguientes: un golpe que
-## mataba a cien enemigos soltaba doscientos recogibles de golpe y daba un tirón.
+## mataba a cien enemigos soltaba doscientos recogibles de golpe y daba un tirón. En el Día de paga,
+## el oro de los enemigos no cae: entra directo (con el multiplicador de ese momento).
 
 ## Dónde caen los recogibles.
 @export var field: PickupField
@@ -35,6 +36,8 @@ extends Node
 ## [code]Rng[/code].
 var rng: RandomNumberGenerator
 
+## Hay Día de paga: el oro de los enemigos entra directo.
+var _banking_gold: bool = false
 var _queued: Array[QueuedDrop] = []
 var _tick: int = -1
 var _dropped_this_tick: int = 0
@@ -45,6 +48,7 @@ func _ready() -> void:
 		rng = Rng.stream(Rng.Stream.LOOT)
 	EventBus.enemy_died.connect(_on_enemy_died)
 	EventBus.breakable_broken.connect(_on_breakable_broken)
+	EventBus.payday_changed.connect(_on_payday_changed)
 	for pickup_data: PickupData in [xp_gem, gold_coin, bro_coin]:
 		if pickup_data and field:
 			field.prewarm(pickup_data, pickup_data.prewarm)
@@ -65,7 +69,10 @@ func queued_count() -> int:
 func _on_enemy_died(enemy: Enemy) -> void:
 	var at := enemy.global_position
 	_drop(xp_gem, at, enemy.xp_reward())
-	_drop(gold_coin, at, enemy.gold_reward())
+	if _banking_gold:
+		_bank(gold_coin, at, enemy.gold_reward())
+	else:
+		_drop(gold_coin, at, enemy.gold_reward())
 	for _coin: int in bro_coins_of(enemy):
 		var offset := Vector3(rng.randf_range(-1.0, 1.0), 0.0, rng.randf_range(-1.0, 1.0)) * bro_coin_spread
 		_drop(bro_coin, at + offset, 1.0)
@@ -121,6 +128,18 @@ func _ground_below(at: Vector3) -> Vector3:
 		return at
 	var ground: Vector3 = hit["position"]
 	return ground
+
+
+## Da ya lo que vale [param pickup_data], sin soltarlo, y avisa de dónde salió (para verlo volar).
+func _bank(pickup_data: PickupData, at: Vector3, amount: float) -> void:
+	if pickup_data == null or amount <= 0.0:
+		return
+	EventBus.pickup_collected.emit(pickup_data.reward, amount)
+	EventBus.gold_banked.emit(at, amount)
+
+
+func _on_payday_changed(multiplier: float, _seconds_left: float) -> void:
+	_banking_gold = multiplier > 0.0
 
 
 func _drop(pickup_data: PickupData, at: Vector3, amount: float) -> void:

@@ -7,6 +7,9 @@ extends Button
 ## Con spin, una carta de mejora gira por las rarezas y frena hasta caer en la suya; mientras gira
 ## no se puede elegir ni se ve lo que mejora. Avisa de cada paso y de dónde cae para el sonido.
 
+## Se paró en su rareza (para celebrarlo).
+signal revealed
+
 ## Ancho de la carta y su alto sin icono, descripción ni líneas de más (crece si no cabe).
 const CARD_WIDTH := 260.0
 const BASE_HEIGHT := 260.0
@@ -157,6 +160,7 @@ func _reveal() -> void:
 	_pop = create_tween()
 	_pop.tween_property(self, ^"scale", Vector2.ONE, REVEAL_POP_TIME)
 	EventBus.upgrade_revealed.emit(rarity)
+	revealed.emit()
 
 
 func _show_rarity(rarity: Rarity) -> void:

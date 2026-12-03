@@ -35,6 +35,16 @@ func _ready() -> void:
 		ring.visible = false
 
 
+## Lo tiñe de [param color]: sus aros y sus partículas (que, para eso, se pintan en blanco).
+func tint(color: Color) -> void:
+	for ring: GeometryInstance3D in rings:
+		ring.set_instance_shader_parameter(&"tint", color)
+	for node: Node in find_children("*", "GPUParticles3D", true, false):
+		var process := (node as GPUParticles3D).process_material as ParticleProcessMaterial
+		if process:
+			process.color = color
+
+
 ## Lo lanza otra vez desde el principio.
 func play() -> void:
 	for node: Node in find_children("*", "GPUParticles3D", true, false):

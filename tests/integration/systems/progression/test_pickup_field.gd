@@ -6,7 +6,8 @@ extends GutTest
 ## cuanto mayor es la dificultad) y, con la probabilidad de botín (por el multiplicador de élites y
 ## rompibles), un extra de su tabla. Muchas muertes a la vez sueltan su botín repartido en unos
 ## pocos ticks, y los recogibles preparados de antemano esperan ocultos. Élites, jefes y minibosses
-## sueltan sus bro-monedas plateadas, una a una, que vuelan solas como el oro.
+## sueltan sus bro-monedas plateadas, una a una, que vuelan solas como el oro. En el Día de paga, el
+## oro de los enemigos no cae: entra directo.
 
 const XP_GEM := preload("res://data/pickups/xp_gem.tres")
 const GOLD_COIN := preload("res://data/pickups/gold_coin.tres")
@@ -161,6 +162,26 @@ func test_dead_enemies_also_drop_their_gold() -> void:
 	assert_eq(coins.size(), 1)
 	assert_gt(enemy.gold_reward(), 0.0)
 	assert_eq((coins[0] as Pickup).amount, enemy.gold_reward())
+
+
+func test_during_payday_enemy_gold_goes_straight_in() -> void:
+	var dropper := LootDropper.new()
+	dropper.field = _field
+	dropper.gold_coin = GOLD_COIN
+	add_child_autofree(dropper)
+	var swarm := EnemySwarm.new()
+	add_child_autofree(swarm)
+	EventBus.payday_changed.emit(1.5, 30.0)
+	watch_signals(EventBus)
+	var enemy := swarm.spawn(SWARMER, Vector3(-5.0, 0.0, 0.0))
+	enemy.health.take_damage(DamageInfo.create(1000.0))
+	assert_eq(_field.active_count(), 0, "sin moneda en el suelo")
+	assert_signal_emitted_with_parameters(EventBus, "pickup_collected", [GOLD_COIN.reward, enemy.gold_reward()])
+	assert_signal_emitted(EventBus, "gold_banked", "y su moneda vuela por el HUD")
+	EventBus.payday_changed.emit(0.0, 0.0)
+	var after := swarm.spawn(SWARMER, Vector3(-8.0, 0.0, 0.0))
+	after.health.take_damage(DamageInfo.create(1000.0))
+	assert_eq(_field.active_count(), 1, "acabado, vuelve a caer")
 
 
 func test_elites_bosses_and_minibosses_drop_silver_bro_coins() -> void:

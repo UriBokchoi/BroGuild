@@ -36,6 +36,30 @@ static func appear(control: Control) -> Tween:
 	return tween
 
 
+## Entra como una carta repartida: tras [param delay] segundos, de pequeña y transparente a como es,
+## con un rebote.
+static func deal(control: Control, delay: float) -> Tween:
+	var tween := _restart(control)
+	control.scale = Vector2.ONE * DATA.deal_scale
+	control.modulate.a = 0.0
+	tween.tween_interval(delay)
+	tween.tween_property(control, ^"scale", Vector2.ONE, DATA.deal_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# La opacidad, en otro tween: si el ratón le cambia el tamaño antes de acabar, aparece igual.
+	var fade := control.create_tween()
+	fade.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	fade.tween_interval(delay)
+	fade.tween_property(control, ^"modulate:a", 1.0, DATA.deal_time)
+	return tween
+
+
+## Entra de golpe: desde [member UiMotionData.slam_scale] veces su tamaño hasta el normal (un título).
+static func slam(control: Control) -> Tween:
+	var tween := _restart(control)
+	control.scale = Vector2.ONE * DATA.slam_scale
+	tween.tween_property(control, ^"scale", Vector2.ONE, DATA.slam_time).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	return tween
+
+
 ## Lo muestra con [method appear] si estaba oculto (si ya se veía, no hace nada).
 static func reveal(control: Control) -> void:
 	if control.visible:

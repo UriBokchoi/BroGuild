@@ -31,6 +31,7 @@
 [ext_resource type="Script" path="res://ui/hud/devil_mode_meter.gd" id="97_devil_meter"]
 [ext_resource type="Script" path="res://ui/hud/power_up_aura.gd" id="98_aura"]
 [ext_resource type="Texture2D" path="res://assets/textures/fx/coin.svg" id="99_coin"]
+[ext_resource type="Script" path="res://ui/hud/hud_flights.gd" id="100_flights"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
@@ -545,6 +546,21 @@ script = ExtResource("21_crosshair")
 [node name="FloatingPrompt" parent="." instance=ExtResource("3_prompt")]
 unique_name_in_owner = true
 floating = true
+
+[node name="HudFlights" type="Control" parent="." node_paths=PackedStringArray("gold_target", "loadout", "passives")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("100_flights")
+gold_target = NodePath("../Margin/Top/InfoRow/Left/GoldCounter/CoinIcon")
+loadout = NodePath("../Margin/Top/LoadoutBar")
+passives = NodePath("../Margin/Top/PassiveBar")
+coin_texture = ExtResource("99_coin")
 
 [node name="UiElements" type="Node" parent="."]
 

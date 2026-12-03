@@ -9,7 +9,6 @@ extends Control
 ## ([signal EventBus.power_up_timer] de [member reward]).
 enum Source { PAYDAY, POWER_UP }
 
-const VIGNETTE_SHADER := preload("res://vfx/juice/damage_vignette/damage_vignette.gdshader")
 ## Cómo salen las partículas: lo que se abren (grados), lo que giran (grados/s), a cuántos píxeles
 ## fuera de la pantalla nacen y a qué parte de su vida empiezan a apagarse.
 const PARTICLE_SPREAD := 12.0
@@ -61,7 +60,7 @@ const SECOND_BEAT_STRENGTH := 0.7
 ## Dónde, en partes de la pantalla.
 @export var burst_at: Vector2 = Vector2(0.5, 0.14)
 
-var _vignette: ColorRect
+var _vignette: EdgeGlow
 var _particles: CPUParticles2D
 var _active: bool = false
 var _level: int = 0
@@ -83,14 +82,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_vignette = ColorRect.new()
-	_vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var vignette_material := ShaderMaterial.new()
-	vignette_material.shader = VIGNETTE_SHADER
-	vignette_material.set_shader_parameter(&"color", vignette_color)
-	vignette_material.set_shader_parameter(&"strength", 0.0)
-	_vignette.material = vignette_material
+	_vignette = EdgeGlow.new()
+	_vignette.set_glow(vignette_color, 0.0)
 	add_child(_vignette)
 	_particles = _make_particles()
 	add_child(_particles)
@@ -104,7 +97,7 @@ func _process(delta: float) -> void:
 	_presence = move_toward(_presence, target, delta / fade_time)
 	_punch = move_toward(_punch, 0.0, delta / punch_time)
 	var strength := (vignette_strength + strength_per_level * _level + vignette_pulse * _beat()) * _presence
-	(_vignette.material as ShaderMaterial).set_shader_parameter(&"strength", clampf(strength + punch_strength * _punch, 0.0, 1.0))
+	_vignette.set_strength(strength + punch_strength * _punch)
 	if not _active and _presence <= 0.0:
 		visible = false
 		set_process(false)
@@ -122,7 +115,7 @@ func get_level() -> int:
 
 ## Cuánto se ve el borde ahora (0–1).
 func get_strength() -> float:
-	return (_vignette.material as ShaderMaterial).get_shader_parameter(&"strength")
+	return _vignette.get_strength()
 
 
 ## Latido de 0 a 1 (doble, con [member heartbeat]).

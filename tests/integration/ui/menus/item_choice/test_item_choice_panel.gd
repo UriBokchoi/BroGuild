@@ -49,10 +49,16 @@ func test_shows_the_offer_and_gives_the_chosen_one() -> void:
 	var cards := _panel.get_cards()
 	assert_eq(cards.size(), 3)
 	assert_same(cards[2].item, EXCALIBRO)
+	watch_signals(EventBus)
 	cards[2].pressed.emit()
 	assert_false(_panel.is_open())
 	assert_false(get_tree().paused)
 	assert_eq(_inventory.get_items(), [EXCALIBRO] as Array[PassiveItemData])
+	var taken: Array = get_signal_parameters(EventBus, "upgrade_taken")
+	var item: Resource = taken[0]
+	var color: Color = taken[2]
+	assert_eq(item, EXCALIBRO, "vuela a la barra de objetos")
+	assert_eq(color, EXCALIBRO.rarity.color, "del color de su rareza")
 
 
 func test_reroll_costs_gold_more_each_time_and_brings_other_items() -> void:
