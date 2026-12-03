@@ -48,6 +48,7 @@ func equip(data: CharacterData) -> void:
 ## Quita la habilidad.
 func unequip() -> void:
 	if ability:
+		ability.deactivate()
 		remove_child(ability)
 		ability.queue_free()
 		ability = null

@@ -298,7 +298,7 @@ De fácil a difícil. El análisis de Megabonk (sensación y números), cuando l
 - [x] Mando (3): cambiar los botones del mando en Opciones, como las teclas
 - [x] Mando (4): vibración (con su opción)
 - [x] Habilidades (1): la base (Q / LB, 3 min de recarga, lista al empezar, icono abajo a la derecha, bro-mejora de recarga a 2:30, en la selección de personaje), Luz sagrada (Paladín) y Nova arcana (Mago)
-- [ ] Habilidades (2): Escudazo (Guerrero) y Porrazo (Bárbaro)
+- [x] Habilidades (2): Escudazo (Guerrero) y Porrazo (Bárbaro)
 - [ ] Habilidades (3): Lluvia de dagas (Pícaro) y Maldición (Brujo)
 
 ## Backlog (sin orden)

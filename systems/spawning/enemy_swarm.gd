@@ -5,7 +5,8 @@ extends Node3D
 ##
 ## Para que aguante cientos, cada enemigo recalcula su rumbo una vez cada steering_slices ticks (los
 ## jefes, en todos) y los vecinos se buscan con un SpatialHash en vez de comparar todos con todos.
-## También puede parar el tiempo (freeze_for): todos quietos, disparos incluidos.
+## También puede parar el tiempo (freeze_for): todos quietos, disparos incluidos; y aturdir a uno
+## (stun, también por EventBus.enemy_stun_requested): quieto un rato, salvo los jefes.
 
 signal enemy_spawned(enemy: Enemy)
 signal enemy_despawned(enemy: Enemy)
@@ -39,6 +40,8 @@ var _slots: PackedInt32Array = PackedInt32Array()
 var _tick: int = 0
 ## Segundos que le quedan al tiempo parado (0 = corre).
 var _frozen_left: float = 0.0
+## Enemigos aturdidos y los segundos que les quedan.
+var _stunned: Dictionary[Enemy, float] = {}
 
 
 func _ready() -> void:
@@ -47,6 +50,7 @@ func _ready() -> void:
 	projectiles.name = "Projectiles"
 	projectiles.limit = projectile_limit
 	add_child(projectiles)
+	EventBus.enemy_stun_requested.connect(stun)
 
 
 func _physics_process(delta: float) -> void:
@@ -55,6 +59,7 @@ func _physics_process(delta: float) -> void:
 		_frozen_left -= delta
 		if _frozen_left <= 0.0:
 			_set_frozen(false)
+	_tick_stuns(delta)
 	_index_enemies()
 	var has_target := target != null
 	var goal := target.global_position if has_target else Vector3.ZERO
@@ -142,6 +147,32 @@ func is_frozen() -> bool:
 	return _frozen_left > 0.0
 
 
+## Aturde a [param enemy] [param seconds] (o lo alarga): quieto y sin dañar, como con el tiempo
+## parado. Al acabar vuelve, salvo que el tiempo siga parado. A los jefes y a los muertos, nada.
+func stun(enemy: Enemy, seconds: float) -> void:
+	if not is_instance_valid(enemy) or not enemy.is_alive() or enemy.is_boss():
+		return
+	var left: float = _stunned.get(enemy, 0.0)
+	_stunned[enemy] = maxf(left, seconds)
+	enemy.set_frozen(true)
+
+
+func is_stunned(enemy: Enemy) -> bool:
+	return _stunned.has(enemy)
+
+
+## Descuenta los aturdidos; los que acaban (o mueren) vuelven a moverse si el tiempo corre.
+func _tick_stuns(delta: float) -> void:
+	for enemy: Enemy in _stunned.keys():
+		var left: float = _stunned[enemy] - delta
+		if left > 0.0 and enemy.is_alive():
+			_stunned[enemy] = left
+			continue
+		_stunned.erase(enemy)
+		if enemy.is_alive() and not is_frozen():
+			enemy.set_frozen(false)
+
+
 ## Enemigos en juego ahora mismo (vivos o terminando de morir).
 func active_count() -> int:
 	return _active.size()
@@ -153,7 +184,8 @@ func get_active() -> Array[Enemy]:
 
 func _set_frozen(frozen: bool) -> void:
 	for enemy: Enemy in _active:
-		if enemy.is_alive():
+		# Al volver el tiempo, los aturdidos siguen quietos hasta que se les pase.
+		if enemy.is_alive() and (frozen or not _stunned.has(enemy)):
 			enemy.set_frozen(frozen)
 	projectiles.process_mode = Node.PROCESS_MODE_DISABLED if frozen else Node.PROCESS_MODE_INHERIT
 	EventBus.time_stop_changed.emit(frozen)
@@ -179,5 +211,6 @@ func _retire(enemy: Enemy) -> void:
 
 func _on_despawned(enemy: Enemy) -> void:
 	_active.erase(enemy)
+	_stunned.erase(enemy)
 	_pools[enemy.data.id].release(enemy)
 	enemy_despawned.emit(enemy)

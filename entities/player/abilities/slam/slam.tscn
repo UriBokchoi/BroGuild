@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player/abilities/slam/slam_ability.gd" id="1_ability"]
+[ext_resource type="Script" path="res://entities/player/abilities/slam/leap_slam_state.gd" id="2_leap"]
+[ext_resource type="PackedScene" path="res://entities/enemies/boss/shockwave/shockwave.tscn" id="3_wave"]
+[ext_resource type="Shader" path="res://vfx/shaders/ground_ring.gdshader" id="4_ring"]
+[ext_resource type="Script" path="res://vfx/juice/power_up_fx/fx_burst.gd" id="5_burst"]
+[ext_resource type="QuadMesh" path="res://vfx/particles/soft_dot_quad.tres" id="6_dot"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slam"]
+render_priority = 0
+shader = ExtResource("4_ring")
+shader_parameter/color = Color(1, 0.35, 0.15, 1)
+shader_parameter/intensity = 2.0
+shader_parameter/pulse_rate = 0.0
+
+[sub_resource type="Gradient" id="Gradient_rocks"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 0.7, 0.4, 1, 0.55, 0.4, 0.3, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rocks"]
+gradient = SubResource("Gradient_rocks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rocks"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 1.5
+emission_ring_inner_radius = 0.5
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 6.0
+initial_velocity_max = 11.0
+gravity = Vector3(0, -20, 0)
+scale_min = 0.2
+scale_max = 0.4
+color_ramp = SubResource("GradientTexture1D_rocks")
+
+[node name="Slam" type="Node3D" node_paths=PackedStringArray("movement_state", "wave")]
+script = ExtResource("1_ability")
+id = &"slam"
+movement_state = NodePath("Leap")
+wave = NodePath("Wave")
+stun_time = 2.0
+trauma = 0.6
+
+[node name="Leap" type="Node" parent="."]
+script = ExtResource("2_leap")
+committed = true
+leap_speed = 11.0
+slam_speed = 34.0
+max_time = 2.5
+keep_horizontal = 0.3
+
+[node name="Wave" parent="." instance=ExtResource("3_wave")]
+radius = 8.0
+duration = 0.3
+band = 2.5
+reach_height = 2.5
+knockback = 8.0
+hit_mask = 16
+max_results = 512
+health_fraction = 0.25
+boss_health_fraction = 0.025
+
+[node name="Ring" parent="Wave" index="0"]
+material_override = SubResource("ShaderMaterial_slam")
+
+[node name="Burst" type="Node3D" parent="."]
+script = ExtResource("5_burst")
+
+[node name="Rocks" type="GPUParticles3D" parent="Burst"]
+cast_shadow = 0
+emitting = false
+amount = 36
+lifetime = 0.8
+one_shot = true
+explosiveness = 1
+fixed_fps = 0
+interpolate = false
+visibility_aabb = AABB(-6, -2, -6, 12, 8, 12)
+process_material = SubResource("ParticleProcessMaterial_rocks")
+draw_pass_1 = ExtResource("6_dot")
+
+[connection signal="slammed" from="." to="Burst" method="play" unbinds=1]

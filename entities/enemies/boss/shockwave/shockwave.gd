@@ -6,6 +6,8 @@ extends Node3D
 
 ## Salió desde [param center].
 signal started(center: Vector3)
+## Alcanzó a [param hurtbox] (una vez por onda).
+signal hit(hurtbox: HurtboxComponent)
 
 ## Radio final (sin agrandar: ver [method start]).
 @export_range(0.5, 100.0, 0.5, "suffix:m") var radius: float = 12.0
@@ -119,6 +121,7 @@ func _hit_edge(edge: float) -> void:
 		_hit[hurtbox.get_instance_id()] = true
 		var push := DamageCalc.push(global_position, at, knockback)
 		hurtbox.receive(DamageCalc.attack(_damage_for(hurtbox), _offense, rng, self, push))
+		hit.emit(hurtbox)
 
 
 ## El daño para [param hurtbox]: el de [method start] o, con [member health_fraction], esa parte de

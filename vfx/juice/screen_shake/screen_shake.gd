@@ -2,7 +2,8 @@ class_name ScreenShake
 extends Node
 ## Temblor de cámara por «trauma»: cada golpe suma más cuanto más vida quita (con un mínimo, para que
 ## hasta un roce se note) y baja solo. El temblor crece con el trauma al cuadrado: un roce apenas
-## mueve la cámara y un golpe fuerte la sacude. También tiembla con los golpes fuertes del jugador.
+## mueve la cámara y un golpe fuerte la sacude. También tiembla con los golpes fuertes del jugador
+## (sus ondas y, por EventBus.player_blast, sus habilidades).
 
 ## Cámara que tiembla.
 @export var camera: Camera3D
@@ -35,6 +36,7 @@ func _ready() -> void:
 		health.damaged.connect(_on_damaged)
 	for blast: SynergyWave in blasts:
 		blast.released.connect(func(_at: Vector3, trauma: float) -> void: add_trauma(trauma))
+	EventBus.player_blast.connect(add_trauma)
 	set_process(false)
 
 

@@ -39,6 +39,7 @@ color_ramp = SubResource("GradientTexture1D_sparks")
 script = ExtResource("1_ability")
 id = &"nova"
 wave = NodePath("Wave")
+trauma = 0.4
 
 [node name="Wave" parent="." instance=ExtResource("2_wave")]
 radius = 10.0

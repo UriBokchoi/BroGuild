@@ -1,6 +1,6 @@
 extends GutTest
 ## StateMachine: transiciones y reglas de las acciones (primera pulsación, prioridad,
-## compromiso, cancelación y buffer).
+## compromiso, cancelación y buffer), y estados que se añaden y se quitan con la máquina en marcha.
 
 const FakeState := preload("res://tests/unit/core/state_machine/fake_state.gd")
 const TICK := 1.0 / 60.0
@@ -205,3 +205,20 @@ func _committed_state(action: StringName, remaining: float) -> FakeState:
 	state.committed = true
 	state.remaining = remaining
 	return state
+
+
+func test_states_can_be_added_and_removed_once_running() -> void:
+	_machine.start(null)
+	var charge := FakeState.new()
+	charge.trigger_action = &"charge"
+	_machine.add_state(charge)
+	assert_same(charge.machine, _machine, "registrado")
+	_machine.request(&"charge")
+	_machine.physics_update(TICK)
+	assert_same(_machine.current, charge, "responde a su acción")
+	_machine.remove_state(charge)
+	assert_same(_machine.current, _idle, "si era el activo, vuelve al inicial")
+	_machine.request(&"charge")
+	_machine.physics_update(TICK)
+	assert_same(_machine.current, _idle, "quitado, ya no responde")
+	charge.free()

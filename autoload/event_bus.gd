@@ -78,6 +78,11 @@ signal upgrade_taken(item: Resource, icon: Texture2D, color: Color, from: Vector
 signal ability_changed(icon: Texture2D, charge: float)
 ## El jugador lanzó su habilidad ([param ability_id]).
 signal ability_used(ability_id: StringName)
+## Un golpe fuerte del jugador que hace temblar la cámara [param trauma] (el porrazo, la nova).
+signal player_blast(trauma: float)
+## Algo pide aturdir a [param enemy] [param seconds] (el porrazo del Bárbaro): lo atiende el
+## [EnemySwarm].
+signal enemy_stun_requested(enemy: Enemy, seconds: float)
 ## La habilidad del jugador ya está lista otra vez (no al empezar).
 signal ability_ready
 ## Cambió la experiencia del jugador ([param current] de [param needed]) o su nivel.

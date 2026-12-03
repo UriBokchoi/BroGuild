@@ -589,6 +589,10 @@ ABILITY_HOLY_LIGHT_NAME,Luz sagrada,Holy Light
 ABILITY_HOLY_LIGHT_DESCRIPTION,"Se cura del todo y no recibe daño durante 5 s.","Fully heals and takes no damage for 5 s."
 ABILITY_NOVA_NAME,Nova arcana,Arcane Nova
 ABILITY_NOVA_DESCRIPTION,"Un anillo de energía quita un 30 % de la vida a todo lo cercano y lo empuja lejos (a los jefes, un 3 %).","An energy ring takes 30% of the health of everything nearby and knocks it away (bosses: 3%)."
+ABILITY_SHIELD_BASH_NAME,Escudazo,Shield Bash
+ABILITY_SHIELD_BASH_DESCRIPTION,"Carga hacia delante con el escudo sin recibir daño: quita un 20 % de la vida a lo que arrolla (a los jefes, un 2 %) y lo aparta.","Charges forward behind the shield, taking no damage: takes 20% of the health of whatever it runs over (bosses: 2%) and knocks it aside."
+ABILITY_SLAM_NAME,Porrazo,Slam
+ABILITY_SLAM_DESCRIPTION,"Salta y cae de golpe: quita un 25 % de la vida a lo que alcanza (a los jefes, un 2,5 %) y lo deja aturdido 2 s.","Leaps and crashes down: takes 25% of the health of everything it reaches (bosses: 2.5%) and stuns it for 2 s."
 PASSIVE_FURY_NAME,Furia,Fury
 PASSIVE_FURY_DESCRIPTION,"La primera vez que fueras a morir, te quedas a 1 de vida y no puedes morir durante 10 s: te pones rojo de rabia y tus stats suben un 30 %.","The first time you would die, you stay at 1 health and can't die for 10 s: you go red with rage and your stats rise 30%."
 PASSIVE_HEX_NAME,Maleficio,Hex
