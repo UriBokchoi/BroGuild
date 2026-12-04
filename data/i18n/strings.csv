@@ -5,26 +5,33 @@ LANGUAGE_NAME,Español,English
 MENU_PLAY,Jugar,Play
 MENU_OPTIONS,Opciones,Options
 MENU_ARCHIVE,Archivo,Archive
-MENU_UPGRADES,Mejoras,Upgrades
+MENU_UPGRADES,Bro-mejoras,Bro upgrades
 MENU_QUESTS,Misiones,Quests
+MENU_QUESTS_NEW,Misiones (¡%d nuevas!),Quests (%d new!)
+MENU_QUESTS_NEW_ONE,Misiones (¡1 nueva!),Quests (1 new!)
 QUESTS_TITLE,Misiones,Quests
 QUESTS_DONE,Hecha,Done
 QUESTS_PENDING,Pendiente,Pending
 QUESTS_AND,y,and
+QUESTS_SECRET,???,???
+QUESTS_NEW,¡Nuevo! · %s,New! · %s
+QUESTS_UNLOCKED_NOTICE,¡Desbloqueado: %s!,Unlocked: %s!
 QUESTS_TAB_PENDING,Pendientes (%d),Pending (%d)
 QUESTS_TAB_DONE,Completadas (%d),Completed (%d)
 QUESTS_DONE_AT,Completada el %s,Completed on %s
 QUESTS_EMPTY_PENDING,¡Lo has completado todo!,You've completed everything!
 QUESTS_EMPTY_DONE,Aún no has completado ninguna. Se cumplen solas al acabar una partida.,You haven't completed any yet. They complete on their own when a run ends.
-QUEST_HAMMER_DESC,Sube la espada a nivel 10 y gana una partida.,Get the sword to level 10 and win a run.
-QUEST_AXE_DESC,Llega a nivel 30 con el Guerrero.,Reach level 30 as the Warrior.
-QUEST_WARLOCK_DESC,Llega a nivel 30 con el Mago.,Reach level 30 as the Mage.
-QUEST_PALADIN_DESC,Sube el martillo a nivel 10 y gana una partida.,Get the hammer to level 10 and win a run.
-QUEST_BARBARIAN_DESC,Sube el hacha a nivel 10 y gana una partida.,Get the axe to level 10 and win a run.
-QUEST_BLOODLUST_DESC,Llega a nivel 50 con el Bárbaro.,Reach level 50 as the Barbarian.
-QUEST_KEEN_EYE_DESC,Derrota a 2500 enemigos en una sola partida.,Defeat 2500 enemies in a single run.
-CHARACTER_LOCKED,Bloqueado: %s,Locked: %s
-UPGRADES_TITLE,Mejoras,Upgrades
+QUEST_HAMMER_DESC,Sube tu {item} a nivel {item_level} y gana una partida.,Get your {item} to level {item_level} and win a run.
+QUEST_AXE_DESC,Llega a nivel {level} jugando con {character}.,Reach level {level} playing as {character}.
+QUEST_WARLOCK_DESC,Llega a nivel {level} jugando con {character}.,Reach level {level} playing as {character}.
+QUEST_PALADIN_DESC,Sube tu {item} a nivel {item_level} y gana una partida.,Get your {item} to level {item_level} and win a run.
+QUEST_BARBARIAN_DESC,Sube tu {item} a nivel {item_level} y gana una partida.,Get your {item} to level {item_level} and win a run.
+QUEST_BLOODLUST_DESC,Llega a nivel {level} jugando con {character}.,Reach level {level} playing as {character}.
+QUEST_KEEN_EYE_DESC,Derrota a {kills} enemigos en una sola partida.,Defeat {kills} enemies in a single run.
+QUEST_EVIL_EYE_DESC,Derrota a {kills} enemigos en una sola partida con {character}.,Defeat {kills} enemies in a single run as {character}.
+CHARACTER_LOCKED,???,???
+CHARACTER_UNLOCK_HINT,Para desbloquearlo: %s,To unlock it: %s
+UPGRADES_TITLE,Bro-mejoras,Bro upgrades
 UPGRADES_LEVEL,Nivel %d/%d,Level %d/%d
 UPGRADES_BUY,Comprar (%d),Buy (%d)
 UPGRADES_MAXED,Al máximo,Maxed
@@ -35,6 +42,7 @@ UPGRADES_REFUNDED,Te devuelven %d bro-monedas,%d bro coins refunded
 UPGRADE_VALUE_PERCENT,+%s %%,+%s%%
 UPGRADE_VALUE_FLAT,+%s,+%s
 UPGRADE_VALUE_LEVELS,+%s niveles,+%s levels
+UPGRADE_VALUE_SECONDS,%s s,%s s
 UPGRADE_SPEED_NAME,Velocidad,Speed
 UPGRADE_GREED_NAME,Oro y bro-monedas,Gold and bro coins
 UPGRADE_WEAPON_LEVEL_NAME,Nivel máximo de las armas,Weapon max level
@@ -52,19 +60,16 @@ UPGRADE_WEAPON_SLOTS_DESC,Empiezas con más ranuras de armas abiertas.,You start
 UPGRADE_RUNE_SLOTS_DESC,Empiezas con más ranuras de runas abiertas.,You start with more rune slots open.
 UPGRADE_WEAPON_LEVEL_DESC,Tus armas suben más niveles.,Your weapons go up more levels.
 UPGRADE_RUNE_LEVEL_DESC,Tus runas suben más niveles.,Your runes go up more levels.
-MENU_ACHIEVEMENTS,Logros (WIP),Achievements (WIP)
+
 MENU_QUIT,Abandonar,Quit game
 LEVEL_BROSQUE_NAME,El Brosque,The Brorest
-LEVEL_BROSQUE_GOAL,Objetivo: vence al Ent-renador.,Goal: defeat the Ent Trainer.
-TIER_SHORT,Tier %d,Tier %d
-TIER_LOCKED,Supera el tier %d para abrirlo,Clear tier %d to unlock it
-TIER_STRENGTH,Enemigos un %d %% más fuertes (vida y daño; también sueltan más).,Enemies %d%% stronger (health and damage; they also drop more).
+TIER_SHORT,Nivel %d,Level %d
+TIER_LOCKED,Supera el nivel %d para abrirlo,Clear level %d to unlock it
+TIER_STRENGTH,Tier %d: enemigos un %d %% más fuertes.,Tier %d: enemies %d%% stronger.
+STAGE_LABEL,Nivel %d · %s,Level %d · %s
 BROSQUE_TIER_1,Tier 1 · Verano,Tier 1 · Summer
 BROSQUE_TIER_2,Tier 2 · Otoño,Tier 2 · Autumn
 BROSQUE_TIER_3,Tier 3 · Invierno,Tier 3 · Winter
-BROSQUE_TIER_1_GOAL,"Objetivo: vence al Ent-renador y cruza su portal. Supéralo para abrir el tier 2.","Goal: defeat the Ent Trainer and go through his portal. Clear it to unlock tier 2."
-BROSQUE_TIER_2_GOAL,"Objetivo: pasa el tier 1 y vence al Ent-renador en el Brosque de otoño, más grande y más duro. Supéralo para abrir el tier 3.","Goal: get through tier 1 and defeat the Ent Trainer in the autumn Brorest, bigger and tougher. Clear it to unlock tier 3."
-BROSQUE_TIER_3_GOAL,"Objetivo: pasa los tiers 1 y 2, vence al Ent-renador en el invierno y, tras su portal, a Mr. Brolympia, el jefe final.","Goal: get through tiers 1 and 2, defeat the Ent Trainer in winter and, past his portal, Mr. Brolympia, the final boss."
 LEVEL_BROSQUE_LORE,"Un bosque viejísimo convertido en gimnasio al aire libre: pesas de piedra entre los robles, bancos de tronco y una taberna para recuperar fuerzas. Lo lleva el Ent-renador, un árbol centenario que nunca se salta el día de pierna y entrena a sus Bro-tes a golpe de silbato. Junta tres tarjetas de socio y llámalo… si te ves con fuerzas.","An ancient forest turned into an open-air gym: stone weights among the oaks, log benches and a tavern to get your strength back. It is run by the Ent Trainer, a centuries-old tree who never skips leg day and drills his Bro-saplings with a whistle. Collect three membership cards and call him out… if you feel strong enough."
 LEVEL_WIZARD_TOWER_NAME,La Torre del Mago,The Wizard's Tower
 LEVEL_DUNGEON_NAME,La Mazmorra,The Dungeon
@@ -76,6 +81,14 @@ SELECT_BACK,Volver,Back
 SELECT_STATS,Sus diferencias,What sets them apart
 SELECT_WEAPON,Arma principal,Main weapon
 SELECT_PASSIVE,Habilidad pasiva,Passive ability
+SELECT_ABILITY,Habilidad (%s),Ability (%s)
+SELECT_CHARACTER_RECORD,"Récord: %d enemigos (%s)","Best: %d enemies (%s)"
+SELECT_LEVEL_RECORD,"Récord: %d enemigos (con %s)","Best: %d enemies (as %s)"
+SELECT_RANDOM_NAME,Al azar,Random
+SELECT_RANDOM_DESCRIPTION,Un bro al azar de los que tienes desbloqueados.,A random bro from the ones you have unlocked.
+SELECT_PLAYING_AS,Juegas con,Playing as
+LEVEL_CARD_SOON,Próximamente,Coming soon
+LEVEL_CARD_TIERS,%d niveles,%d levels
 BROSQUE_INTRO_WELCOME,Bienvenido al Brosque,Welcome to the Brorest
 BROSQUE_INTRO_NO_PAIN,"No pain, no gain","No pain, no gain"
 BROSQUE_INTRO_LEG_DAY,Hoy toca pierna,It's leg day
@@ -105,11 +118,14 @@ RESULTS_TIME,Tiempo,Time
 RESULTS_BRO_COINS,Bro-monedas,Bro coins
 RESULTS_BRO_COINS_VALUE,+%d,+%d
 RESULTS_UNLOCKED,¡Desbloqueado!,Unlocked!
+RESULTS_UNLOCK_TITLE,¡DESBLOQUEADO!,UNLOCKED!
+RESULTS_UNLOCK_OK,¡Vamos!,Let's go!
 COMPASS_N,N,N
 COMPASS_E,E,E
 COMPASS_S,S,S
 COMPASS_W,O,W
 STAT_BRO_COIN_GAIN,Bro-monedas ganadas,Bro coins gained
+STAT_ABILITY_COOLDOWN,Recarga de la habilidad,Ability cooldown
 STAT_SKIPS,Saltos al subir de nivel,Level-up skips
 STAT_BANS,Vetos al subir de nivel,Level-up bans
 STAT_WEAPON_LEVEL_BONUS,Niveles de más en las armas,Extra weapon levels
@@ -118,6 +134,8 @@ LEVEL_UP_BAN,Vetar (%d),Ban (%d)
 LEVEL_UP_BAN_PICK,Elige la carta que vetas: no volverá a salir en esta partida.,Pick the card to ban: it won't show up again this run.
 UPGRADE_SKIPS_BANS_NAME,Saltar y vetar,Skip and ban
 UPGRADE_SKIPS_BANS_DESC,"Al subir de nivel, saltarte una elección (verde) o vetar una carta para el resto de la partida (rojo). Veces por partida.","On level up, skip a choice (green) or ban a card for the rest of the run (red). Uses per run."
+UPGRADE_ABILITY_COOLDOWN_NAME,Recarga de habilidad,Ability cooldown
+UPGRADE_ABILITY_COOLDOWN_DESC,"La habilidad de tu personaje se recarga antes: 2:30 en vez de 3:00.","Your character's ability recharges sooner: 2:30 instead of 3:00."
 STAT_RUNE_LEVEL_BONUS,Niveles de más en las runas,Extra rune levels
 RESULTS_LEVEL,Nivel,Level
 RESULTS_KILLS,Enemigos derrotados,Enemies defeated
@@ -139,6 +157,7 @@ INTERACT_CHEST,"Abrir el cofre (%d de oro)","Open the chest (%d gold)"
 INTERACT_BOSS_KEY,Coger la tarjeta de socio,Grab the membership card
 BOSS_PORTAL_LOCKED,Faltan tarjetas de socio (%d de %d),Membership cards missing (%d of %d)
 BOSS_PORTAL_READY,Abrir el portal del Ent-renador,Open the Ent Trainer's portal
+BOSS_PORTAL_CROSS,Cruzar el portal,Go through the portal
 HUD_BOSS_KEYS,%d/%d,%d/%d
 CHEST_NOT_ENOUGH_GOLD,Te falta oro: cuesta %d,Not enough gold: it costs %d
 SLOT_WIN_GOLD,¡+%d de oro!,+%d gold!
@@ -164,10 +183,135 @@ OPTIONS_RESOLUTION_VALUE,%d × %d,%d × %d
 OPTIONS_VSYNC,VSync,VSync
 OPTIONS_FPS_LIMIT,Límite de FPS,FPS limit
 OPTIONS_FPS_UNLIMITED,Sin límite,Unlimited
+OPTIONS_RETRO_STYLE,Estilo retro,Retro style
+RETRO_STYLE_OFF,Desactivado,Off
+RETRO_STYLE_SOFT,Suave,Soft
+RETRO_STYLE_PS1,PS1,PS1
+RETRO_STYLE_STRONG,Fuerte,Strong
 OPTIONS_SCREEN_SHAKE,Temblor de pantalla,Screen shake
 OPTIONS_GROUP_CONTROLS,Controles,Controls
 OPTIONS_MOUSE_SENSITIVITY,Sensibilidad del ratón,Mouse sensitivity
+OPTIONS_STICK_SENSITIVITY,Sensibilidad del mando,Controller sensitivity
+OPTIONS_VIBRATION,Vibración del mando,Controller vibration
 OPTIONS_INVERT_Y,Invertir eje vertical,Invert vertical axis
+OPTIONS_GROUP_INTERFACE,Interfaz,Interface
+OPTIONS_PROMPT_ABOVE,Aviso de interactuar encima de la cosa,Interact prompt above the object
+OPTIONS_UI_PROFILE,Perfil,Profile
+OPTIONS_UI_PROFILE_DEFAULT,De serie,Default
+OPTIONS_UI_PROFILE_NAME,Perfil %d,Profile %d
+OPTIONS_UI_NEW,Nuevo,New
+OPTIONS_UI_DELETE,Borrar,Delete
+OPTIONS_UI_RESET,De serie,Reset
+OPTIONS_UI_SCREEN_MENU,Menú principal,Main menu
+OPTIONS_UI_SCREEN_GAME,Partida,In game
+OPTIONS_UI_SCREEN_PAUSE,Pausa,Pause
+OPTIONS_UI_SHOWN,Se ve,Shown
+OPTIONS_UI_SIZE,Tamaño,Size
+OPTIONS_UI_OPACITY,Opacidad,Opacity
+UI_ELEMENT_MENU_LIST,Botones,Buttons
+UI_ELEMENT_MENU_RECORDS,Récords,Records
+UI_ELEMENT_HUD_CURRENCY,Oro y bro-monedas,Gold and bro coins
+UI_ELEMENT_HUD_CLOCK,Reloj,Clock
+UI_ELEMENT_HUD_COUNTERS,Enemigos y dificultad,Kills and difficulty
+UI_ELEMENT_HUD_STAGE,Nivel y tier,Level and tier
+UI_ELEMENT_HUD_KEYS,Tarjetas de socio,Membership cards
+UI_ELEMENT_HUD_LOADOUT,Armas y runas,Weapons and runes
+UI_ELEMENT_HUD_ITEMS,Objetos,Items
+UI_ELEMENT_HUD_BOSS,Jefes y avisos,Bosses and announcements
+UI_ELEMENT_HUD_VITALS,Vida y stamina,Health and stamina
+UI_ELEMENT_HUD_XP,Experiencia,Experience
+UI_ELEMENT_HUD_COMPASS,Brújula,Compass
+UI_ELEMENT_HUD_ABILITY,Habilidad,Ability
+UI_ELEMENT_HUD_CROSSHAIR,Mira,Crosshair
+UI_ELEMENT_PAUSE_MENU,Botones,Buttons
+UI_ELEMENT_PAUSE_STATS,Estadísticas,Stats
+OPTIONS_PRESS_KEY,Pulsa una tecla…,Press a key…
+OPTIONS_PRESS_BUTTON,Pulsa un botón…,Press a button…
+OPTIONS_NO_BUTTON,—,—
+OPTIONS_KEYBOARD,Teclado,Keyboard
+OPTIONS_PAD,Mando,Controller
+OPTIONS_RESET_KEYS,Controles de serie,Default controls
+ACTION_MOVE_FORWARD,Avanzar,Move forward
+ACTION_MOVE_BACK,Retroceder,Move back
+ACTION_MOVE_LEFT,Izquierda,Move left
+ACTION_MOVE_RIGHT,Derecha,Move right
+ACTION_JUMP,Saltar,Jump
+ACTION_DASH,Dash,Dash
+ACTION_SLIDE,Slide (en el aire: caer rápido),Slide (in the air: fast fall)
+ACTION_INTERACT,Interactuar,Interact
+ACTION_SHOW_STATS,Ver tus estadísticas (mantener),Show your stats (hold)
+ACTION_AIM,Apuntar (mantener),Aim (hold)
+ACTION_LOCK_TARGET,Fijar al jefe,Lock on the boss
+ACTION_ABILITY,Habilidad,Ability
+ACTION_RETRY,Reintentar (en los resultados),Retry (on the results)
+KEY_SPACE,Espacio,Space
+KEY_SHIFT,Mayús,Shift
+KEY_CTRL,Ctrl,Ctrl
+KEY_ALT,Alt,Alt
+KEY_TAB,Tab,Tab
+KEY_ESCAPE,Esc,Esc
+KEY_ENTER,Intro,Enter
+KEY_BACKSPACE,Retroceso,Backspace
+KEY_CAPSLOCK,Bloq Mayús,Caps Lock
+KEY_DELETE,Supr,Delete
+KEY_INSERT,Insert,Insert
+KEY_HOME,Inicio,Home
+KEY_END,Fin,End
+KEY_PAGEUP,Re Pág,Page Up
+KEY_PAGEDOWN,Av Pág,Page Down
+KEY_UP,Flecha arriba,Up arrow
+KEY_DOWN,Flecha abajo,Down arrow
+KEY_LEFT,Flecha izquierda,Left arrow
+KEY_RIGHT,Flecha derecha,Right arrow
+KEY_MOUSE_1,Clic izquierdo,Left click
+KEY_MOUSE_2,Clic derecho,Right click
+KEY_MOUSE_3,Clic central,Middle click
+KEY_MOUSE_8,Botón lateral atrás,Mouse back
+KEY_MOUSE_9,Botón lateral adelante,Mouse forward
+KEY_MOUSE_OTHER,Ratón %d,Mouse %d
+PAD_BUTTON_0,A,A
+PAD_BUTTON_1,B,B
+PAD_BUTTON_2,X,X
+PAD_BUTTON_3,Y,Y
+PAD_BUTTON_4,Vista,View
+PAD_BUTTON_5,Guía,Guide
+PAD_BUTTON_6,Menú,Menu
+PAD_BUTTON_7,LS,LS
+PAD_BUTTON_8,RS,RS
+PAD_BUTTON_9,LB,LB
+PAD_BUTTON_10,RB,RB
+PAD_BUTTON_11,Cruceta arriba,D-pad up
+PAD_BUTTON_12,Cruceta abajo,D-pad down
+PAD_BUTTON_13,Cruceta izquierda,D-pad left
+PAD_BUTTON_14,Cruceta derecha,D-pad right
+PAD_BUTTON_15,Compartir,Share
+PAD_BUTTON_20,Panel táctil,Touchpad
+PAD_BUTTON_OTHER,Botón %d,Button %d
+PAD_AXIS_0_NEG,Stick izq. a la izquierda,Left stick left
+PAD_AXIS_0_POS,Stick izq. a la derecha,Left stick right
+PAD_AXIS_1_NEG,Stick izq. arriba,Left stick up
+PAD_AXIS_1_POS,Stick izq. abajo,Left stick down
+PAD_AXIS_2_NEG,Stick der. a la izquierda,Right stick left
+PAD_AXIS_2_POS,Stick der. a la derecha,Right stick right
+PAD_AXIS_3_NEG,Stick der. arriba,Right stick up
+PAD_AXIS_3_POS,Stick der. abajo,Right stick down
+PAD_AXIS_4_POS,LT,LT
+PAD_AXIS_5_POS,RT,RT
+PAD_AXIS_OTHER,Eje %d,Axis %d
+PAD_PS_BUTTON_0,Cruz,Cross
+PAD_PS_BUTTON_1,Círculo,Circle
+PAD_PS_BUTTON_2,Cuadrado,Square
+PAD_PS_BUTTON_3,Triángulo,Triangle
+PAD_PS_BUTTON_4,Crear,Create
+PAD_PS_BUTTON_5,PS,PS
+PAD_PS_BUTTON_6,Options,Options
+PAD_PS_BUTTON_7,L3,L3
+PAD_PS_BUTTON_8,R3,R3
+PAD_PS_BUTTON_9,L1,L1
+PAD_PS_BUTTON_10,R1,R1
+PAD_PS_BUTTON_15,Micrófono,Mute
+PAD_PS_AXIS_4_POS,L2,L2
+PAD_PS_AXIS_5_POS,R2,R2
 OPTIONS_APPLY,Aplicar,Apply
 OPTIONS_BACK,Volver,Back
 OPTIONS_WINDOW_LOCKED,"Dentro del editor (pestaña Juego), la ventana es del editor: para cambiar pantalla completa o resolución, ejecuta el juego en su propia ventana.","Inside the editor (Game tab) the window belongs to the editor: run the game in its own window to change fullscreen or resolution."
@@ -211,6 +355,7 @@ STAT_ARMOR,Defensa,Armor
 STAT_EVASION,Esquiva,Evasion
 STAT_INVULNERABILITY_TIME,Invulnerabilidad tras un golpe,Invulnerability after a hit
 STAT_LIFESTEAL,Robo de vida,Lifesteal
+STAT_VULNERABILITY,Daño recibido de más,Extra damage taken
 STAT_GROUP_OFFENSE,Ataque,Offense
 STAT_DAMAGE,Daño,Damage
 STAT_CRIT_CHANCE,Probabilidad de crítico,Crit chance
@@ -218,9 +363,11 @@ STAT_CRIT_DAMAGE,Daño crítico,Crit damage
 STAT_ATTACK_SPEED,Velocidad de ataque,Attack speed
 STAT_PROJECTILE_COUNT,Proyectiles extra,Extra projectiles
 STAT_PROJECTILE_SPEED,Velocidad de proyectil,Projectile speed
+STAT_HIT_RADIUS,Grosor del proyectil,Projectile size
 STAT_AREA,Área,Area
 STAT_DURATION,Duración,Duration
 STAT_KNOCKBACK,Retroceso,Knockback
+STAT_KNOCKBACK_RESISTANCE,Resistencia al empuje,Knockback resistance
 STAT_GROUP_PROGRESSION,Progresión,Progression
 STAT_XP_GAIN,Experiencia ganada,XP gain
 STAT_CURRENCY_GAIN,Oro ganado,Gold gained
@@ -228,6 +375,7 @@ STAT_LUCK,Suerte,Luck
 STAT_PICKUP_RANGE,Radio de recogida,Pickup range
 STAT_DIFFICULTY,Dificultad,Difficulty
 STAT_DROP_CHANCE,Probabilidad de botín,Drop chance
+STAT_GROUP_ABILITY,Habilidad,Ability
 STAT_GROUP_SLOTS,Ranuras,Slots
 STAT_WEAPON_SLOTS,Ranuras de armas,Weapon slots
 STAT_RUNE_SLOTS,Ranuras de runas,Rune slots
@@ -256,7 +404,7 @@ STAT_MANTLE_EXIT_SPEED,Impulso al salir del mantle,Mantle exit boost
 STAT_SPRINT_SPEED,Velocidad de sprint,Sprint speed
 STAT_SPRINT_DELAY,Tiempo hasta el sprint,Time to sprint
 STAT_DASH_MIN_SPEED,Velocidad mínima para el dash,Dash min speed
-STAT_FAST_FALL_DOUBLE_TAP_WINDOW,Margen del doble Ctrl,Double Ctrl window
+STAT_FAST_FALL_DOUBLE_TAP_WINDOW,Margen del doble toque de slide,Slide double-tap window
 STAT_GROUP_WEAPON,Arma,Weapon
 STAT_COOLDOWN,Tiempo entre ataques,Cooldown
 STAT_PROJECTILES,Proyectiles,Projectiles
@@ -337,9 +485,9 @@ RUNE_HASTE_DESCRIPTION,"Más velocidad de ataque.","More attack speed."
 RUNE_VIGOR_NAME,Runa de Vigor,Rune of Vigor
 RUNE_VIGOR_DESCRIPTION,"Más vida máxima.","More max health."
 RUNE_KEEN_EYE_NAME,Runa del Ojo clínico,Rune of the Keen Eye
-RUNE_KEEN_EYE_DESCRIPTION,"Probabilidad de crítico: más golpes críticos.","Crit chance: more critical hits."
+RUNE_KEEN_EYE_DESCRIPTION,"Crítico: más golpes críticos y que peguen más.","Crits: more critical hits, and harder ones."
 RUNE_BLOODLUST_NAME,Runa de Sed de sangre,Rune of Bloodlust
-RUNE_BLOODLUST_DESCRIPTION,"Robo de vida: cada golpe te cura parte del daño que haces.","Lifesteal: every hit heals you for part of the damage you deal."
+RUNE_BLOODLUST_DESCRIPTION,"Robo de vida: cada golpe te cura parte de la vida que quita.","Lifesteal: every hit heals you for part of the health it takes."
 RUNE_MULTIPLICITY_NAME,Runa de Multiplicidad,Rune of Multiplicity
 RUNE_MULTIPLICITY_DESCRIPTION,"Más proyectiles (también más tajos con la espada). Con decimales, a veces sale uno más.","More projectiles (also more sword slashes). With decimals, sometimes one more comes out."
 ARMORY_WEAPONS,Armas,Weapons
@@ -349,8 +497,10 @@ LEVEL_UP_FREE_TITLE,¡Mejora gratis!,Free upgrade!
 UPGRADE_ANNOUNCE,%s sube a nivel %d,%s up to level %d
 LEVEL_UP_CHOOSE,Elige una mejora,Choose an upgrade
 LEVEL_UP_SPINNING,Clic o Espacio para parar la ruleta,Click or Space to stop the wheel
+LEVEL_UP_SPINNING_PAD,Pulsa %s para parar la ruleta,Press %s to stop the wheel
 LEVEL_UP_REROLL,Volver a tirar (%d oro),Reroll (%d gold)
 LEVEL_UP_BET,¿Te la quedas o te la juegas? (clic derecho: elegir otra),Keep it or bet it? (right click: pick another)
+LEVEL_UP_BET_PAD,¿Te la quedas o te la juegas? (%s: elegir otra),Keep it or bet it? (%s: pick another)
 LEVEL_UP_KEEP,Quedármela,Keep it
 LEVEL_UP_DOUBLE,Doble o nada (%d %%),Double or nothing (%d%%)
 LEVEL_UP_DOUBLE_LOST,¡Nada!,Nothing!
@@ -419,6 +569,8 @@ WEAPON_HAMMER_NAME,Martillo de guerra,War hammer
 WEAPON_HAMMER_DESCRIPTION,"Cae del cielo sobre el grupo de enemigos más apretado y aplasta a todos los de debajo.","Falls from the sky on the tightest group of enemies and crushes everyone under it."
 WEAPON_SHOOTER_GUN_NAME,Bola de fuego,Fireball
 WEAPON_SHOOTER_GUN_DESCRIPTION,"Disparo lento del tirador: da al primero que toca.","The shooter's slow shot: hits the first thing it touches."
+WEAPON_TROLL_FIREBALL_NAME,Bola de fuego trol,Troll fireball
+WEAPON_TROLL_FIREBALL_DESCRIPTION,"El Trolleador escupe tres bolas de fuego seguidas, grandes y lentas.","The Trolleador spits three big, slow fireballs in a row."
 STAT_GROUP_PROJECTILE,Proyectil,Projectile
 STAT_GROUP_STAFF,Bastón,Staff
 STAT_EXPLOSION_RADIUS,Radio de explosión,Explosion radius
@@ -441,6 +593,18 @@ CHARACTER_WARLOCK_NAME,Brujo,Warlock
 CHARACTER_WARLOCK_DESCRIPTION,"Frágil pero letal: más crítico, daño crítico y área, y un dash más en el aire.","Fragile but deadly: more crit, crit damage and area, and one more air dash."
 PASSIVE_DEVOTION_NAME,Devoción,Devotion
 PASSIVE_DEVOTION_DESCRIPTION,"+1 % de vida máxima por cada nivel.","+1% max health per level."
+ABILITY_HOLY_LIGHT_NAME,Luz sagrada,Holy Light
+ABILITY_HOLY_LIGHT_DESCRIPTION,"Se cura del todo y no recibe daño durante 5 s.","Fully heals and takes no damage for 5 s."
+ABILITY_NOVA_NAME,Nova arcana,Arcane Nova
+ABILITY_NOVA_DESCRIPTION,"Un anillo de energía quita un 30 % de la vida a todo lo cercano y lo empuja lejos (a los jefes, un 3 %).","An energy ring takes 30% of the health of everything nearby and knocks it away (bosses: 3%)."
+ABILITY_SHIELD_BASH_NAME,Escudazo,Shield Bash
+ABILITY_SHIELD_BASH_DESCRIPTION,"Carga hacia delante con el escudo sin recibir daño: quita un 20 % de la vida a lo que arrolla (a los jefes, un 2 %) y lo aparta.","Charges forward behind the shield, taking no damage: takes 20% of the health of whatever it runs over (bosses: 2%) and knocks it aside."
+ABILITY_SLAM_NAME,Porrazo,Slam
+ABILITY_SLAM_DESCRIPTION,"Salta y cae de golpe: quita un 25 % de la vida a lo que alcanza (a los jefes, un 2,5 %) y lo deja aturdido 2 s.","Leaps and crashes down: takes 25% of the health of everything it reaches (bosses: 2.5%) and stuns it for 2 s."
+ABILITY_DAGGER_RAIN_NAME,Lluvia de dagas,Dagger Rain
+ABILITY_DAGGER_RAIN_DESCRIPTION,"Durante 4 s lanza ráfagas de dagas en círculo a su alrededor, con su daño y sus críticos.","For 4 s, throws bursts of daggers all around, with its damage and crits."
+ABILITY_CURSE_NAME,Maldición,Curse
+ABILITY_CURSE_DESCRIPTION,"Los enemigos a su alrededor reciben un 50 % más de daño durante 10 s (se ven morados).","Enemies around take 50% more damage for 10 s (they turn purple)."
 PASSIVE_FURY_NAME,Furia,Fury
 PASSIVE_FURY_DESCRIPTION,"La primera vez que fueras a morir, te quedas a 1 de vida y no puedes morir durante 10 s: te pones rojo de rabia y tus stats suben un 30 %.","The first time you would die, you stay at 1 health and can't die for 10 s: you go red with rage and your stats rise 30%."
 PASSIVE_HEX_NAME,Maleficio,Hex
@@ -457,8 +621,9 @@ PICKUP_FOOD_ANNOUNCE,¡Pollito ñam ñam!,"Chicken, nom nom!"
 PICKUP_MAGNET_ANNOUNCE,¡Succión activada!,Suction on!
 PICKUP_BOMB_ANNOUNCE,¡Nuclear activada!,Going nuclear!
 PICKUP_ENERGY_ANNOUNCE,¡Modo diablo activado!,Devil mode on!
-PICKUP_STREAK_ANNOUNCE,¡En racha!,On a streak!
-HUD_STREAK,Racha ×%s · %d s,Streak ×%s · %d s
+PICKUP_PAYDAY_ANNOUNCE,¡Día de paga!,Payday!
+HUD_PAYDAY,DÍA DE PAGA ×%s,PAYDAY ×%s
+HUD_DEVIL_MODE,MODO DIABLO,DEVIL MODE
 PICKUP_TIME_STOP_ANNOUNCE,¡Tiempo detenido!,Time stop!
 INTERACT_TAVERN,"Tomar una jarra: cura la mitad (%d de oro)","Have a pint: heals half (%d gold)"
 INTERACT_KILL_CHEST,Abrir el cofre de la taberna: elige un objeto azul o mejor,Open the tavern chest: pick a blue or better item
@@ -525,7 +690,7 @@ RECORDS_DATE,Fecha,Date
 RECORDS_DATE_VALUE,%02d/%02d/%d %02d:%02d,%02d/%02d/%d %02d:%02d
 RECORDS_PACTS,Pactos,Pacts
 RECORDS_NO_BUILD,"Esta partida es de antes de que se guardara la build.","This run is from before builds were saved."
-RECORDS_LEVEL_TIER,%s · T%d,%s · T%d
+RECORDS_LEVEL_TIER,%s · Nivel %d,%s · Level %d
 RECORDS_RESULT,Resultado,Result
 RECORDS_WON,Victoria,Victory
 RECORDS_LOST,Derrota,Defeat
@@ -537,6 +702,11 @@ ARCHIVE_CATEGORY_WEAPONS,Armas,Weapons
 ARCHIVE_CATEGORY_RUNES,Runas,Runes
 ARCHIVE_CATEGORY_ITEMS,Objetos,Items
 ARCHIVE_CATEGORY_ENEMIES,Enemigos,Enemies
+ARCHIVE_ENTRY_CHARACTER,Personaje,Character
+ARCHIVE_ENTRY_WEAPON,Arma,Weapon
+ARCHIVE_ENTRY_RUNE,Runa,Rune
+ARCHIVE_ENTRY_ITEM,Objeto,Item
+ARCHIVE_ENTRY_ENEMY,Enemigo,Enemy
 ARCHIVE_HINT_CHARACTERS,Juega una partida con este personaje para descubrirlo.,Play a run with this character to discover it.
 ARCHIVE_HINT_WEAPONS,Consigue esta arma en una partida para descubrirla.,Get this weapon in a run to discover it.
 ARCHIVE_HINT_RUNES,Consigue esta runa en una partida para descubrirla.,Get this rune in a run to discover it.

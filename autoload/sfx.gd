@@ -26,6 +26,9 @@ var _health: float = -1.0
 var _streak: int = 0
 var _streak_time: float = -INF
 var _rng: RandomNumberGenerator
+## El Día de paga: su multiplicador y cuántas veces ha subido (para el tono).
+var _payday_multiplier: float = 0.0
+var _payday_levels: int = 0
 
 
 func _ready() -> void:
@@ -40,6 +43,8 @@ func _ready() -> void:
 	EventBus.player_health_changed.connect(_on_player_health_changed)
 	EventBus.player_died.connect(func() -> void: play(bank.player_died))
 	EventBus.player_leveled_up.connect(func(_level: int) -> void: play(bank.level_up))
+	EventBus.ability_ready.connect(func() -> void: play(bank.ability_ready))
+	EventBus.ability_used.connect(_on_ability_used)
 	EventBus.enemy_damaged.connect(func(_at: Vector3, _amount: float, _info: DamageInfo) -> void: play(bank.enemy_hit))
 	EventBus.enemy_died.connect(func(_enemy: Enemy) -> void: play(bank.enemy_died))
 	EventBus.boss_spawned.connect(func(_name: StringName) -> void: play(bank.boss_spawned))
@@ -55,9 +60,12 @@ func _ready() -> void:
 	EventBus.boss_key_collected.connect(func() -> void: play(bank.boss_key_collected))
 	EventBus.chest_denied.connect(func(_cost: int) -> void: play(bank.chest_denied))
 	EventBus.item_revealed.connect(_on_item_revealed)
+	EventBus.unlocks_shown.connect(func(_count: int) -> void: play(bank.unlocks_shown))
 	EventBus.slot_spun.connect(func(_data: SlotMachineData, _results: Array[SlotSymbol]) -> void: play(bank.slot_spun))
 	EventBus.slot_resolved.connect(_on_slot_resolved)
 	EventBus.upgrade_spin_ticked.connect(func() -> void: play(bank.upgrade_spin_tick))
+	EventBus.reel_ticked.connect(func() -> void: play(bank.upgrade_spin_tick))
+	EventBus.payday_changed.connect(_on_payday_changed)
 	EventBus.upgrade_revealed.connect(_on_upgrade_revealed)
 	EventBus.double_or_nothing_resolved.connect(_on_double_resolved)
 	EventBus.horde_incoming.connect(func(_horde: HordeData, _seconds: float) -> void: play(bank.horde_incoming))
@@ -160,6 +168,18 @@ func _on_item_revealed(_item: PassiveItemData, reveal_time: float) -> void:
 	get_tree().create_timer(reveal_time, true).timeout.connect(func() -> void: play(bank.item_revealed))
 
 
+## Al subir el Día de paga (no al empezar: eso ya suena al cogerlo), cada vez más agudo.
+func _on_payday_changed(multiplier: float, _seconds_left: float) -> void:
+	if multiplier <= 0.0:
+		_payday_levels = 0
+		_payday_multiplier = 0.0
+		return
+	if _payday_multiplier > 0.0 and multiplier > _payday_multiplier:
+		_payday_levels += 1
+		play(bank.payday_level, pow(SEMITONE, bank.payday_pitch_step * _payday_levels))
+	_payday_multiplier = multiplier
+
+
 func _on_slot_resolved(text_key: StringName, _value: float, jackpot: bool) -> void:
 	if jackpot:
 		play(bank.slot_jackpot)
@@ -167,6 +187,11 @@ func _on_slot_resolved(text_key: StringName, _value: float, jackpot: bool) -> vo
 		play(bank.slot_results[text_key])
 	else:
 		play(bank.slot_won)
+
+
+func _on_ability_used(ability_id: StringName) -> void:
+	var cue: SoundCue = bank.abilities.get(ability_id)
+	play(cue)
 
 
 func _on_double_resolved(won: bool) -> void:

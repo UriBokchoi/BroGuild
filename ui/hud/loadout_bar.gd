@@ -65,6 +65,15 @@ func get_rune_slots() -> Array[LoadoutSlot]:
 	return _slots(%RuneSlots as HBoxContainer)
 
 
+## La ranura que lleva [param item] (o [code]null[/code]).
+func slot_of(item: ItemData) -> LoadoutSlot:
+	for slot: LoadoutSlot in get_weapon_slots() + get_rune_slots():
+		var shown := slot.get_item()
+		if shown and shown.id == item.id:
+			return slot
+	return null
+
+
 func _refresh() -> void:
 	_fill(%WeaponSlots as HBoxContainer, _weapons, _open_weapons, level_up.max_weapon_slots)
 	_fill(%RuneSlots as HBoxContainer, _runes, _open_runes, level_up.max_rune_slots)

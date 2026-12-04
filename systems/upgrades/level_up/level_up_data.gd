@@ -12,9 +12,9 @@ extends Resource
 @export_range(1, 12, 1) var max_weapon_slots: int = 0
 ## Ranuras de runas que hay, abiertas o cerradas.
 @export_range(1, 12, 1) var max_rune_slots: int = 0
-## Carpeta de las armas que pueden salir (más adelante, solo las desbloqueadas).
+## Carpeta de las armas que pueden salir (sin las bloqueadas: [member RunState.locked]).
 @export_dir var weapons_dir: String = ""
-## Carpeta de las runas que pueden salir.
+## Carpeta de las runas que pueden salir (tampoco las bloqueadas).
 @export_dir var runes_dir: String = ""
 
 @export_group("roulette")

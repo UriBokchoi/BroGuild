@@ -4,6 +4,7 @@
 [ext_resource type="Shader" path="res://vfx/shaders/screen_blur.gdshader" id="2_blur"]
 [ext_resource type="Script" path="res://ui/stats/stats_view.gd" id="3_stats"]
 [ext_resource type="PackedScene" path="res://ui/menus/options/options_panel.tscn" id="4_options"]
+[ext_resource type="Script" path="res://ui/widgets/ui_element.gd" id="95_ui_element"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("2_blur")
@@ -99,3 +100,17 @@ script = ExtResource("3_stats")
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+
+[node name="UiElements" type="Node" parent="."]
+
+[node name="PauseList" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"pause_menu"
+target = NodePath("../../Margin/Layout/Menu")
+pivot = Vector2(0, 0.5)
+
+[node name="PauseStats" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"pause_stats"
+target = NodePath("../../Margin/Layout/StatsPanel")
+pivot = Vector2(1, 0.5)

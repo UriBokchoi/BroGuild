@@ -1,19 +1,19 @@
-[gd_resource type="Resource" script_class="WeaponData" format=3]
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://44sb2jog5res"]
 
-[ext_resource type="Script" path="res://systems/combat/weapons/weapon_data.gd" id="1_data"]
-[ext_resource type="Script" path="res://systems/combat/weapons/evil_eye/evil_eye_stats.gd" id="2_stats"]
+[ext_resource type="Script" uid="uid://dym5cqjgo8xu4" path="res://systems/combat/weapons/weapon_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://o0qrt40pfvgy" path="res://systems/combat/weapons/evil_eye/evil_eye_stats.gd" id="2_stats"]
 [ext_resource type="PackedScene" path="res://systems/combat/weapons/evil_eye/evil_eye.tscn" id="5_scene"]
-[ext_resource type="Script" path="res://systems/upgrades/upgrade_stat.gd" id="90_upgrade"]
-[ext_resource type="Texture2D" path="res://assets/textures/icons/weapons/evil_eye.svg" id="99_icon"]
+[ext_resource type="Script" uid="uid://dyvb1ciy45s8b" path="res://systems/upgrades/upgrade_stat.gd" id="90_upgrade"]
+[ext_resource type="Texture2D" uid="uid://c4n3gphl8mdlr" path="res://assets/textures/icons/weapons/evil_eye.svg" id="99_icon"]
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("2_stats")
-bounces = 2
+bounces = 4
 bounce_range = 8.0
 homing = 5.0
 explosion_radius = 2.0
 projectile_speed = 16.0
-damage = 15.0
+damage = 20.0
 cooldown = 1.0
 projectiles = 1
 burst_interval = 0.15
@@ -25,7 +25,7 @@ knockback = 2.0
 [sub_resource type="Resource" id="Upgrade_damage"]
 script = ExtResource("90_upgrade")
 stat = &"damage"
-value = 3.5
+value = 4.5
 
 [sub_resource type="Resource" id="Upgrade_projectiles"]
 script = ExtResource("90_upgrade")

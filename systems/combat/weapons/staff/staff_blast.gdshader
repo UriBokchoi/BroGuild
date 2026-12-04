@@ -1,6 +1,7 @@
 shader_type spatial;
 // Explosión del orbe del bastón: una esfera que brilla más en el borde y se desvanece.
-render_mode unshaded, blend_add, depth_draw_never, cull_back, shadows_disabled;
+// Se mezcla (no se suma) con lo de detrás: así se ve también sobre la nieve.
+render_mode unshaded, blend_mix, depth_draw_never, cull_back, shadows_disabled;
 
 uniform vec4 core_color : source_color = vec4(1.0, 0.75, 1.0, 1.0);
 uniform vec4 rim_color : source_color = vec4(0.65, 0.3, 1.0, 1.0);

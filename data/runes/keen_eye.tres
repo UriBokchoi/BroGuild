@@ -1,14 +1,20 @@
-[gd_resource type="Resource" script_class="RuneData" format=3]
+[gd_resource type="Resource" script_class="RuneData" format=3 uid="uid://08xgy28t5ymq"]
 
-[ext_resource type="Script" path="res://systems/upgrades/runes/rune_data.gd" id="1_rune"]
-[ext_resource type="Script" path="res://systems/upgrades/upgrade_stat.gd" id="90_upgrade"]
-[ext_resource type="Texture2D" path="res://assets/textures/icons/runes/keen_eye.svg" id="99_icon"]
+[ext_resource type="Script" uid="uid://b4bfv1ny1pdnn" path="res://systems/upgrades/runes/rune_data.gd" id="1_rune"]
+[ext_resource type="Script" uid="uid://dyvb1ciy45s8b" path="res://systems/upgrades/upgrade_stat.gd" id="90_upgrade"]
+[ext_resource type="Texture2D" uid="uid://4ne47bw2uyjv" path="res://assets/textures/icons/runes/keen_eye.svg" id="99_icon"]
 
 [sub_resource type="Resource" id="Upgrade_crit_chance"]
 script = ExtResource("90_upgrade")
 stat = &"crit_chance"
-value = 1.5
+value = 5.0
 step = 0.1
+
+[sub_resource type="Resource" id="Upgrade_crit_damage"]
+script = ExtResource("90_upgrade")
+stat = &"crit_damage"
+value = 25.0
+step = 1.0
 
 [resource]
 script = ExtResource("1_rune")
@@ -17,4 +23,4 @@ name_key = &"RUNE_KEEN_EYE_NAME"
 description_key = &"RUNE_KEEN_EYE_DESCRIPTION"
 icon = ExtResource("99_icon")
 level_cap = 20
-upgrade_stats = Array[ExtResource("90_upgrade")]([SubResource("Upgrade_crit_chance")])
+upgrade_stats = Array[ExtResource("90_upgrade")]([SubResource("Upgrade_crit_chance"), SubResource("Upgrade_crit_damage")])

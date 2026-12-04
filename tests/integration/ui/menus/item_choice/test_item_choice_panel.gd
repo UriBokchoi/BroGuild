@@ -12,6 +12,7 @@ var _inventory: PassiveInventory
 
 
 func before_each() -> void:
+	RunState.rerolls = 0
 	var stats := StatsComponent.new()
 	for source: Resource in [OffenseData.new(), HealthData.new(), MovementData.new(), StaminaData.new(), ProgressionData.new(), MovementSynergyData.new()]:
 		stats.sources.append(source)
@@ -39,6 +40,16 @@ func test_each_card_says_how_the_stats_change() -> void:
 
 func after_each() -> void:
 	get_tree().paused = false
+	InputDevice.use(false)
+
+
+func test_with_a_pad_the_first_card_gets_the_focus() -> void:
+	InputDevice.use(true)
+	EventBus.item_choice_offered.emit([HORSESHOE, TORCH] as Array[PassiveItemData])
+	await wait_process_frames(1)
+	assert_true(_panel.get_cards()[0].has_focus())
+	_panel.get_cards()[0].pressed.emit()
+	assert_null(_panel.get_viewport().gui_get_focus_owner(), "al cerrarse, nada se queda con el foco")
 
 
 func test_shows_the_offer_and_gives_the_chosen_one() -> void:
@@ -48,18 +59,24 @@ func test_shows_the_offer_and_gives_the_chosen_one() -> void:
 	var cards := _panel.get_cards()
 	assert_eq(cards.size(), 3)
 	assert_same(cards[2].item, EXCALIBRO)
+	watch_signals(EventBus)
 	cards[2].pressed.emit()
 	assert_false(_panel.is_open())
 	assert_false(get_tree().paused)
 	assert_eq(_inventory.get_items(), [EXCALIBRO] as Array[PassiveItemData])
+	var taken: Array = get_signal_parameters(EventBus, "upgrade_taken")
+	var item: Resource = taken[0]
+	var color: Color = taken[2]
+	assert_eq(item, EXCALIBRO, "vuela a la barra de objetos")
+	assert_eq(color, EXCALIBRO.rarity.color, "del color de su rareza")
 
 
 func test_reroll_costs_gold_more_each_time_and_brings_other_items() -> void:
 	var wallet := WalletComponent.new()
 	add_child_autofree(wallet)
 	_panel.wallet = wallet
-	var first := _panel.reroll_cost
-	var second := roundi(_panel.reroll_cost * _panel.reroll_growth)
+	var first := _panel.level_up.reroll_cost_at(0)
+	var second := _panel.level_up.reroll_cost_at(1)
 	wallet.add(float(first + second))
 	EventBus.item_choice_offered.emit([HORSESHOE, TORCH, EXCALIBRO] as Array[PassiveItemData])
 	assert_eq(_panel.current_reroll_cost(), first)
@@ -73,3 +90,9 @@ func test_reroll_costs_gold_more_each_time_and_brings_other_items() -> void:
 	assert_true(_panel.reroll())
 	assert_false(_panel.can_reroll(), "sin oro, no")
 	assert_false(_panel.reroll())
+
+
+func test_shares_the_reroll_price_with_level_ups() -> void:
+	RunState.rerolls = 2
+	assert_eq(_panel.current_reroll_cost(), _panel.level_up.reroll_cost_at(2), "el precio va por los usos de la partida")
+	RunState.rerolls = 0

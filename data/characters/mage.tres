@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/props/staff.tscn" id="6_staff"]
 [ext_resource type="PackedScene" path="res://assets/models/props/wizard_hat.tscn" id="7_hat"]
 [ext_resource type="Texture2D" uid="uid://cqor4vhvnnku8" path="res://assets/textures/icons/characters/mage.svg" id="98_icon"]
+[ext_resource type="PackedScene" path="res://entities/player/abilities/nova/nova.tscn" id="99_ability"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/abilities/nova.svg" id="100_ability_icon"]
 
 [sub_resource type="Resource" id="Resource_staff"]
 script = ExtResource("5_attachment")
@@ -59,5 +61,9 @@ starting_weapon = ExtResource("3_weapon")
 passive = ExtResource("4_passive")
 passive_name_key = &"PASSIVE_ARCANE_EXPANSION_NAME"
 passive_description_key = &"PASSIVE_ARCANE_EXPANSION_DESCRIPTION"
+ability = ExtResource("99_ability")
+ability_icon = ExtResource("100_ability_icon")
+ability_name_key = &"ABILITY_NOVA_NAME"
+ability_description_key = &"ABILITY_NOVA_DESCRIPTION"
 attachments = Array[ExtResource("5_attachment")]([SubResource("Resource_staff"), SubResource("Resource_hat")])
 stat_modifiers = Array[ExtResource("2_modifier")]([SubResource("Resource_health"), SubResource("Resource_area"), SubResource("Resource_xp"), SubResource("Resource_glide"), SubResource("Resource_regen")])

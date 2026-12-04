@@ -13,14 +13,14 @@ albedo_color = Color(0.08, 0.02, 0.02, 1)
 material = SubResource("Mat_eye")
 radius = 0.14
 height = 0.28
-radial_segments = 14
-rings = 7
+radial_segments = 6
+rings = 4
 
 [sub_resource type="SphereMesh" id="Mesh_pupil"]
 material = SubResource("Mat_pupil")
 radius = 0.06
 height = 0.12
-radial_segments = 8
+radial_segments = 6
 rings = 4
 
 [node name="EyeOrb" type="Node3D"]

@@ -55,6 +55,7 @@
 [ext_resource type="PackedScene" path="res://vfx/particles/step_dust.tscn" id="56_step_puff"]
 [ext_resource type="Script" path="res://entities/player/targeting/targeting.gd" id="57_targeting"]
 [ext_resource type="Script" path="res://entities/player/lifesteal.gd" id="58_lifesteal"]
+[ext_resource type="Script" path="res://entities/player/abilities/ability_component.gd" id="59_abilities"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_interactor"]
 radius = 0.6
@@ -110,10 +111,10 @@ size = Vector2(0.35, 0.35)
 material = SubResource("StandardMaterial3D_cue")
 inner_radius = 0.55
 outer_radius = 0.7
-rings = 24
-ring_segments = 8
+rings = 10
+ring_segments = 4
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("model", "stats", "stamina", "health", "experience", "wallet", "weapons", "runes", "items", "camera", "input", "movement", "wall_sensor", "ledge_sensor", "ground_state", "air_state")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("model", "stats", "stamina", "health", "experience", "wallet", "weapons", "runes", "items", "abilities", "camera", "input", "movement", "wall_sensor", "ledge_sensor", "ground_state", "air_state")]
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_player")
@@ -126,6 +127,7 @@ wallet = NodePath("Wallet")
 weapons = NodePath("Weapons")
 runes = NodePath("Runes")
 items = NodePath("Items")
+abilities = NodePath("Abilities")
 camera = NodePath("CameraRig")
 input = NodePath("PlayerInput")
 movement = NodePath("Movement")
@@ -181,6 +183,10 @@ stats = NodePath("../Stats")
 [node name="Items" type="Node" parent="." node_paths=PackedStringArray("stats")]
 script = ExtResource("44_items")
 stats = NodePath("../Stats")
+
+[node name="Abilities" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("59_abilities")
+player = NodePath("..")
 
 [node name="Weapons" type="Node3D" parent="." node_paths=PackedStringArray("wielder_stats", "targeting")]
 script = ExtResource("36_weapons")

@@ -128,15 +128,15 @@ Lo que salió en la segunda tanda de pruebas; va antes que el resto.
 
 ## Hito 6 — Niveles
 - [x] El Brosque más grande: paredes a 110 m (antes 80), casi el doble de área, con más piezas, rompibles y árboles en proporción
-- [ ] El Brosque: más detalle (decoración, variedad del suelo, props de gimnasio, sonido ambiente); la v1 llegó en el Hito 3
+- [x] El Brosque: más detalle (decoración, variedad del suelo, props de gimnasio, sonido ambiente); la v1 llegó en el Hito 3. Lo último, el sonido de fondo de cada estación
 - [x] Brosque: el miniboss Trolleador Cara a los 4:30 (barra propia bajo la del jefe, porrazo en área y salto) y dos trolls de piedra fuera de la pared este (guiño a El Hobbit); los jefes ya trepan por las pesas
-- [ ] La Torre del Mago
+- [ ] La Torre del Mago (su Nivel 1, en «La actualización de la Torre del Mago», abajo)
 - [ ] La Mazmorra
 - [x] Tiers de nivel: cada nivel tiene 3. Superar uno abre el siguiente en la selección de nivel; elegir el 2 es jugar el 1 y, al cruzar su portal, pasar al 2 conservando todo (y así con el 3). Más grande y más difícil cada uno. El Brosque: verano, otoño (130 m) e invierno (150 m), con sus colores y su clima y las mismas piezas
 - [x] Tras el tier 3, la arena del jefe final (la misma para todos los niveles): solo el jefe, Mr. Brolympia; al vencerlo aparece el portal y ya es victoria, pero sigue la oleada infinita hasta morir o cruzarlo
 - [x] Más dificultad, más experiencia y oro: los enemigos sueltan más cuanto más alta es
 - [x] Detalles del Guerrero (yelmo, hombreras y cinturón) y del Pícaro (pañuelo y cinturón con bolsitas)
-- [ ] Élites con afijos (rápido, vampiro, explosivo…), solo en tier 2 o más; con más probabilidad de soltar cofre que un élite normal
+- Élites con afijos: descartados (2026-12-04), no convencen al diseñador
 
 ## Hito 7 — El torneo
 - [x] Élites: todos tienen una probabilidad de soltar un cofre
@@ -149,11 +149,11 @@ Lo que salió en la segunda tanda de pruebas; va antes que el resto.
 ## Hito 8 — Cierre de partida y meta
 - [x] Portal del jefe en lugar del altar: el jefe se invoca en él y, tras vencerlo, hay que cruzarlo para pasar el nivel. Al vencerlo, un texto lo explica y una flecha amarilla señala el portal unos 3 s
 - [x] Pasado el minuto 10, con el jefe vencido, morir también cuenta como victoria
-- [ ] Jefes de la Torre del Mago y la Mazmorra (el del Brosque llega en el Hito 3)
+- [ ] Jefe de la Mazmorra (el del Brosque llegó en el Hito 3; el de la Torre, en su actualización)
 - [ ] ¿Retirarse o seguir? y torneos siguientes
-- [ ] Resumen de partida
-- [ ] Desbloqueos (personajes, armas, ventajas) y condiciones para conseguirlos
-- [ ] Más opciones (sensibilidad, remapeo)
+- [x] Resumen de partida (la pantalla de resultados)
+- [x] Desbloqueos (personajes, armas, ventajas) y condiciones para conseguirlos (las misiones)
+- [x] Más opciones (sensibilidad, remapeo)
 
 ## Mantenimiento (siempre)
 - [x] Repaso del código para que se lea como escrito a mano: comentarios que expliquen el porqué en lo que no se entiende solo, comentarios de documentación más cortos y sin jerga (primera pasada: las cabeceras de clase de 97 scripts; la norma, en CLAUDE.md)
@@ -171,6 +171,7 @@ Lo que salió en la segunda tanda de pruebas; va antes que el resto.
 10. Hito 7 (2026-11-24): cofres de élite, apuntar y fijar al jefe, racha como power-up y pactos con el heraldo. Los afijos y los tiers, más adelante (Hito 6).
 
 11. Hito 6 (2026-11-25): tiers con desbloqueo, arena del jefe final, más recompensa con la dificultad y detalles del Guerrero y el Pícaro. Todo en un solo PR junto con el Hito 7. Los afijos de los élites, después.
+12. (2026-12-04) «Pedidos tras probar (8)» y, después, la actualización de la Torre del Mago. Los afijos de los élites, descartados.
 
 ## Pulido antes de la Torre del Mago (2026-11-25)
 Lo que pidió el diseñador antes de seguir con niveles nuevos, de fácil a difícil.
@@ -191,7 +192,7 @@ Lo que pidió el diseñador antes de seguir con niveles nuevos, de fácil a dif�
 - [x] Rendimiento en el invierno: unos 300 FPS con 180 enemigos, como el otoño
 - [x] Sonidos propios del heraldo y del sello de un pacto (Mr. Brolympia usa el de los jefes)
 - [ ] Plantilla de exportación ligera (cuando estén Python y SCons)
-- Pendiente de diseño: los logros y la música
+- Pendiente de diseño: la música (los logros ya son las misiones)
 
 ## Pedidos tras probar (2) (2026-11-25)
 De fácil a difícil, como pidió el diseñador.
@@ -210,7 +211,7 @@ De fácil a difícil, como pidió el diseñador.
 - [x] En vez de las mesetas cuadradas, montañitas o árboles grandes con parkour para subir (árbol con setas de repisa en espiral y montañita de rocas escalonadas)
 - [x] El arma del Brujo: proyectil dirigido que rebota, rojo con estela, que explota en área al hacer crítico (el Mal de ojo; se desbloquea con la misión del Mago a nivel 30)
 - [x] Personajes nuevos: Paladín, Bárbaro y Brujo
-- [ ] Habilidades únicas (una por personaje, 3 min de recarga, 2:30 con mejora; icono abajo a la derecha con su indicador sin números)
+- [x] Habilidades únicas (una por personaje, 3 min de recarga, 2:30 con mejora; icono abajo a la derecha con su indicador sin números)
 
 ## Pedidos tras probar (3) (2026-11-26)
 De fácil a difícil.
@@ -227,7 +228,7 @@ De fácil a difícil.
 - [x] Que la descripción de las mejoras al subir de nivel no se salga de la carta
 - [x] Sonidos: levantar las pesas y coger la tarjeta de socio
 - [x] Charcos de invierno cambiados (montoncitos de nieve y muñecos de nieve)
-- [x] Caminitos de tierra cortos de decorado
+- [x] Caminitos de tierra cortos de decorado (ahora, senderos pintados en la hierba)
 - [x] Que los enemigos puedan subir al árbol grande (tronco ancho y trepable)
 - [x] Brújula abajo a la izquierda
 - [x] Misiones: pestaña «Completadas» con su fecha
@@ -236,6 +237,90 @@ De fácil a difícil.
 - [x] En la taberna, un cofre que se abre con 1500 enemigos derrotados en el tier 1 y deja elegir entre 3 objetos (azules o mejores); cuenta los de cada tier
 - [x] El burpee de los jefes, cambiado: una bola roja que se carga donde va el jugador y da tiempo a esquivarla
 - [x] Personajes nuevos (ver arriba), con la pasiva del Bárbaro: la primera vez que iba a morir se queda a 1 de vida 10 s sin poder morir, rojo de rabia y con +30 % en sus stats
+- [x] Bro-monedas plateadas que saltan de élites, jefes y minibosses y vuelan como el oro; su contador, encima del oro
+- [x] En la selección, «Nivel 1, 2 y 3» (el 2 juega los tiers 1 y 2); en la partida, «Nivel 2 · Tier 1 · Verano»
+
+## Pulido (4) (2026-11-26)
+- [x] «Mejoras» pasa a «Bro-mejoras», más caras
+- [x] Pieles para el Bárbaro y capa con cuello para el Brujo
+- [x] Aviso de lo desbloqueado en Misiones (y en el botón del menú), aunque sean varias cosas
+- [x] Lo bloqueado, oculto como «???» (personajes, runas y objetos; las armas se ven), también en la selección
+- [x] Repaso del código: piezas comunes de las filas, parámetros en vez de números sueltos
+
+## Pedidos tras probar (5) (2026-11-27)
+De fácil a difícil. El análisis de Megabonk (sensación y números), cuando lo diga el diseñador.
+- [x] Menos ruido de viento
+- [x] Sin sonido al coger bro-monedas
+- [x] Muñecos de nieve sin pesas; invierno menos blanco y con los senderos más marcados
+- [x] Mejoras verdes un poco más comunes
+- [x] Al elegir mejora, sin la descripción en las de armas y runas
+- [x] Sin el texto azul de objetivos en la selección de nivel
+- [x] El reloj del HUD, más arriba
+- [x] Más dificultad: todos los enemigos con más vida, velocidad y resistencia al empuje; jefes más rápidos y más grandes; los niveles 2 y 3, más duros
+- [x] Bro-tes con el triple de vida; Cardioadicto y Murciébro con el triple de vida, un poco más comunes y escalando mejor que los demás
+- [x] El área de las pesas, algo más grande
+- [x] «Volver a tirar»: el mismo precio en el círculo de setas y al subir de nivel
+- [x] Imán al vencer al jefe de un tier
+- [x] El portal del jefe se cruza con E (interactuar), no al pisarlo
+- [x] Al pasar de tier, la dificultad sigue y sube de golpe
+- [x] El jefe, si está muy lejos, desaparece y aparece cerca del jugador
+- [x] Misiones: lo secreto también en el texto (la del Bárbaro decía «Bárbaro»); los nombres, por parámetros
+- [x] Lo desbloqueado sale en un aviso llamativo en los resultados
+- [x] La bola roja, arreglada; también para el Trolleador Cara, que además dispara
+- [x] La racha pasa a ser el Día de paga: más oro cuantos más enemigos matas, y escala con la dificultad
+- [x] El aviso de interactuar, encima de la cosa y mirando a la cámara (en Opciones, se puede volver a abajo)
+- [x] La experiencia y lo que brilla, ocultos muy lejos; una niebla lejana que esconde lo que no se ve
+- [x] En invierno, las áreas de armas y ataques se ven mejor
+- [x] Menú principal y pausa un poco más pequeños, y recolocados
+- [x] Editor de interfaz en Opciones (menú, partida y pausa): perfiles, de serie, ocultar, opacidad y tamaño
+- [x] Consola de depuración: más cosas, un botón para aplicar, dar el arma o la runa que se elija y sacar el enemigo que se elija
+- [x] Pruebas de dificultad con cada personaje y números equilibrados
+
+## Pedidos tras probar (6) (2026-11-30)
+- [x] La interfaz de siempre con más carácter: contornos negros finos, placas biseladas, botones gruesos y títulos inclinados
+- [x] Más feedback: tragaperras y cofres (tic, tensión, monedas, chispas, confeti, sacudidas)
+- [x] Día de paga: lluvia de monedas, borde dorado, contador con barra y «ka-ching» al subir
+- [x] Modo diablo: el jugador rojo con cuernos y brasas, borde rojo que late, contador y su sonido
+
+## Pedidos tras probar (7) (2026-12-01)
+- [x] Pruebas de equilibrio con todo: personajes, cada arma, runa y objeto, y la vida enemiga de cada tier (`sim_content.gd`, `sim_waves.gd`)
+- [x] Colonia con mejora de pulsos; Mal de ojo con más daño y rebotes; daga con más rebotes (Multiplicidad, como está)
+- [x] Estilo PS1 remasterizado: mundo pixelado con grano (Opciones → Estilo retro) y menos polígonos
+- [x] Lo que importa, nítido: personaje, enemigos, recogibles y proyectiles sin pixelar ni grano; sin tramado; aún menos polígonos (6 lados)
+- [x] Opciones en pestañas (Audio, Pantalla, Controles, Interfaz), listas para añadir más
+- [x] El Mal de ojo, con misión propia: 3000 enemigos con el Brujo en una sola partida
+- [x] El orbe del bastón ya no atraviesa enemigos: tiene grosor y da a los que están pegados
+- [x] Robo de vida, más flojo: no cuenta lo que sobra al matar; Sed de sangre +0,25 % por nivel y pesas +0,3 %
+- [x] Equilibrio con todo (2): bastón más flojo al empezar (igual a nivel 10), espada con menos área por nivel y Ojo clínico con más crítico y daño crítico
+- [x] Conseguir mejoras, con fiesta: cartas repartidas, chispas por rareza (confeti y borde de su color las de leyenda), el icono vuela a su ranura y un aro de luz en el personaje
+- [x] Día de paga: el oro de los enemigos, al momento (sin moneda que recoger), y su moneda vuela al contador
+- [x] Mando (1): botones estilo shooter, cámara con el stick derecho (con su sensibilidad en Opciones) y los avisos dicen el botón del mando, con nombres de PlayStation si lo es
+- [x] Mando (2): menús y paneles de elegir con el mando (foco, B para volver)
+- [x] Mando (3): cambiar los botones del mando en Opciones, como las teclas
+- [x] Mando (4): vibración (con su opción)
+- [x] Habilidades (1): la base (Q / LB, 3 min de recarga, lista al empezar, icono abajo a la derecha, bro-mejora de recarga a 2:30, en la selección de personaje), Luz sagrada (Paladín) y Nova arcana (Mago)
+- [x] Habilidades (2): Escudazo (Guerrero) y Porrazo (Bárbaro)
+- [x] Habilidades (3): Lluvia de dagas (Pícaro) y Maldición (Brujo)
+- [x] Selección de personaje para muchos personajes (rejilla de retratos, ficha con scroll, «Al azar») y de nivel en tarjetas; las dos con su mejor partida de los récords
+
+## Pedidos tras probar (8) (2026-12-04)
+Va antes que la Torre del Mago; de fácil a difícil.
+- [ ] Robo de vida, aún más flojo: sigue roto
+- [ ] La animación de conseguir un arma o una runa, solo la primera vez (al conseguirla, no al subirla de nivel)
+- [ ] Letras de los títulos y de las armas (las inclinadas) más separadas: que no se pisen las letras ni las tildes
+- [ ] Personajes con nombre propio y, debajo, una breve descripción de lo que son; el lore de cada uno en el Archivo
+- [ ] El Brosque: árboles gigantes de fondo, de vez en cuando
+- [ ] Tele de tubo: opción para ver el juego como en una tele antigua, de recompensa por pasarse el Nivel 1 del Brosque
+- [ ] Ideas y conceptos de la Torre del Mago (`docs/CONCEPTOS_TORRE.md`), sin hacerla aún
+
+## La actualización de la Torre del Mago
+Objetivo: mejorar el juego y sacar el primer nivel de la Torre. Se parte en subtareas al empezarla, a partir de los conceptos.
+- [ ] La Torre del Mago, Nivel 1: se desbloquea al pasarse el Nivel 2 del Brosque. Rollo Shadow Wizard Money Gang: fajos de billetes, calderos, cadenas de oro, orbes y memes. Con tragaperras, cofres y heraldo; sin taberna
+- [ ] El jefe de la Torre
+- [ ] Personajes nuevos: el Bardo, un cerdo y un ruso con un nombre ruso de los de siempre
+- [ ] Skins de los personajes que se desbloquean con misiones
+- [ ] Un buen logo de Bro Guild
+- [ ] Que el juego parezca hecho por una persona, no genérico
 
 ## Backlog (sin orden)
 - Física de la horda: con 180 esbirros apretados, la física se lleva unos 4–6 ms por tick (el rumbo del enjambre, 1 ms; el resto, el motor). Mirar con el profiler del editor si hiciera falta (formas más simples, menos contactos)
@@ -243,6 +328,5 @@ De fácil a difícil.
 - Más armas, enemigos y personajes con movimiento propio
 - Nuevas arenas; generación procedural
 - Retos diarios con semilla compartida
-- Soporte de mando
 - Actualizar a Godot 4.8 cuando sea estable
 - Que el juego pese menos: plantillas de exportación propias (sin los módulos que no usamos, `optimize=size`); hace falta instalar Python y SCons

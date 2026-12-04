@@ -1,8 +1,8 @@
 extends GutTest
 ## GameSettings: empieza con los valores de SettingsData, se guarda y se lee de un ConfigFile sin
 ## perder nada, ignora lo que no vale (y limita el volumen entre 0 y 1), pone el volumen de cada bus
-## en el AudioServer (a 0, silenciado), pone el idioma (de serie, el español) y se copia y compara
-## sus opciones de pantalla.
+## en el AudioServer (a 0, silenciado), pone el idioma (de serie, el español), se copia y compara
+## sus opciones de pantalla y guarda las teclas cambiadas (si se repite una, se cambian) y el estilo retro.
 
 const DATA := preload("res://data/settings/settings.tres")
 
@@ -19,6 +19,8 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	# Las teclas, como las tiene el juego.
+	Save.settings.apply_bindings()
 	for bus: StringName in _saved_audio:
 		var index := AudioServer.get_bus_index(bus)
 		AudioServer.set_bus_volume_linear(index, _saved_audio[bus].x)
@@ -144,3 +146,106 @@ func test_mouse_controls_are_saved_and_clamped() -> void:
 	config.set_value(GameSettings.SECTION_CONTROLS, "mouse_sensitivity", 50.0)
 	loaded.read_from(config)
 	assert_eq(loaded.mouse_sensitivity, GameSettings.MAX_SENSITIVITY, "dentro de sus límites")
+
+
+func test_bindings_are_saved_and_bad_ones_ignored() -> void:
+	_settings.bindings[InputActions.JUMP] = "key:%d" % KEY_Q
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	config.set_value(GameSettings.SECTION_BINDINGS, "no_such_action", "key:%d" % KEY_Z)
+	config.set_value(GameSettings.SECTION_BINDINGS, String(InputActions.DASH), "nonsense")
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_eq(loaded.bindings.size(), 1, "solo la que vale")
+	assert_true(loaded.bindings.has(InputActions.JUMP))
+	if loaded.bindings.has(InputActions.JUMP):
+		assert_eq(loaded.bindings[InputActions.JUMP], "key:%d" % KEY_Q)
+	assert_true(_settings.copy().bindings == _settings.bindings, "la copia, igual")
+
+
+func test_binding_a_key_used_by_another_action_swaps_them() -> void:
+	var actions: Array[StringName] = DATA.remappable_actions
+	var jump_key := KeyBindings.code_of(KeyBindings.current(InputActions.JUMP))
+	_settings.bind(InputActions.DASH, KeyBindings.event_of(jump_key), actions)
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.DASH)), jump_key)
+	assert_ne(KeyBindings.code_of(KeyBindings.current(InputActions.JUMP)), jump_key, "saltar se queda con la del dash")
+	assert_false(KeyBindings.label(InputActions.JUMP).is_empty(), "y sigue teniendo tecla")
+	var keys := InputMap.action_get_events(InputActions.DASH).filter(func(event: InputEvent) -> bool: return not KeyBindings.is_pad(event))
+	assert_eq(keys.size(), 1, "una tecla por acción")
+	assert_not_null(KeyBindings.current(InputActions.DASH, true), "y su botón del mando sigue")
+
+
+func test_pad_buttons_are_bound_apart_from_the_keys() -> void:
+	var actions: Array[StringName] = DATA.remappable_actions
+	var dash_key := KeyBindings.code_of(KeyBindings.current(InputActions.DASH))
+	var jump_button := KeyBindings.code_of(KeyBindings.current(InputActions.JUMP, true))
+	_settings.bind(InputActions.DASH, KeyBindings.event_of(jump_button), actions)
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.DASH, true)), jump_button)
+	assert_ne(KeyBindings.code_of(KeyBindings.current(InputActions.JUMP, true)), jump_button, "saltar se queda con el del dash")
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.DASH)), dash_key, "la tecla no cambia")
+	assert_true(_settings.bindings.is_empty())
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_eq(loaded.pad_bindings, _settings.pad_bindings, "se guardan")
+	assert_eq(_settings.copy().pad_bindings, _settings.pad_bindings, "la copia, igual")
+	_settings.reset_bindings()
+	assert_true(_settings.pad_bindings.is_empty(), "y vuelven a los de serie")
+	assert_eq(KeyBindings.code_of(KeyBindings.current(InputActions.JUMP, true)), jump_button)
+
+
+func test_a_key_where_a_pad_button_goes_is_ignored() -> void:
+	var config := ConfigFile.new()
+	config.set_value(GameSettings.SECTION_PAD_BINDINGS, String(InputActions.JUMP), "key:%d" % KEY_Q)
+	config.set_value(GameSettings.SECTION_BINDINGS, String(InputActions.JUMP), "pad:%d" % JOY_BUTTON_Y)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_true(loaded.pad_bindings.is_empty())
+	assert_true(loaded.bindings.is_empty())
+
+
+func test_the_stick_sensitivity_and_the_vibration_are_saved() -> void:
+	assert_eq(_settings.stick_sensitivity, DATA.default_stick_sensitivity)
+	assert_eq(_settings.vibration, DATA.default_vibration)
+	_settings.stick_sensitivity = 1.6
+	_settings.vibration = 0.4
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_almost_eq(loaded.stick_sensitivity, 1.6, 0.001)
+	assert_almost_eq(loaded.vibration, 0.4, 0.001)
+	assert_almost_eq(_settings.copy().stick_sensitivity, 1.6, 0.001)
+	assert_almost_eq(_settings.copy().vibration, 0.4, 0.001)
+
+
+func test_reset_goes_back_to_the_project_keys() -> void:
+	var q := KeyBindings.event_of("key:%d" % KEY_Q)
+	_settings.bind(InputActions.INTERACT, q, DATA.remappable_actions)
+	assert_eq(KeyBindings.label(InputActions.INTERACT), "Q")
+	_settings.reset_bindings()
+	assert_true(_settings.bindings.is_empty())
+	assert_eq(KeyBindings.label(InputActions.INTERACT), "E")
+
+
+func test_the_interact_prompt_place_is_saved() -> void:
+	assert_eq(_settings.prompt_above, DATA.default_prompt_above, "de serie, encima de la cosa")
+	_settings.prompt_above = false
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_false(loaded.prompt_above)
+	assert_false(_settings.copy().prompt_above, "la copia, también")
+
+
+func test_the_retro_style_is_saved() -> void:
+	assert_eq(_settings.retro_style, DATA.default_retro_style, "de serie, el de los datos")
+	_settings.retro_style = &"off"
+	var config := ConfigFile.new()
+	_settings.write_to(config)
+	var loaded := GameSettings.create(DATA)
+	loaded.read_from(config)
+	assert_eq(loaded.retro_style, &"off")
+	assert_eq(_settings.copy().retro_style, &"off", "la copia, también")

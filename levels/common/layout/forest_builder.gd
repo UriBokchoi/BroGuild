@@ -11,7 +11,10 @@ extends RefCounted
 const TRUNK_SHAPE := Vector4(0.22, 0.36, 3.0, 1.5)
 const PINE_PARTS: Array[Vector4] = [Vector4(0.0, 1.7, 2.4, 3.4), Vector4(0.0, 1.25, 2.0, 4.6), Vector4(0.0, 0.8, 1.6, 5.7)]
 const CROWN_SHAPE := Vector4(1.8, 3.2, 0.0, 4.2)
-const RADIAL_SEGMENTS := 8
+const RADIAL_SEGMENTS := 6
+## Lados y anillos de las copas redondas: pocos, para que se vean las facetas (estilo PS1).
+const CROWN_SEGMENTS := 6
+const CROWN_RINGS := 4
 
 
 ## Construye el bosque bajo [param parent]. [param occupied] son las piezas (x, z, radio). Devuelve
@@ -159,8 +162,8 @@ static func _add_parts(root: Node3D, forest: ForestData, trees: Array[Dictionary
 	crown.material = forest.foliage
 	crown.radius = CROWN_SHAPE.x
 	crown.height = CROWN_SHAPE.y
-	crown.radial_segments = RADIAL_SEGMENTS + 4
-	crown.rings = RADIAL_SEGMENTS - 2
+	crown.radial_segments = CROWN_SEGMENTS
+	crown.rings = CROWN_RINGS
 	var names: Array[String] = ["PineLow", "PineMid", "PineTop"]
 	var chunks := _chunks(trees, forest.chunk_size)
 	for chunk_index: int in chunks.size():

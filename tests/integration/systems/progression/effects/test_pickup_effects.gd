@@ -57,6 +57,28 @@ func test_the_magnet_attracts_all_the_experience() -> void:
 	assert_true(far.attracted, "esté donde esté")
 
 
+func test_the_magnet_also_works_after_the_boss() -> void:
+	var collector := Node3D.new()
+	add_child_autofree(collector)
+	var stats := StatsComponent.new()
+	var progression := ProgressionData.new()
+	progression.pickup_range = 1.0
+	stats.sources.append(progression)
+	add_child_autofree(stats)
+	var field := PickupField.new()
+	field.collector = collector
+	field.collector_stats = stats
+	add_child_autofree(field)
+	var gem := field.drop(XP_GEM, Vector3(30.0, 0.0, 0.0), 1.0)
+	var magnet := MagnetEffect.new()
+	magnet.reward = &"magnet"
+	magnet.field = field
+	magnet.boss_delay = 0.0
+	add_child_autofree(magnet)
+	EventBus.boss_defeated.emit(&"", 0.0, 0.0)
+	assert_true(gem.attracted, "al vencer al jefe, la experiencia viene sola")
+
+
 func test_the_bomb_hits_only_nearby_enemies() -> void:
 	var center := Node3D.new()
 	add_child_autofree(center)

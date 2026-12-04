@@ -20,6 +20,10 @@ extends Node
 @export_range(0.1, 5.0, 0.1, "suffix:m") var clearance: float = 0.8
 ## Sitios que prueba antes de quedarse con el último suelo que encontró.
 @export_range(1, 64, 1) var attempts: int = 12
+## Qué llano tiene que ser el suelo donde aparece (la y de su normal: 1 = llano del todo).
+@export_range(0.0, 1.0, 0.05) var min_up: float = 0.7
+## Cuánto por encima del suelo mira si hay hueco, para no contar el propio suelo como obstáculo.
+@export_range(0.0, 2.0, 0.05, "suffix:m") var clearance_lift: float = 0.3
 
 ## Azar del sitio (y de lo que ofrece el heraldo). Si no se asigna antes de entrar en el árbol, el
 ## flujo de apuestas de Rng.
@@ -84,7 +88,7 @@ func _find_spot() -> Vector3:
 			continue
 		var spot: Vector3 = ground.position
 		fallback = spot
-		if (ground.normal as Vector3).y > 0.7 and _is_clear(space, spot):
+		if (ground.normal as Vector3).y > min_up and _is_clear(space, spot):
 			return spot
 	return fallback
 
@@ -102,5 +106,5 @@ func _is_clear(space: PhysicsDirectSpaceState3D, spot: Vector3) -> bool:
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = sphere
 	query.collision_mask = ground_mask
-	query.transform = Transform3D(Basis.IDENTITY, spot + Vector3.UP * (clearance + 0.3))
+	query.transform = Transform3D(Basis.IDENTITY, spot + Vector3.UP * (clearance + clearance_lift))
 	return space.intersect_shape(query, 1).is_empty()

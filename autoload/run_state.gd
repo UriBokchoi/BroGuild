@@ -19,6 +19,9 @@ var bonuses: StatModifierSet
 ## Lo que aún no se ha desbloqueado con misiones (armas y personajes): no sale en la partida. Lo pone
 ## Game al empezar cada partida.
 var locked: Array[Resource] = []
+## «Volver a tirar» usados en la partida, al subir de nivel o en el círculo de setas: los dos
+## comparten precio, que sube con cada uso ([method LevelUpData.reroll_cost_at]).
+var rerolls: int = 0
 
 
 ## Empieza una partida nueva. Si ya había una, la termina antes (reinicio).
@@ -26,6 +29,7 @@ func start_run(new_seed: int) -> void:
 	if is_running:
 		end_run()
 	run_seed = new_seed
+	rerolls = 0
 	Rng.seed_run(new_seed)
 	is_running = true
 	EventBus.run_started.emit(new_seed)

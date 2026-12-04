@@ -2,7 +2,9 @@ class_name ItemChoicePanel
 extends ModalPanel
 ## Elegir un objeto pasivo (el círculo de setas, EventBus.item_choice_offered): pausa el juego, pide
 ## el cursor y muestra una carta por objeto y un botón para pedir otros por oro, cada vez más caro en
-## la partida. Hay que elegir: Esc no la salta. El elegido va a los objetos del jugador.
+## la partida: el mismo precio que al subir de nivel, que sube con los dos ([member RunState.rerolls]).
+## Hay que elegir: Esc no la salta. El elegido va a los objetos del jugador y su icono vuela desde la
+## carta hasta la barra de objetos (EventBus.upgrade_taken). Las cartas se reparten una tras otra.
 
 ## Adonde va el objeto elegido (los objetos del jugador; su Suerte ayuda al volver a tirar).
 @export var inventory: PassiveInventory
@@ -10,16 +12,16 @@ extends ModalPanel
 @export var wallet: WalletComponent
 ## De dónde salen los objetos al volver a tirar (el del círculo de setas).
 @export var pool: ItemPool
-## Oro que cuesta el primer «volver a tirar» de la partida y cuánto se multiplica con cada uso.
-@export_range(0, 1000, 1, "or_greater") var reroll_cost: int = 0
-@export_range(1.0, 5.0, 0.05) var reroll_growth: float = 1.0
+## De dónde sale el precio de volver a tirar: el de subir de nivel.
+@export var level_up: LevelUpData
+## Color con el que vuela un objeto sin rareza.
+@export var plain_color: Color = Color.WHITE
 
 ## Azar de los objetos nuevos. Si no se asigna antes de entrar en el árbol, el flujo de apuestas de
 ## Rng.
 var rng: RandomNumberGenerator
 
-## Veces que se volvió a tirar en la partida (sube el coste).
-var _rerolls: int = 0
+
 ## Objetos que se enseñan ahora y los que pueden salir.
 var _shown: Array[PassiveItemData] = []
 var _catalog: Array[PassiveItemData] = []
@@ -55,7 +57,7 @@ func open(items: Array[PassiveItemData]) -> void:
 func reroll() -> bool:
 	if not is_open() or pool == null or wallet == null or not wallet.spend(current_reroll_cost()):
 		return false
-	_rerolls += 1
+	RunState.rerolls += 1
 	var fresh := _catalog.filter(func(item: PassiveItemData) -> bool: return not _shown.has(item))
 	var catalog: Array[PassiveItemData] = []
 	catalog.assign(fresh if fresh.size() >= _shown.size() else _catalog)
@@ -66,7 +68,7 @@ func reroll() -> bool:
 
 ## Oro que cuesta volver a tirar ahora.
 func current_reroll_cost() -> int:
-	return roundi(reroll_cost * pow(reroll_growth, _rerolls))
+	return level_up.reroll_cost_at(RunState.rerolls) if level_up else 0
 
 
 ## ¿Se puede volver a tirar ahora (hay con qué y oro suficiente)?
@@ -76,9 +78,13 @@ func can_reroll() -> bool:
 
 ## Se queda con [param item] y cierra.
 func choose(item: PassiveItemData) -> void:
+	var card := _card_of(item)
+	var from := card.get_global_rect().get_center() if card else Vector2.ZERO
 	if is_instance_valid(inventory):
 		inventory.add(item)
 	_set_open(false)
+	if card:
+		EventBus.upgrade_taken.emit(item, item.icon, item.rarity.color if item.rarity else plain_color, from)
 
 
 ## Cartas que muestra ahora (para tests).
@@ -89,14 +95,22 @@ func get_cards() -> Array[ItemChoiceCard]:
 	return cards
 
 
+func _card_of(item: PassiveItemData) -> ItemChoiceCard:
+	for card: ItemChoiceCard in get_cards():
+		if card.item == item:
+			return card
+	return null
+
+
 func _show(items: Array[PassiveItemData]) -> void:
 	_shown = items.duplicate()
 	for card: Node in _cards.get_children():
 		card.free()
-	for item: PassiveItemData in items:
-		var card := ItemChoiceCard.new(item, inventory.stats if is_instance_valid(inventory) else null)
-		card.pressed.connect(choose.bind(item))
+	for index: int in items.size():
+		var card := ItemChoiceCard.new(items[index], inventory.stats if is_instance_valid(inventory) else null)
+		card.pressed.connect(choose.bind(items[index]))
 		_cards.add_child(card)
+		UiMotion.deal(card, UiMotion.DATA.deal_stagger * index)
 	var cost := current_reroll_cost()
 	_reroll.text = tr(&"ITEM_CHOICE_REROLL") % cost
 	_reroll.disabled = pool == null or wallet == null or wallet.get_gold() < cost

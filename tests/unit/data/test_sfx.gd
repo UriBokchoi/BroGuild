@@ -29,7 +29,10 @@ func test_every_cue_has_sound() -> void:
 func test_every_pickup_has_a_sound() -> void:
 	for pickup: Resource in ResourceDir.load_all(PICKUPS_DIR, PickupData):
 		var reward: StringName = (pickup as PickupData).reward
-		assert_true(BANK.pickups.has(reward), "%s: no suena al recogerlo" % reward)
+		if BANK.silent_pickups.has(reward):
+			assert_false(BANK.pickups.has(reward), "%s: no debería sonar" % reward)
+		else:
+			assert_true(BANK.pickups.has(reward), "%s: no suena al recogerlo" % reward)
 	assert_true(BANK.pickups.has(BANK.streak_reward), "la racha es de un recogible que suena")
 
 

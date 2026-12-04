@@ -5,8 +5,6 @@ extends Resource
 
 ## Nombre (clave de traducción, p. ej. «Tier 2 · Otoño»): sale al entrar y al elegir nivel.
 @export var name_key: StringName = &""
-## Cómo se gana si se elige este tier (clave de traducción, para la selección de nivel).
-@export var goal_key: StringName = &""
 ## El mapa: una escena con raíz [LevelMap].
 @export var map: PackedScene
 ## Dificultad que suma mientras se juega, además de la que sube con el tiempo.

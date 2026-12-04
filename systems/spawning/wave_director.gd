@@ -41,6 +41,11 @@ var strength: float = 1.0:
 		strength = value
 		_stage_boost = null
 
+## Lo que se resta a la dificultad para leer las curvas: la que trae la partida de los tiers
+## anteriores (la pone [LevelStages]). La dificultad que se ve sigue subiendo, pero las oleadas de
+## cada tier cuentan desde donde empezó, para no saltar de golpe a lo de la prórroga.
+var difficulty_offset: float = 0.0
+
 ## Azar de las oleadas. Si no se asigna antes de entrar en el árbol, el flujo de oleadas de
 ## [code]Rng[/code].
 var rng: RandomNumberGenerator
@@ -78,7 +83,7 @@ func _physics_process(delta: float) -> void:
 	if floori(_elapsed) != floori(previous):
 		_tick_second()
 	_update_hordes(delta)
-	_pending += data.rate_at(get_difficulty(), _elapsed) * delta
+	_pending += data.rate_at(curve_difficulty(), _elapsed) * delta
 	while _pending >= 1.0:
 		if swarm.active_count() >= data.max_alive:
 			# En el máximo no se acumulan: al bajar, siguen al ritmo normal.
@@ -116,6 +121,12 @@ func is_running() -> bool:
 	return _running
 
 
+## Dificultad con la que se leen las curvas de las oleadas, del jefe y de los minibosses: la de ahora
+## menos [member difficulty_offset].
+func curve_difficulty() -> float:
+	return maxf(get_difficulty() - difficulty_offset, 0.0)
+
+
 ## Dificultad ahora: la stat [code]difficulty[/code] de [member difficulty_stats] (con la parte del
 ## tiempo) o, sin ellas, los minutos en marcha.
 func get_difficulty() -> float:
@@ -136,7 +147,7 @@ func spawn_elites(count: int) -> int:
 		return 0
 	var spawned := 0
 	for _elite: int in count:
-		var enemy := _spawn_at_difficulty(get_difficulty())
+		var enemy := _spawn_at_difficulty(curve_difficulty())
 		if enemy == null:
 			continue
 		enemy.promote(data.elite)
@@ -151,7 +162,7 @@ func spawn_elites(count: int) -> int:
 func spawn_around(enemy: EnemyData, center: Vector3, count: int, min_distance: float, max_distance: float) -> int:
 	if enemy == null:
 		return 0
-	var modifiers := data.scaling_at(get_difficulty()) if data else null
+	var modifiers := data.scaling_at(curve_difficulty(), enemy.scaling_power) if data else null
 	var spawned := 0
 	for _index: int in count:
 		if spawn_one_around(enemy, center, min_distance, max_distance, modifiers):
@@ -212,7 +223,7 @@ func _update_hordes(delta: float) -> void:
 	while _horde_pending >= 1.0 and _horde_left > 0:
 		_horde_pending -= 1.0
 		_horde_left -= 1
-		var enemy := _spawn_at_difficulty(get_difficulty())
+		var enemy := _spawn_at_difficulty(curve_difficulty())
 		if enemy and _horde_elites_left > 0 and data.elite:
 			enemy.promote(data.elite)
 			_horde_elites_left -= 1
@@ -224,7 +235,7 @@ func horde_left() -> int:
 
 
 func _spawn_one() -> bool:
-	var difficulty := get_difficulty()
+	var difficulty := curve_difficulty()
 	var spawned := _spawn_at_difficulty(difficulty)
 	if spawned == null:
 		return false
@@ -243,7 +254,7 @@ func _spawn_at_difficulty(difficulty: float) -> Enemy:
 	if not feet.is_finite():
 		return null
 	var spawned := swarm.spawn(enemy, feet)
-	spawned.boost(data.scaling_at(difficulty))
+	spawned.boost(data.scaling_at(difficulty, enemy.scaling_power))
 	spawned.boost(stage_boost())
 	return spawned
 

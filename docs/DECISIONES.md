@@ -1904,3 +1904,219 @@ Las nuevas van al final. Si una decisión se revierte, se añade otra que lo dig
   - El Guerrero pasa a azul. El Mago se queda lavanda, más claro que el morado del Brujo.
   - Para que la Furia no lo deje morir, la vida acepta un `death_guard` (quien decide si un golpe mortal no mata) y un `floor_health` (de qué vida no baja mientras le quede).
 - **Por qué:** lo pidió el diseñador. Las stats y las pasivas de Paladín y Brujo son mías, a falta de que las pruebe.
+
+## 2026-11-26 · Bro-monedas plateadas que vuelan
+- **Decisión:**
+  - Las bro-monedas son monedas plateadas de verdad. Al morir un élite, jefe o miniboss saltan una a una, vuelan solas hacia el jugador como el oro y cuentan al recogerlas, con su sonido.
+  - Las de cada jefe o miniboss van en su `EnemyData` (5 el Ent-renador y Mr. Brolympia, 3 el Trolleador); las de los élites, en `BroCoinData`.
+  - El HUD las cuenta encima del oro, en plata.
+  - El icono de la bro-moneda (pestaña «Mejoras») también es plateado.
+- **Por qué:** lo pidió el diseñador. Que las suelte el propio enemigo hace que se vean salir de él.
+
+## 2026-11-26 · En el menú, «Nivel»; dentro, «tier»
+- **Decisión:**
+  - En la selección de nivel, los tiers se llaman «Nivel 1, 2 y 3». Elegir el nivel 2 es jugar los tiers 1 y 2 seguidos; los objetivos lo explican («Dos tiers seguidos: …») y la fuerza se dice por tier.
+  - En la partida, el HUD dice los dos: «Nivel 2 · Tier 1 · Verano».
+  - Los récords dicen «Brosque · Nivel 2».
+- **Por qué:** lo pidió el diseñador: elegir «tier 2» y ver «Tier 1 · Verano» al empezar confundía.
+
+## 2026-11-26 · Bro-mejoras, secretos y avisos de lo desbloqueado
+- **Decisión:**
+  - La pestaña de mejoras permanentes se llama «Bro-mejoras» y cuesta un 50 % más: 15, 30, 50, 75 y 105 las stats; 30 a 150 el oro y los niveles máximos; 90 y 180 las ranuras; 150, 300 y 600 saltar y vetar.
+  - Lo que aún no se ha desbloqueado de los tipos secretos (personajes, runas y objetos: `secret_while_locked` en `data/content.tres`) sale como «???». Los personajes, en silueta y sin ficha, con lo que hay que hacer para desbloquearlos. Las armas se ven.
+  - Las misiones cumplidas se apuntan como «sin ver». El menú dice cuántas hay y la ventana de Misiones avisa de todo lo desbloqueado, aunque sea más de una cosa, y lo marca «¡Nuevo!» hasta que se cierra.
+  - El Bárbaro lleva pieles: cuello con mechones, capa de piel y cinturón con taparrabos. El Brujo, capa oscura, cuello con ribete rojo y pinchos y un cinturón con gema.
+  - Las filas de las listas de los menús salen de una pieza común (`RowParts`). Los números de la brújula, de la bola roja, de la fila de las Bro-mejoras y de la selección son parámetros. El perfil guarda y lee con funciones comunes.
+- **Por qué:** lo pidió el diseñador, que quiere pulir lo que hay en vez de añadir más. Lo nuevo (mejoras, misiones, tipos secretos) se añade solo con datos.
+
+## 2026-11-26 · Senderos pintados en la hierba
+- **Decisión:**
+  - Los caminitos de tierra dejan de ser piezas sueltas encima del suelo. Ahora la propia hierba (`grass.gdshader`) pinta tramos de sendero de tierra pisada: siguen las curvas de un ruido, solo se ven a tramos y el borde se rompe con el grano.
+  - Cada estación tiene su color de sendero: tierra en verano, más oscura en otoño y nieve pisada en invierno.
+  - Se borran `props/dirt_path.tscn` y `materials/dirt.tres`.
+- **Por qué:** lo pidió el diseñador: los caminitos quedaban feos, como pegados. Pintados en el suelo se ven naturales y no cuestan nada.
+
+## 2026-11-26 · Teclas que se cambian y sonido de fondo
+- **Decisión:**
+  - En Opciones → Controles, cada acción tiene su tecla en un botón: al pulsarlo, la siguiente tecla o botón del ratón es la nueva. Si otra acción la tenía, se cambian, así ninguna se queda sin tecla. Esc (la pausa) y la tecla de depuración no se cambian ni se pueden coger. El clic izquierdo y la rueda tampoco: son los de los menús.
+  - Las teclas cambiadas se guardan en las opciones (solo las cambiadas). Los avisos que dicen una tecla («E», «Mantén Tab», «Reintentar (R)») enseñan la nueva, con nombres en español («Espacio», «Mayús», «Clic derecho»).
+  - Cada mapa tiene su sonido de fondo, sintetizado como los demás: viento en bucle con rachas y llamadas de vez en cuando (pájaros en verano, un cuervo en otoño, el viento que silba en invierno; en la arena final, solo viento). El menú principal suena como el verano.
+  - El ROADMAP tenía pendientes cosas ya hechas: el resumen de partida (los resultados) y los desbloqueos (las misiones). Quedan marcadas.
+- **Por qué:** lo pidió el diseñador: acabar lo que había a medias. Los volúmenes del fondo están puestos a ojo, por debajo de los efectos; se retocan en `data/audio/ambient/`.
+
+## 2026-11-27 · Más dificultad y ajustes rápidos
+- **Decisión:**
+  - Todos los enemigos tienen más vida (un 25 %) y van algo más rápidos (un 7 %), y tienen resistencia al empuje: la parte del empuje de los golpes que se quitan de encima (15–25 % los normales, 60–75 % los jefes).
+  - Los Bro-tes, el Cardioadicto y el Murciébro tienen el triple de vida. Los dos últimos salen algo más (pesos 0,09 y 0,08) y escalan mejor que los demás: los multiplicadores de la dificultad, elevados a 1,2.
+  - Los jefes van más rápidos y son más grandes (×1,3; el Trolleador, ×1,25).
+  - Los tiers 2 y 3 son más duros: enemigos un 35 % y un 75 % más fuertes (antes, 20 % y 50 %). La arena final, como el tier 3.
+  - Las mejoras raras (verdes) salen un poco más: peso 30 (antes, 25).
+  - El área de las pesas pasa de 3,5 a 4,5 m.
+  - Al elegir mejora, las cartas de lo que ya tienes no repiten la descripción. La selección de nivel ya no dice el objetivo.
+  - Las bro-monedas no suenan al recogerlas (`SfxBank.silent_pickups`). El viento suena 12 dB más bajo.
+  - El invierno es menos blanco (menos exposición y nieve más gris) y sus senderos se ven más. Los muñecos de nieve, sin pesas.
+  - Un enemigo que muere mientras sale del suelo encoge desde el tamaño que tenía (antes, primero crecía).
+- **Por qué:** lo pidió el diseñador tras probar: el juego era fácil y algunas cosas molestaban. Los números son un primer paso; se ajustarán con las pruebas por personaje.
+
+## 2026-11-27 · Tiers que siguen, portal con E y aviso de lo desbloqueado
+- **Decisión:**
+  - Al pasar de tier, la dificultad no vuelve a 0: sigue (la de la fase y la del tiempo jugado) y sube de golpe 3. Para que no salte a lo de la prórroga, las curvas de las oleadas, del jefe y de los minibosses cuentan desde lo que se trae: el tier nuevo empieza como en el minuto 3, con sus enemigos más fuertes (su `strength`).
+  - El portal del jefe abierto se cruza con E («Cruzar el portal»), no al pisarlo.
+  - Al vencer al jefe de un tier, toda la experiencia vuela hacia el jugador (como el imán).
+  - El jefe que se queda a más de 40 m del jugador se hunde en el suelo y sale a 12 m de él.
+  - «Volver a tirar» tiene un solo precio en la partida: el del círculo de setas y el de subir de nivel suben juntos.
+  - Los textos de las misiones llevan huecos que se rellenan con sus datos (nivel, personaje, arma, enemigos). Lo secreto aún bloqueado sale como «???» (la misión del Bárbaro decía su nombre).
+  - Lo desbloqueado sale en los resultados en un aviso grande: «¡DESBLOQUEADO!», una carta por cosa nueva, confeti y sonido.
+- **Por qué:** lo pidió el diseñador. Lo de las curvas es mío: con la dificultad entera, el tier 2 empezaría en la prórroga del 1 (vida ×9 y subiendo), imposible.
+
+## 2026-11-27 · La bola roja, arreglada, y áreas que se ven en la nieve
+- **Decisión:**
+  - La bola roja tenía tres fallos: la esfera medía la mitad de lo que se creía (casi no se veía), estaba medio enterrada en el suelo y, si el jugador saltaba, el aviso se quedaba flotando. Ahora va al suelo bajo el jugador, la bola flota encima (opaca y con brillo), crece y late cada vez más deprisa, y un aro interior se llena hasta el borde para avisar de cuándo revienta.
+  - El Trolleador también la usa, y escupe tres bolas de fuego grandes seguidas.
+  - Los aros del suelo, el tajo de la espada y la explosión del bastón sumaban su luz a lo de detrás: sobre la nieve blanca no se veían. Ahora se mezclan con el suelo y los aros llevan un contorno oscuro.
+- **Por qué:** lo pidió el diseñador: la bola roja no funcionaba bien y en invierno casi no se veían las áreas.
+
+## 2026-11-27 · La racha pasa a ser el Día de paga
+- **Decisión:** el power-up de la racha se cambia por el Día de paga. Durante 30 s, los enemigos derrotados suben el multiplicador del oro (×1,5 al cogerlo; ×2,5, ×4 y ×6 a los 15, 40 y 80), y cada punto de dificultad suma un 5 % más. Solo el oro: ya no da experiencia ni Suerte, y un golpe no lo baja. Su modelo es una pila de monedas de oro con un billete.
+- **Por qué:** lo pidió el diseñador. Lo de quitar la bajada con los golpes es mío: el Día de paga premia matar, no castigar.
+
+## 2026-11-27 · Aviso de interactuar encima, niebla lejana y menos dibujo
+- **Decisión:**
+  - El aviso de «interactuar» flota encima de la cosa, siempre de frente a la cámara. En Opciones → Interfaz se puede volver a poner abajo.
+  - La niebla pasa a ser por profundidad: cerca se parece a la de antes y a cierta distancia lo tapa todo (260 m en verano, 240 en otoño, 200 en invierno y en la arena final). La cámara no dibuja más allá.
+  - La experiencia, el oro y las bro-monedas no se dibujan a más de 70 m de la cámara; los power-ups, a más de 120 m.
+- **Por qué:** lo pidió el diseñador, para ahorrar gráfica y memoria. Ocultar no libera memoria de verdad (lo que está en el pool sigue ahí), pero sí trabajo de la tarjeta gráfica, que es lo que se nota.
+
+## 2026-11-27 · Editor de interfaz
+- **Decisión:**
+  - En Opciones → Interfaz hay perfiles (el de serie y los que se creen, que copian el de ahora) y, por pantalla (menú principal, partida y pausa), cada parte con si se ve, su tamaño (de 0,5 a 1,5) y su opacidad (de 0,2 a 1). «De serie» deja el perfil limpio.
+  - Los botones del menú y de la pausa no se pueden ocultar: harían falta para salir.
+  - Ocultar solo hace transparente: lo que enseña o esconde cada parte (la barra del jefe, el cofre) sigue mandando.
+  - El menú principal y la pausa son de serie un 15 % más pequeños, encogiendo hacia sus bordes.
+  - Las partes se escalan desde un punto suyo (el borde en el que están) para que no se salgan de la pantalla.
+- **Por qué:** lo pidió el diseñador. Qué partes hay es mío: grupos que se entienden (oro, reloj, vida y stamina…), no cada etiqueta.
+
+## 2026-11-27 · Más trucos en la consola de depuración
+- **Decisión:** el panel F3 tiene una sección `tools`. Sus campos (oro, niveles y dificultad de más) no hacen nada hasta pulsar «actualizar», que los aplica todos a la vez. Además, listas para dar el arma, la runa o el objeto que se elija (o subirlo si ya se lleva), sacar el enemigo elegido (cuántos y si élites), curar, matar a todos y sacar al jefe.
+- **Por qué:** lo pidió el diseñador, para probar sin jugar partidas enteras.
+
+## 2026-11-27 · Pruebas de dificultad y equilibrio por personaje
+- **Decisión:**
+  - Con la simulación (`tools/sim_balance.gd`), el Pícaro casi no hacía daño a la horda (13 % de la media; al jefe, el que más). La daga rebota ahora a 4 enemigos (antes 2) y a 7 m: su daño a la horda sube de 76 a 130 por segundo y al jefe sigue igual. La explosión del bastón del Mago baja de 2,2 a 1,9 m (seguía muy por encima con la horda apretada de la simulación). Entre una ejecución y otra hay un 20 % de ruido: no se afina más fino.
+  - Al medir cuánta vida enemiga entra por segundo en cada tier salió un fallo del salto entre tiers: las oleadas de otoño e invierno tenían el codo de la prórroga en la dificultad 10, que con el salto de 3 llegaba en el minuto 7, antes que el jefe (unos 12.000 de vida por segundo en el minuto 9). Ahora sus curvas lo tienen en 13: la prórroga llega en el minuto 10 en los tres tiers.
+  - Vida que entra por segundo, minutos 1, 5 y 9: verano 62, 258 y 825; otoño 256, 869 y 1409; invierno 332, 1126 y 1826. Cada tier empieza por encima del inicio del anterior y acaba por encima de su final.
+- **Por qué:** lo pidió el diseñador (pruebas con cada personaje y números equilibrados). El análisis de Megabonk queda para cuando lo diga.
+
+## 2026-11-30 · La interfaz de siempre, con más carácter
+- **Decisión:**
+  - Fuera el estilo moderno: se pule el clásico.
+  - Todos los textos y las cajas llevan un contorno negro fino, para leerse sobre el escenario. Las barras (vida, stamina, experiencia y las de los jefes) tienen el borde negro.
+  - Las cajas tienen las esquinas biseladas, como placas, en vez de redondeadas; las monedas siguen redondas.
+  - Los botones son gruesos: contorno negro y un borde de abajo que se hunde al pulsarlos (el texto baja con él).
+  - Títulos y avisos (el nombre del juego, la victoria, las frases de muerte, la bienvenida, los avisos, el premio gordo) van en una letra más gruesa e inclinada. El reloj se queda como estaba (su letra, sin contorno).
+- **Por qué:** lo pidió el diseñador: que se vea bien y que tenga personalidad, que no parezca una interfaz de plantilla.
+
+## 2026-11-30 · Más feedback: tragaperras, cofres, Día de paga y modo diablo
+- **Decisión:**
+  - Tragaperras: los rodillos giran estirados; al pararse cada uno, salto, destello y tic. Ganar: destello dorado y monedas que saltan. Premio gordo: además sacudida y confeti. Perder o una maldición: sacudida y destello rojo.
+  - Cofres: la luz hace tic y salta en cada casilla; al final, cuando va lenta, cada paso sacude el panel. Al pararse, destello y chispas del color de la rareza; de legendario para arriba, confeti y sacudida.
+  - Día de paga: arriba, «DÍA DE PAGA ×2,5» con una barra que se vacía; llueven monedas por la pantalla (más a cada nivel) y el borde brilla en dorado. Al subir, saltan monedas y suena una caja registradora, cada vez más aguda.
+  - Modo diablo: «MODO DIABLO» con su barra; el jugador se tiñe de rojo con un borde encendido, le salen cuernos y suelta brasas; el borde de la pantalla late en rojo como un corazón y suben brasas. Suena un gruñido al cogerlo. La bebida avisa de lo que le queda (`power_up_timer`).
+  - Piezas comunes para lo que venga: `UiMotion.shake` y `flash`, `UiBursts` (confeti, monedas y chispas), `TimerMeter` y `PowerUpAura`.
+- **Por qué:** lo pidió el diseñador: le gustó el aviso de lo desbloqueado y quiere que lo demás se sienta igual, sobre todo el Día de paga y el modo diablo.
+
+## 2026-12-01 · Equilibrio con todo y estilo PS1 remasterizado
+- **Decisión (equilibrio):**
+  - Nuevas simulaciones: `tools/sim_content.gd` (el Guerrero con cada arma a nivel 1 y 10; lo que sube el daño cada runa a nivel 8 y cada objeto) y `tools/sim_waves.gd` (vida enemiga que entra por segundo en cada tier). `sim_balance.gd` y `sim_content.gd` comparten `tools/sim/sim_runner.gd`.
+  - Colonia: le faltaba la mejora de proyectiles (más pulsos), que tienen las demás armas. Con ella, a nivel 10 pasa del 59 % al 122 % de la media contra la horda y del 23 % al 52 % contra un solo enemigo (un aura: floja sola).
+  - Mal de ojo: daño 15 → 20, mejora de daño 3,5 → 4,5 y rebotes 2 → 4 (su explosión es solo con crítico, así que no ayudaba a la horda). El Brujo pasa del 41–74 % de la media contra la horda a ~100–120 %, y contra el jefe se queda en ~100 %.
+  - Daga: rebotes 4 → 7. El Pícaro sube contra la horda del 23–27 % al 33–34 % y sigue siendo el que más daña al jefe (126–142 %). Entre los dos escenarios, todos los personajes quedan entre el 80 % y el 120 % de la media.
+  - Multiplicidad a nivel 8 multiplica el daño ×11 contra la horda y ×5 contra el jefe (Fuerza, +89 %): el diseñador prefiere dejarla así, es la runa estrella.
+  - Objetos: la Mancuerna dorada (+1 proyectil) duplica el daño al empezar (con más proyectiles, cuenta menos); los demás de daño, de 0 a +40 %. Los de vida, oro o utilidad no se miden aquí.
+  - Tiers (vida/s en los minutos 1, 5 y 9): verano 76, 337 y 1140; otoño 330, 1166 y 1956; invierno 428, 1511 y 2536. Cada tier empieza por encima del inicio del anterior y crece.
+- **Decisión (estilo):** PS1 remasterizada: el mundo 3D pixelado (de serie, 360 líneas), con 32 tonos por canal (15 bits, como la PS1) y tramado Bayer 4 × 4; la interfaz por encima, nítida. Pocos polígonos (esferas 8 × 5, cilindros 8, cápsulas 8 × 2 y toros 12 × 6 como mucho: 235 mallas rebajadas, y las copas del bosque) y un grano pixelado de 32 × 32 en los materiales opacos (se aplica al aparecer, no en los archivos) y en el suelo (su shader). Sin bloom de más.
+- **Por qué así:**
+  - El pixelado es una capa de pantalla con el 3D a la resolución de sus píxeles (`scaling_3d_scale`): no hay que mover el mundo a un `SubViewport`, la interfaz no se toca y el 3D se dibuja a una novena parte de los píxeles (más FPS).
+  - El grano se pone al aparecer cada objeto y no en los ~160 materiales: así lo lleva también lo que se añada luego, y «Desactivado» deja el juego como antes.
+  - El sombreado por vértices (Gouraud, como la PS1) casi no se notaba con estas mallas, y es un ajuste global del proyecto: fuera.
+  - Los números de daño van en 3D: también se pixelan.
+- **Cómo se probó:** capturas antes y después en el Brosque; tests de los estilos, el grano (se pone, no a lo transparente, se quita), las opciones y los lados de las mallas.
+
+## 2026-12-01 · Estilo PS1: lo que importa, nítido
+- **Decisión:** el pixelado de toda la pantalla se veía borroso, y lo que importa para jugar (personaje, enemigos, recogibles) perdía detalle. Ahora solo se pixela el mundo: personaje, enemigos, recogibles y proyectiles se ven nítidos y sin grano. Fuera el tramado y los tonos de menos. Aún menos polígonos: esferas 6 × 4, cilindros 6, cápsulas 6 × 2 y toros 10 × 4 como mucho (269 mallas más), y el bosque con pinos y copas de 6 lados.
+- **Cómo:** el pixelado pasa de una capa 2D a un rectángulo 3D delante de todo, con prueba de stencil: los materiales de lo nítido escriben un 1 en el stencil (`RetroMaterials`, por el script de lo que los lleva: `RetroData.crisp_classes`) y el rectángulo no pinta esos píxeles. Las monedas y gemas lo escriben en su shader. Lo transparente (partículas, números de daño) va después del rectángulo, así que también sale nítido.
+- **Por qué así:** dibujar lo nítido en otra cámara rompía la oclusión con los árboles; con el stencil, cada cosa queda en su sitio y no hay que tocar escenas. A cambio, el 3D se dibuja otra vez a resolución completa (se pierde lo que se ganaba en FPS). Si un material lo comparten el mundo y algo nítido, gana lo nítido.
+- **Pendiente:** junto al borde de lo nítido, un bloque del mundo puede tomar su color; con estos tamaños no se nota.
+
+## 2026-12-01 · Opciones en pestañas y misión del Mal de ojo
+- **Decisión:** Opciones va en pestañas (Audio, Pantalla, Controles, Interfaz) en vez de una lista larga. El Mal de ojo deja de venir con el Brujo: se desbloquea derrotando a 3000 enemigos con el Brujo en una sola partida. El Brujo sigue empezando con él; lo que abre la misión es que salga al subir de nivel con los demás.
+- **Cómo:** `PageTabs` (`ui/widgets/`) hace una pestaña por cada página de la escena, con el título de su metadato `title_key`, con el mismo estilo que las del Archivo y Misiones. Al volver a abrir sigue en la última pestaña; al cambiar, sube el scroll y deja de esperar una tecla. El aviso de la ventana en el editor pasa a Pantalla. Los títulos son los de los antiguos encabezados.
+- **Por qué así:** se pidió pensando en que habrá más opciones: una pestaña nueva es una página más en la escena, sin tocar código. La lógica de las opciones sigue en un solo script (los tests valen tal cual); si crece mucho, se puede partir en un script por pestaña. `TabContainer` se descartó porque su estilo no casa con el resto de pestañas del juego.
+
+## 2026-12-01 · El orbe del bastón ya no atraviesa enemigos
+- **Problema:** el orbe atravesaba enemigos por dos causas. (1) Con Jolt, un rayo que sale desde dentro de una hurtbox no la ve: el enemigo pegado a ti (justo al que apunta, el más cercano) se lo tragaba sin explotar; lo mismo pasaba a la daga, el hacha y el Mal de ojo. (2) El rayo no tiene grosor: el orbe (0,2 m de radio, y con brillo) pasaba rozando sin chocar.
+- **Decisión:** el rayo de todos los proyectiles da también a quien tiene dentro (`hit_from_inside`). Y los proyectiles pueden tener grosor (`ProjectileStats.hit_radius`, 0 = rayo): el orbe barre una esfera de 0,3 m, algo más que el orbe que se ve, a favor del jugador.
+- **Cómo:** con grosor, cada tick mira primero si la esfera ya toca algo (`get_rest_info`) y, si no, la barre por el tramo (`cast_motion`). Hace falta ese primer paso porque el barrido de Jolt no ve lo que ya toca al empezar. Las demás armas siguen con rayo: son finas y su vuelo se ve bien así.
+- **Cómo se probó:** tests con física real: un muñeco pegado recibe el orbe y la daga, y un orbe lanzado a mano explota contra un muñeco que roza a 0,2 m (sin grosor, el test falla).
+
+## 2026-12-01 · Robo de vida, más flojo
+- **Problema:** el robo de vida curaba un % de todo el daño del golpe, también lo que sobra al matar. Con una build de mitad de partida (`sim_balance`: unos 20 000 de daño por segundo contra la horda) y Sed de sangre a nivel 8 (~2,7 %), curaba unos 540 de vida por segundo: inmortal. Ya se había bajado a la mitad una vez; bajar más los números no lo arregla, porque crece con el daño.
+- **Decisión:** cura un % de la vida que quita de verdad (`DamageInfo.dealt`, que pone `HealthComponent.take_damage`: sin lo que sobra al matar, y 0 contra lo inmortal). Así, contra la horda, lo que cura depende de la vida de los enemigos que matas, no de lo fuerte que pegas. Y menos por carta: Sed de sangre +0,25 % por nivel (antes 0,4; la común, +0,15) y las pesas +0,3 % (antes 0,5).
+- **Cuánto cura ahora** (Sed de sangre a nivel 8, ~1,7 %; vida enemiga que entra por segundo de `sim_waves`): unos 6 de vida por segundo contra la horda en el minuto 5 y unos 19 en el 9 (tier 1); contra el jefe, con 300–650 de daño por segundo, 5–11. Sin topes, como pide el diseñador: solo valores.
+
+## 2026-12-01 · Equilibrio con todo (2)
+- **Medido:** `sim_balance`, `sim_content` y `sim_waves` tras los últimos cambios. Las oleadas, igual. Los objetos, bien: los comunes suben el daño de 0 a +9 %; los grandes son los legendarios y míticos (Mancuerna dorada +100–118 %, Corona del Bro y Excalibro +25–33 %, Batido sospechoso +23 % con su pega).
+- **Decisión** (solo valores, sin topes ni pesos):
+  - **Bastón:** daño 26 → 21 y su mejora de daño 5 → 7. Al empezar era el arma más fuerte contra la horda (162 % de la media) y el Mago, el personaje más fuerte al empezar (177 % contra la horda; 132 % entre horda y jefe). Ahora: bastón a nivel 1, 134 % horda y 82 % jefe; a nivel 10 casi igual que antes (126 % y 86 %). El Mago al empezar, 153 % horda y 74 % jefe (114 % entre los dos); con la build, igual que antes.
+  - **Espada:** mejora de área +8 % → +5 % (la común, +3 %). A nivel 10 era la más fuerte contra la horda (152 %): ahora 144 %, y el jefe igual (104 %).
+  - **Ojo clínico:** daba +7 % de daño a nivel 8, frente al +45–71 % de las otras runas de daño. Ahora cada nivel da probabilidad de crítico (+5 % la rara; antes 1,5) y daño crítico (+25 %, nueva): +59 % contra la horda y +39 % contra el jefe. Además ayuda al Mal de ojo, que explota con los críticos.
+- **Cómo queda** (media entre horda y jefe): al empezar, todos los personajes entre el 83 % (Pícaro) y el 114 % (Mago); con la build, entre el 80 % (Paladín, el tanque) y el 118 % (Brujo).
+- **Sin tocar, a vigilar jugando:** el Pícaro hace un 34 % de la media contra la horda (es el que más pega al jefe, 131–146 %): al empezar en otoño o invierno entra más vida enemiga por segundo (330–428) de la que quita (205). El Mal de ojo, como segunda arma de otro personaje, se queda bajo (71–81 %): depende de los críticos (con el Ojo clínico, mejor). Multiplicidad, como está (decisión del diseñador).
+
+## 2026-12-03 · Conseguir mejoras, con fiesta; el oro del Día de paga, al momento
+- **Decisión:** conseguir una mejora se celebra como el Día de paga. Al subir de nivel, el título entra de golpe y las cartas se reparten; cada carta echa chispas de su rareza al pararse (más cuanto más rara), y las de leyenda o míticas, además, confeti, sacudida y el borde de la pantalla de su color. La elegida vuela con estela hasta su ranura del HUD, que salta y destella, y sale un aro de luz de su color alrededor del personaje. Igual al elegir objeto en el círculo de setas. En el Día de paga, el oro de los enemigos ya no cae como moneda: se suma al morir (con el multiplicador de ese momento) y su moneda vuela por la pantalla hasta el contador.
+- **Cómo:** dos señales nuevas. `gold_banked` la da el `LootDropper` en el Día de paga (con el oro por `pickup_collected`, como una moneda recogida: el monedero, el sonido y lo demás no cambian). `upgrade_taken` la dan los paneles al elegir, después de aplicar, para que la ranura ya exista. `HudFlights` (en el HUD) hace volar las dos cosas y `PowerUpFx` lanza el aro, teñido. El borde de la pantalla pasa a un widget (`EdgeGlow`) que usan el aura de los power-ups y el panel de subir de nivel. Los repartos y el título usan `UiMotion` (`deal`, `slam`), con sus tiempos en `data/ui/motion.tres`.
+- **Por qué así:** la parte visual va aparte de lo que pasa, por señales (regla 9): el juego no espera a que acabe un vuelo, la mejora se aplica al elegir y el panel se cierra igual que antes. Con muchas muertes a la vez, vuelan como mucho 24 monedas (de un pool), pero el oro entra entero. Las monedas que ya estaban en el suelo al empezar el Día de paga se recogen como siempre.
+
+## 2026-12-03 · Mando (1): botones, cámara y avisos
+- **Decisión:** el juego se juega con mando, con botones de estilo shooter (los eligió el diseñador): A saltar, B deslizar, X interactuar, RB dash, LT apuntar, RT fijar al jefe, Vista estadísticas, Menú pausa e Y reintentar. La cámara gira con el stick derecho, con su propia sensibilidad en Opciones. Los avisos dicen el botón del mando si es lo último que se ha tocado y, con un mando de PlayStation, sus nombres (Cruz, Círculo, L1, R2…).
+- **Cómo:** los botones están en el Input Map junto a las teclas (escritos con la API, con el editor cerrado; `device = -1`, cualquier mando). Mirar con el stick son cuatro acciones nuevas (`look_*`), porque el ratón mira moviéndose, sin acción. Teclado y mando son dos familias en `KeyBindings` y en las opciones guardadas (`bindings` y `pad_bindings`): cambiar una tecla ya no borra el botón del mando de la acción. `InputDevice` (en la escena `Game`) apunta qué se usa; lo apunta en `KeyBindings` (estado estático) para no añadir un autoload. El mando de PlayStation se reconoce por su nombre (`Input.get_joy_name`).
+- **Por qué así:** con el giro del stick elevado a una curva (2), empujar poco gira despacio y apuntar fino es fácil; a fondo gira 220°/s de lado y 140°/s en vertical. Lo que falta (menús, cambiar botones y vibración) va en sus propios pasos.
+
+## 2026-12-03 · Mando (2): menús y paneles de elegir
+- **Decisión:** B vuelve en todos los menús y cierra la pausa (pero no la abre: en la partida, B es deslizar). En los paneles de elegir, con el mando, la primera carta recibe el foco cuando se paran (mientras giran, nada) y A elige; en el doble o nada, el foco va a «Quedármela» y B deshace la elección. Los textos de la ruleta dicen el botón del mando («Pulsa A para parar la ruleta»).
+- **Cómo:** A y B se añaden a `ui_accept` y `ui_cancel` del proyecto: Godot 4.7 no los trae de serie (sí la cruceta y el stick en `ui_up`…). `InputActions.is_back` junta Esc y cancelar. El foco lo da `ModalPanel.focus_for_pad`.
+- **Por qué así:** las cartas no tenían foco a propósito: Espacio (saltar) también es aceptar, y una carta con foco se elegía sin querer al subir de nivel saltando. Por eso solo se da el foco con el mando, y solo cuando las cartas ya se pueden elegir (A también es saltar). La armería de práctica sigue sin foco (es una herramienta del gimnasio).
+
+## 2026-12-03 · Mando (3): cambiar los botones del mando
+- **Decisión:** en Opciones → Controles, cada acción tiene también su botón del mando, que se cambia igual que la tecla (el diseñador lo pidió así): se pulsa y se aprieta el botón o el gatillo nuevo; si otra acción lo tenía, se cambian. Menú (la pausa) no se puede coger y deja de esperar. Moverse va siempre con el stick izquierdo: su botón sale desactivado. «Teclas de serie» pasa a «Controles de serie» y deshace las dos cosas.
+- **Cómo:** la lista de teclas sale de `OptionsPanel` (ya pasaba de 500 líneas) a su propio script, `KeyBindingList`, en el nodo `%Keys`; el panel le delega cambiar, deshacer y dejar de esperar. La tecla de cada acción se lee siempre de su familia (`KeyBindings.current`), no de `label`, que con el mando enseñaría el botón.
+
+## 2026-12-03 · Mando (4): vibración
+- **Decisión:** el mando vibra con lo gordo: al recibir daño (corto y agudo), al subir de nivel (suave), al morir (largo y grave), con la bomba, con el premio gordo de la tragaperras y al vencer a un jefe. Opciones → Controles tiene «Vibración del mando» (0–100 %, de serie 100 %). Solo vibra si se juega con mando, y el mando que se usa.
+- **Cómo:** `Rumble` (en la escena `Game`) escucha el `EventBus` como el resto del juice (regla 9) y cada vibración es un `RumbleCue` en `data/vfx/rumble.tres`. El daño se saca de que baje la vida (`player_health_changed`); el primer aviso de cada partida no cuenta.
+- **Por qué así:** con la horda encima, el daño llega muy seguido: un golpe corto (0,12 s) no se convierte en un zumbido sin fin. Cuánto vibra cada cosa se ajusta en el `.tres` jugando.
+
+## 2026-12-03 · Habilidades (1): la base, Luz sagrada y Nova arcana
+- **Decisión** (el diseñador eligió el reparto, el botón y que empiecen listas): cada personaje tiene una habilidad que se lanza con Q (LB en el mando), lista al empezar la partida y con 3 min de recarga después (2:30 con la bro-mejora «Recarga de habilidad», 200 bro-monedas, precio provisional). El HUD la enseña abajo a la derecha sin números: un aro que se llena. Primeras: Luz sagrada (Paladín: vida llena y 5 s sin recibir daño) y Nova arcana (Mago: un 30 % de la vida a todo lo cercano y empujón).
+- **Cómo:** como las pasivas, cada habilidad es una escena (`CharacterAbility`) que pone `AbilityComponent` en el jugador; sus números van en la escena y sus efectos se encienden con su señal `used` (conectada en la escena, sin llamar a efectos desde el juego). La recarga es una stat (`ability_cooldown`), así que la bro-mejora es un modificador más. La Nova reutiliza la onda del jefe y del dash (`Shockwave`) con daño por parte de la vida máxima (`health_fraction`).
+- **Por qué así:** un % de la vida vale igual al principio que con la dificultad alta (como la bomba), pero a los jefes solo un 3 %: si no, cuatro novas matarían a cualquiera. La invulnerabilidad de la Luz sagrada no hace parpadear al jugador (el parpadeo es de los golpes); se ve la burbuja.
+
+## 2026-12-03 · Habilidades (2): Escudazo y Porrazo
+- **Decisión:** Escudazo (Guerrero): carga de 0,45 s a 24 m/s sin recibir daño; a cada enemigo que arrolla le quita un 20 % de su vida máxima (2 % a los jefes) y lo aparta. Porrazo (Bárbaro): salta, cae de golpe y suelta una onda que quita un 25 % (2,5 % a los jefes), empuja y aturde 2 s; los jefes no se aturden.
+- **Cómo:** la carga y el salto son estados de movimiento (regla 6), pero solo los tiene quien lleva la habilidad: la escena de la habilidad trae su estado y, al ponerla, se añade a la máquina del jugador (`StateMachine.add_state`; al quitarla, `remove_state`). La habilidad entra en él directamente: no responde a ninguna tecla. Aturdir es cosa del `EnemySwarm`, que ya sabía parar el tiempo: así, que se pase el aturdido no despierta a nadie con el tiempo parado, ni volver el tiempo a un aturdido. Lo pide el porrazo por el EventBus. La onda del porrazo es la de siempre (`Shockwave`), que ahora avisa de a quién alcanza (`hit`).
+- **Por qué así:** meter la carga del Guerrero en la máquina de todos los personajes ensuciaba el jugador; traerla con la habilidad la deja en su carpeta, con sus números. La cámara tiembla con los golpes fuertes de las habilidades por una señal (`player_blast`), como el resto del juice.
+
+## 2026-12-03 · Habilidades (3): Lluvia de dagas y Maldición
+- **Decisión:** Lluvia de dagas (Pícaro): 4 s de ráfagas de 8 dagas en círculo, cada una 11° girada, con el daño % y el crítico del jugador (12 de daño cada daga, sin rebotes). Maldición (Brujo): los enemigos a 25 m reciben un 50 % más de daño durante 10 s y se ven morados; los jefes también (es su forma de ayudar contra ellos).
+- **Cómo:** las dagas son un arma propia de la habilidad (la escena de la daga con un `WeaponData` dentro de la escena de la habilidad, así no sale al subir de nivel), desarmada para que solo dispare cuando llueve (`ProjectileWeapon.fire_toward`). El daño de más es una stat nueva de la vida (`vulnerability`, regla 7): la maldición le pone un modificador a cada enemigo y se lo quita al acabar. El morado es una capa encima de las mallas, como el destello de los golpes; al acabar vuelve la que tenían (el brillo de un élite).
+- **Por qué así:** con la stat, todo el daño (armas, ondas, sinergias) sube igual sin tocar cada arma. Si la maldición acaba justo mientras un golpe hace destellar al enemigo, el destello le devolvería el morado; por eso se espera a que acabe para devolver la capa buena.
+
+## 2026-12-03 · Selección de personaje y de nivel, para muchos personajes
+- **Decisión** (el diseñador eligió el diseño y los extras): los personajes van en una rejilla de retratos con scroll a la izquierda (cuatro por fila; caben decenas), sin contador de desbloqueados, con una casilla «Al azar» al final. La ficha (derecha) tiene scroll y «Elegir» siempre a la vista; enseña también la habilidad y la mejor partida del personaje. Los niveles, en una fila de tarjetas; debajo, la ficha del marcado con su mejor partida.
+- **Cómo:** `RunSetup` se queda con el flujo y reparte: `CharacterTile` (casilla), `CharacterSheet` (ficha) y `LevelCard` (tarjeta). La pantalla se diseña para 1152 × 648 (el tamaño base del proyecto): la rejilla (360) y la ficha (460) dejan un hueco para el modelo; con los niveles, la rejilla se va, el panel crece a 620 y la cámara se corre para que el modelo quede a la izquierda. Los récords salen de los diez mejores de la clasificación (`Leaderboard.best_with`, `best_on`): si un personaje no tiene partida entre ellos, no sale nada.
+- **Por qué así:** la lista de botones grandes no cabía con seis personajes y la ficha se cortaba por arriba y por abajo. Un personaje nuevo solo necesita su retrato (`CharacterData.icon`), que ya tenían todos para el Archivo.
+
+## 2026-12-04 · Plan tras probar (8): fuera los afijos y la Torre del Mago, después
+- **Decisión:** los élites con afijos (rápido, vampiro, explosivo…) se descartan: al diseñador no le gustan. Los élites se quedan como están (más grandes, más fuertes y a veces con cofre). Antes de la Torre del Mago van los «Pedidos tras probar (8)»; de la Torre, por ahora, solo ideas y conceptos (`docs/CONCEPTOS_TORRE.md`).
+- **Por qué:** decisión del diseñador. La Torre llega en su propia actualización (su Nivel 1, que se abre al pasarse el Nivel 2 del Brosque; personajes nuevos, skins con misiones y logo), con su plan en el ROADMAP.

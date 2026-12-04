@@ -19,15 +19,15 @@ emission_energy_multiplier = 4.0
 material = SubResource("Mat_body")
 radius = 0.22
 height = 0.44
-radial_segments = 14
-rings = 7
+radial_segments = 6
+rings = 4
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_cap"]
 material = SubResource("Mat_body")
 top_radius = 0.07
 bottom_radius = 0.08
 height = 0.08
-radial_segments = 10
+radial_segments = 6
 rings = 1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fuse"]
@@ -47,6 +47,7 @@ rings = 3
 
 [node name="Bomb" type="Node3D"]
 script = ExtResource("1_pickup")
+draw_distance = 120.0
 float_height = 0.6
 
 [node name="Model" type="Node3D" parent="."]

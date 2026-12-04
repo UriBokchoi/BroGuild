@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="UiElementCatalog" format=3 uid="uid://b44pb47frjn8l"]
+
+[ext_resource type="Script" uid="uid://dor6a6qxljyif" path="res://systems/settings/ui_element_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://c4isj2v0x64n" path="res://systems/settings/ui_element_data.gd" id="2_element"]
+
+[sub_resource type="Resource" id="Element_menu_list"]
+script = ExtResource("2_element")
+id = &"menu_list"
+name_key = &"UI_ELEMENT_MENU_LIST"
+screen = 0
+default_scale = 0.85
+can_hide = false
+
+[sub_resource type="Resource" id="Element_menu_records"]
+script = ExtResource("2_element")
+id = &"menu_records"
+name_key = &"UI_ELEMENT_MENU_RECORDS"
+screen = 0
+default_scale = 0.85
+
+[sub_resource type="Resource" id="Element_hud_currency"]
+script = ExtResource("2_element")
+id = &"hud_currency"
+name_key = &"UI_ELEMENT_HUD_CURRENCY"
+
+[sub_resource type="Resource" id="Element_hud_clock"]
+script = ExtResource("2_element")
+id = &"hud_clock"
+name_key = &"UI_ELEMENT_HUD_CLOCK"
+
+[sub_resource type="Resource" id="Element_hud_counters"]
+script = ExtResource("2_element")
+id = &"hud_counters"
+name_key = &"UI_ELEMENT_HUD_COUNTERS"
+
+[sub_resource type="Resource" id="Element_hud_stage"]
+script = ExtResource("2_element")
+id = &"hud_stage"
+name_key = &"UI_ELEMENT_HUD_STAGE"
+
+[sub_resource type="Resource" id="Element_hud_keys"]
+script = ExtResource("2_element")
+id = &"hud_keys"
+name_key = &"UI_ELEMENT_HUD_KEYS"
+
+[sub_resource type="Resource" id="Element_hud_loadout"]
+script = ExtResource("2_element")
+id = &"hud_loadout"
+name_key = &"UI_ELEMENT_HUD_LOADOUT"
+
+[sub_resource type="Resource" id="Element_hud_items"]
+script = ExtResource("2_element")
+id = &"hud_items"
+name_key = &"UI_ELEMENT_HUD_ITEMS"
+
+[sub_resource type="Resource" id="Element_hud_boss"]
+script = ExtResource("2_element")
+id = &"hud_boss"
+name_key = &"UI_ELEMENT_HUD_BOSS"
+
+[sub_resource type="Resource" id="Element_hud_vitals"]
+script = ExtResource("2_element")
+id = &"hud_vitals"
+name_key = &"UI_ELEMENT_HUD_VITALS"
+
+[sub_resource type="Resource" id="Element_hud_xp"]
+script = ExtResource("2_element")
+id = &"hud_xp"
+name_key = &"UI_ELEMENT_HUD_XP"
+
+[sub_resource type="Resource" id="Element_hud_compass"]
+script = ExtResource("2_element")
+id = &"hud_compass"
+name_key = &"UI_ELEMENT_HUD_COMPASS"
+
+[sub_resource type="Resource" id="Element_hud_crosshair"]
+script = ExtResource("2_element")
+id = &"hud_crosshair"
+name_key = &"UI_ELEMENT_HUD_CROSSHAIR"
+
+[sub_resource type="Resource" id="Element_hud_ability"]
+script = ExtResource("2_element")
+id = &"hud_ability"
+name_key = &"UI_ELEMENT_HUD_ABILITY"
+
+[sub_resource type="Resource" id="Element_pause_menu"]
+script = ExtResource("2_element")
+id = &"pause_menu"
+name_key = &"UI_ELEMENT_PAUSE_MENU"
+screen = 2
+default_scale = 0.85
+can_hide = false
+
+[sub_resource type="Resource" id="Element_pause_stats"]
+script = ExtResource("2_element")
+id = &"pause_stats"
+name_key = &"UI_ELEMENT_PAUSE_STATS"
+screen = 2
+default_scale = 0.85
+
+[resource]
+script = ExtResource("1_catalog")
+elements = Array[ExtResource("2_element")]([SubResource("Element_menu_list"), SubResource("Element_menu_records"), SubResource("Element_hud_currency"), SubResource("Element_hud_clock"), SubResource("Element_hud_counters"), SubResource("Element_hud_stage"), SubResource("Element_hud_keys"), SubResource("Element_hud_loadout"), SubResource("Element_hud_items"), SubResource("Element_hud_boss"), SubResource("Element_hud_vitals"), SubResource("Element_hud_xp"), SubResource("Element_hud_compass"), SubResource("Element_hud_crosshair"), SubResource("Element_hud_ability"), SubResource("Element_pause_menu"), SubResource("Element_pause_stats")])

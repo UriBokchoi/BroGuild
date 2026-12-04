@@ -17,7 +17,9 @@
 [ext_resource type="Environment" path="res://levels/brosque/environment.tres" id="23_environment"]
 [ext_resource type="PackedScene" path="res://levels/common/boundary/map_boundary.tscn" id="24_boundary"]
 [ext_resource type="PackedScene" path="res://vfx/juice/canopy_leaves/canopy_leaves.tscn" id="25_leaves"]
-[ext_resource type="PackedScene" path="res://levels/brosque/props/dirt_path.tscn" id="26_dirt_path"]
+[ext_resource type="Script" path="res://systems/audio/ambient_sound.gd" id="26_ambient_sound"]
+[ext_resource type="Resource" path="res://data/audio/ambient/brosque_summer.tres" id="27_ambient"]
+
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 material = ExtResource("1_grass")
@@ -47,10 +49,6 @@ script = ExtResource("12_entry")
 scene = ExtResource("21_puddle")
 count = 26
 
-[sub_resource type="Resource" id="Resource_dirt_paths"]
-script = ExtResource("12_entry")
-scene = ExtResource("26_dirt_path")
-count = 14
 
 [sub_resource type="Resource" id="Resource_keys"]
 script = ExtResource("12_entry")
@@ -138,7 +136,7 @@ min_center_distance = 34.0
 
 [node name="Puddles" type="Node3D" parent="."]
 script = ExtResource("11_scatter")
-entries = Array[ExtResource("12_entry")]([SubResource("Resource_puddles"), SubResource("Resource_dirt_paths")])
+entries = Array[ExtResource("12_entry")]([SubResource("Resource_puddles")])
 half_extent = Vector2(96, 96)
 clearance = 1.2
 min_spacing = 8.0
@@ -146,3 +144,7 @@ min_spacing = 8.0
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
 
+
+[node name="Ambient" type="Node" parent="."]
+script = ExtResource("26_ambient_sound")
+data = ExtResource("27_ambient")

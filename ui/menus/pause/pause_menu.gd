@@ -28,8 +28,9 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Con las opciones abiertas, Esc es suyo: vuelve a este menú.
-	if not event.is_action_pressed(InputActions.PAUSE) or _options.visible:
+	# Con las opciones abiertas, Esc es suyo: vuelve a este menú. Abierto, cancelar (B) también cierra.
+	var toggles := event.is_action_pressed(InputActions.PAUSE) or (visible and InputActions.is_back(event))
+	if not toggles or _options.visible:
 		return
 	if visible:
 		close()

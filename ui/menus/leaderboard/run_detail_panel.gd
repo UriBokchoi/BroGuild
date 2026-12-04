@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed(InputActions.PAUSE):
+	if visible and InputActions.is_back(event):
 		close()
 		get_viewport().set_input_as_handled()
 
@@ -141,7 +141,7 @@ func _category(category_id: StringName) -> ContentCategory:
 	return null
 
 
-## El mapa de [param record] y, si tiene, su tier («Brosque · T2»).
+## El mapa de [param record] y, si tiene, el nivel elegido («Brosque · Nivel 2»).
 func _level_text(record: RunRecord) -> String:
 	if record.level_name_key.is_empty():
 		return UNKNOWN

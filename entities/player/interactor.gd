@@ -1,7 +1,7 @@
 class_name Interactor
 extends Area3D
 ## La zona alrededor del jugador que detecta lo que se puede usar: elige lo más cercano, avisa al HUD
-## de qué se puede hacer y lo usa al pulsar «interactuar».
+## de qué es y qué se puede hacer y lo usa al pulsar «interactuar».
 
 ## Quien interactúa (el jugador): es lo que recibe el [Interactable].
 @export var body: Node3D
@@ -51,6 +51,7 @@ func _set_focus(target: Interactable) -> void:
 	_focus = target
 	if _focus:
 		_focus.set_focused(true)
+	EventBus.interaction_target_changed.emit(_focus)
 
 
 func _find_nearest() -> Interactable:

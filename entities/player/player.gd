@@ -1,8 +1,8 @@
 class_name Player
 extends CharacterBody3D
 ## El jugador: arma el contexto del movimiento, avanza su máquina de estados y mueve el cuerpo. Lleva
-## un personaje (stats, arma inicial, pasiva y aspecto) y avisa a la interfaz de lo que le pasa. Las
-## mecánicas van en sus estados y componentes, no aquí.
+## un personaje (stats, arma inicial, pasiva, habilidad y aspecto) y avisa a la interfaz de lo que le
+## pasa. Las mecánicas van en sus estados y componentes, no aquí.
 
 ## Modelo que viste con el color y las piezas de su personaje.
 @export var model: CharacterModel
@@ -15,6 +15,8 @@ extends CharacterBody3D
 @export var runes: RuneInventory
 ## Objetos pasivos (de los cofres).
 @export var items: PassiveInventory
+## La habilidad de su personaje.
+@export var abilities: AbilityComponent
 ## Cámara que se aleja con el nivel.
 @export var camera: CameraRig
 @export var input: PlayerInput
@@ -118,7 +120,7 @@ func teleport_to(feet: Vector3) -> void:
 	reset_physics_interpolation()
 
 
-## Le da el aspecto, el arma inicial y la pasiva de [param data].
+## Le da el aspecto, el arma inicial, la pasiva y la habilidad de [param data].
 func _equip(data: CharacterData) -> void:
 	model.dress(data)
 	if data.starting_weapon:
@@ -127,10 +129,12 @@ func _equip(data: CharacterData) -> void:
 		passive = data.passive.instantiate() as CharacterPassive
 		add_child(passive)
 		passive.activate(self)
+	abilities.equip(data)
 
 
-## Le quita el arma inicial y la pasiva de [param data].
+## Le quita el arma inicial, la pasiva y la habilidad de [param data].
 func _unequip(data: CharacterData) -> void:
+	abilities.unequip()
 	if data.starting_weapon:
 		weapons.remove(data.starting_weapon)
 	if passive:

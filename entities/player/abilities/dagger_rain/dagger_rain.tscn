@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player/abilities/dagger_rain/dagger_rain_ability.gd" id="1_ability"]
+[ext_resource type="Script" path="res://systems/combat/weapons/weapon_data.gd" id="2_data"]
+[ext_resource type="Script" path="res://systems/combat/weapons/dagger/dagger_stats.gd" id="3_stats"]
+[ext_resource type="PackedScene" path="res://systems/combat/weapons/dagger/dagger.tscn" id="4_dagger"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/abilities/dagger_rain.svg" id="5_icon"]
+[ext_resource type="Script" path="res://vfx/juice/power_up_fx/fx_burst.gd" id="6_burst"]
+[ext_resource type="Shader" path="res://vfx/shaders/ground_ring.gdshader" id="7_ring"]
+
+[sub_resource type="Resource" id="Resource_stats"]
+script = ExtResource("3_stats")
+bounce_range = 7.0
+projectile_speed = 26.0
+hit_radius = 0.3
+damage = 12.0
+cooldown = 1.0
+projectiles = 1
+burst_interval = 0.1
+area = 100.0
+duration = 0.8
+reach = 16.0
+knockback = 2.0
+
+[sub_resource type="Resource" id="Resource_weapon"]
+script = ExtResource("2_data")
+id = &"dagger_rain"
+name_key = &"ABILITY_DAGGER_RAIN_NAME"
+icon = ExtResource("5_icon")
+level_cap = 1
+scene = ExtResource("4_dagger")
+stats = SubResource("Resource_stats")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 0
+shader = ExtResource("7_ring")
+shader_parameter/color = Color(0.45, 1, 0.55, 1)
+shader_parameter/intensity = 1.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
+material = SubResource("ShaderMaterial_ring")
+size = Vector2(2, 2)
+
+[node name="DaggerRain" type="Node3D"]
+script = ExtResource("1_ability")
+id = &"dagger_rain"
+weapon_data = SubResource("Resource_weapon")
+duration = 4.0
+interval = 0.12
+daggers_per_volley = 8
+spin = 11.0
+
+[node name="Burst" type="Node3D" parent="." node_paths=PackedStringArray("rings")]
+script = ExtResource("6_burst")
+rings = [NodePath("Ring")]
+ring_radius = 4.0
+ring_time = 0.35
+ring_band = 0.1
+
+[node name="Ring" type="MeshInstance3D" parent="Burst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ring")
+
+[connection signal="used" from="." to="Burst" method="play"]

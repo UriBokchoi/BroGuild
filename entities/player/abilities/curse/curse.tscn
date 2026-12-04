@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player/abilities/curse/curse_ability.gd" id="1_ability"]
+[ext_resource type="Script" path="res://vfx/juice/power_up_fx/fx_burst.gd" id="2_burst"]
+[ext_resource type="Shader" path="res://vfx/shaders/ground_ring.gdshader" id="3_ring"]
+[ext_resource type="QuadMesh" path="res://vfx/particles/soft_dot_quad.tres" id="4_dot"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_curse"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.7, 0.15, 1, 0.45)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 0
+shader = ExtResource("3_ring")
+shader_parameter/color = Color(0.7, 0.2, 1, 1)
+shader_parameter/intensity = 2.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
+material = SubResource("ShaderMaterial_ring")
+size = Vector2(2, 2)
+
+[sub_resource type="Gradient" id="Gradient_smoke"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.8, 0.4, 1, 1, 0.35, 0.05, 0.5, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_smoke"]
+gradient = SubResource("Gradient_smoke")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_smoke"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 1.2
+emission_ring_inner_radius = 0.4
+direction = Vector3(0, 1, 0)
+spread = 25.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+damping_min = 1.0
+damping_max = 2.0
+scale_min = 0.25
+scale_max = 0.45
+color_ramp = SubResource("GradientTexture1D_smoke")
+
+[node name="Curse" type="Node3D"]
+script = ExtResource("1_ability")
+id = &"curse"
+radius = 25.0
+vulnerability = 50.0
+duration = 10.0
+overlay = SubResource("StandardMaterial3D_curse")
+hit_mask = 16
+max_results = 1024
+
+[node name="Burst" type="Node3D" parent="." node_paths=PackedStringArray("rings")]
+script = ExtResource("2_burst")
+rings = [NodePath("Ring")]
+ring_radius = 25.0
+ring_time = 0.6
+ring_band = 0.04
+
+[node name="Ring" type="MeshInstance3D" parent="Burst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ring")
+
+[node name="Smoke" type="GPUParticles3D" parent="Burst"]
+cast_shadow = 0
+emitting = false
+amount = 40
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.7
+fixed_fps = 0
+interpolate = false
+visibility_aabb = AABB(-3, -1, -3, 6, 8, 6)
+process_material = SubResource("ParticleProcessMaterial_smoke")
+draw_pass_1 = ExtResource("4_dot")
+
+[connection signal="used" from="." to="Burst" method="play"]

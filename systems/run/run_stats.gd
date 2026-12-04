@@ -1,6 +1,6 @@
 class_name RunStats
 extends RefCounted
-## Lo que pasó en una partida, para la pantalla de resultados (y más adelante el Archivo y el bote):
+## Lo que pasó en una partida, para la pantalla de resultados y los récords ([method RunRecord.create]):
 ## tiempo, nivel, enemigos y élites derrotados, oro ganado, daño infligido, si se venció al jefe su
 ## premio por rapidez y, en un nivel con tiers, hasta qué fase se llegó. Lo rellena un [RunRecorder].
 

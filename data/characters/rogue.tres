@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/props/rogue_scarf.tscn" id="7_scarf"]
 [ext_resource type="PackedScene" path="res://assets/models/props/rogue_belt.tscn" id="8_belt"]
 [ext_resource type="Texture2D" uid="uid://bcqbknd6ebwno" path="res://assets/textures/icons/characters/rogue.svg" id="98_icon"]
+[ext_resource type="PackedScene" path="res://entities/player/abilities/dagger_rain/dagger_rain.tscn" id="99_ability"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/abilities/dagger_rain.svg" id="100_ability_icon"]
 
 [sub_resource type="Resource" id="Resource_dagger_right"]
 script = ExtResource("5_attachment")
@@ -81,6 +83,10 @@ starting_weapon = ExtResource("3_weapon")
 passive = ExtResource("4_passive")
 passive_name_key = &"PASSIVE_LETHAL_NAME"
 passive_description_key = &"PASSIVE_LETHAL_DESCRIPTION"
+ability = ExtResource("99_ability")
+ability_icon = ExtResource("100_ability_icon")
+ability_name_key = &"ABILITY_DAGGER_RAIN_NAME"
+ability_description_key = &"ABILITY_DAGGER_RAIN_DESCRIPTION"
 attachments = Array[ExtResource("5_attachment")]([SubResource("Resource_dagger_right"), SubResource("Resource_dagger_left"), SubResource("Resource_scarf"), SubResource("Resource_belt")])
 air_jump_flip = true
 stat_modifiers = Array[ExtResource("2_modifier")]([SubResource("Resource_health"), SubResource("Resource_run"), SubResource("Resource_sprint"), SubResource("Resource_crit"), SubResource("Resource_stamina"), SubResource("Resource_air_jumps"), SubResource("Resource_regen")])

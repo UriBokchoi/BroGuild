@@ -15,6 +15,9 @@ var kind: StringName = &""
 ## ¿Puede disparar los efectos al golpear de los objetos ([OnHitEffects])? El daño de un efecto no:
 ## así no hay cadenas sin fin.
 var triggers_effects: bool = true
+## Vida que quitó de verdad, sin lo que sobra al matar (0 si se esquivó o el objetivo es inmortal).
+## Lo pone la vida que lo recibe ([method HealthComponent.take_damage]) antes de avisar del golpe.
+var dealt: float = 0.0
 
 
 static func create(damage: float, is_critical: bool = false, from: Node = null, push: Vector3 = Vector3.ZERO) -> DamageInfo:

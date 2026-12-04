@@ -15,6 +15,9 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+corner_detail = 2
+shadow_color = Color(0.03, 0.03, 0.05, 1)
+shadow_size = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7x11"]
 content_margin_left = 6.0
@@ -31,6 +34,9 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+corner_detail = 2
+shadow_color = Color(0.03, 0.03, 0.05, 1)
+shadow_size = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gi3jv"]
 content_margin_left = 6.0
@@ -43,6 +49,9 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+corner_detail = 2
+shadow_color = Color(0.03, 0.03, 0.05, 1)
+shadow_size = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hu0sw"]
 content_margin_left = 6.0
@@ -59,6 +68,9 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+corner_detail = 2
+shadow_color = Color(0.03, 0.03, 0.05, 1)
+shadow_size = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_todwi"]
 content_margin_left = 10.0
@@ -71,6 +83,9 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+corner_detail = 2
+shadow_color = Color(0.03, 0.03, 0.05, 1)
+shadow_size = 2
 
 [resource]
 default_font_size = 14

@@ -8,9 +8,10 @@
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("2_stats")
-explosion_radius = 2.2
+explosion_radius = 1.9
 projectile_speed = 15.0
-damage = 26.0
+hit_radius = 0.3
+damage = 21.0
 cooldown = 1.5
 projectiles = 1
 burst_interval = 0.25
@@ -22,7 +23,7 @@ knockback = 6.0
 [sub_resource type="Resource" id="Upgrade_damage"]
 script = ExtResource("90_upgrade")
 stat = &"damage"
-value = 5.0
+value = 7.0
 
 [sub_resource type="Resource" id="Upgrade_projectiles"]
 script = ExtResource("90_upgrade")

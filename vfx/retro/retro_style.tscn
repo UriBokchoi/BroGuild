@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vfx/retro/retro_style.gd" id="1_script"]
+[ext_resource type="Shader" path="res://vfx/retro/retro_screen.gdshader" id="2_shader"]
+[ext_resource type="Resource" path="res://data/vfx/retro.tres" id="3_data"]
+
+[sub_resource type="QuadMesh" id="Quad_screen"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="Material_screen"]
+render_priority = -128
+shader = ExtResource("2_shader")
+
+[node name="RetroStyle" type="Node" node_paths=PackedStringArray("screen")]
+script = ExtResource("1_script")
+data = ExtResource("3_data")
+screen = NodePath("Screen")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+extra_cull_margin = 16384.0
+gi_mode = 0
+mesh = SubResource("Quad_screen")
+material_override = SubResource("Material_screen")

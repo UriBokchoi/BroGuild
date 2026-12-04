@@ -19,6 +19,9 @@ signal main_menu_requested
 ## Una interfaz pide ([param wants_cursor] = true) o suelta el cursor del ratón. Mientras alguna
 ## lo pida, el ratón no se captura (lo gestiona MouseCapture).
 signal cursor_requested(requester: Object, wants_cursor: bool)
+## Han cambiado las teclas o los botones (en las opciones), o se pasó del teclado al mando o al revés:
+## los avisos que dicen una tecla la vuelven a leer.
+signal key_bindings_changed
 ## Cambió la stamina del jugador (cargas actuales, que pueden ser fraccionarias, y máximo).
 signal player_stamina_changed(charges: float, max_charges: int)
 ## Cambió la vida del jugador (actual y máxima).
@@ -33,6 +36,12 @@ signal enemy_damaged(position: Vector3, amount: float, info: DamageInfo)
 signal enemy_hit(target: Node3D, health: HealthComponent, info: DamageInfo, amount: float)
 ## Cambió lo que el jugador puede hacer con «interactuar» (clave de traducción; vacía = nada).
 signal interaction_prompt_changed(prompt_key: StringName)
+## Cambió con qué se interactuaría ahora (un [Interactable]; null, nada): el aviso flota encima.
+signal interaction_target_changed(target: Node3D)
+## Cambió algo de la interfaz en las opciones (dónde sale el aviso de interactuar…).
+signal interface_changed
+## Cambió el estilo retro en las opciones (pixelado y grano del mundo 3D).
+signal retro_style_changed
 ## Una tragaperras empezó a girar: sus datos (símbolos y ritmo) y lo que va a salir en cada rodillo.
 signal slot_spun(data: SlotMachineData, results: Array[SlotSymbol])
 ## Una tragaperras dio su resultado (o no se pudo pagar): el texto (clave; si lleva [code]%d[/code],
@@ -44,6 +53,8 @@ signal chest_opened
 ## Sale un objeto pasivo (de un cofre, del jefe): el HUD revela [param item] durante
 ## [param reveal_time] segundos y luego llega al jugador.
 signal item_revealed(item: PassiveItemData, reveal_time: float)
+## Los resultados enseñan [param count] cosas recién desbloqueadas (el aviso llamativo).
+signal unlocks_shown(count: int)
 ## No se pudo abrir un cofre: falta oro (cuesta [param cost]).
 signal chest_denied(cost: int)
 ## Murió [param enemy] (aún en su sitio, con su tipo y sus stats): botín, experiencia, Archivo…
@@ -56,6 +67,24 @@ signal enemy_vanished(enemy: Enemy)
 signal breakable_broken(data: BreakableData, at: Vector3)
 ## Se recogió un recogible que da [param reward] (p. ej. [code]experience[/code]) por [param amount].
 signal pickup_collected(reward: StringName, amount: float)
+## El oro de un enemigo muerto en [param at] entró directo, sin moneda que recoger (en el Día de
+## paga): su moneda vuela por el HUD hasta el oro.
+signal gold_banked(at: Vector3, amount: float)
+## Se cogió [param item] (un arma, una runa o un objeto) desde [param from] (su carta, en la pantalla):
+## su [param icon] vuela hasta su ranura del HUD y todo brilla de [param color] (el de su rareza).
+signal upgrade_taken(item: Resource, icon: Texture2D, color: Color, from: Vector2)
+## La habilidad del jugador ([param icon]; sin icono, no tiene) va por [param charge] de su recarga
+## (1: lista). Avisa a cada paso mientras se recarga.
+signal ability_changed(icon: Texture2D, charge: float)
+## El jugador lanzó su habilidad ([param ability_id]).
+signal ability_used(ability_id: StringName)
+## Un golpe fuerte del jugador que hace temblar la cámara [param trauma] (el porrazo, la nova).
+signal player_blast(trauma: float)
+## Algo pide aturdir a [param enemy] [param seconds] (el porrazo del Bárbaro): lo atiende el
+## [EnemySwarm].
+signal enemy_stun_requested(enemy: Enemy, seconds: float)
+## La habilidad del jugador ya está lista otra vez (no al empezar).
+signal ability_ready
 ## Cambió la experiencia del jugador ([param current] de [param needed]) o su nivel.
 signal player_xp_changed(current: float, needed: float, level: int)
 ## El jugador subió al nivel [param level].
@@ -89,6 +118,8 @@ signal boss_health_changed(current: float, maximum: float)
 ## victoria, [param seconds] lo que duró la partida y [param bonus] el multiplicador del premio por
 ## rapidez.
 signal boss_defeated(victory_key: StringName, seconds: float, bonus: float)
+## Cambiaron las bro-monedas ganadas en la partida (al recoger una).
+signal bro_coins_changed(coins: int)
 ## El portal del jefe se abrió (jefe vencido) en [param at]: cruzarlo pasa el nivel (la flecha lo
 ## señala).
 signal boss_portal_opened(at: Vector3)
@@ -127,9 +158,14 @@ signal time_stop_changed(active: bool)
 signal synergy_released(damage_stat: StringName, at: Vector3)
 ## Se ofrece elegir uno de [param items] (el círculo de setas): lo atiende el [ItemChoicePanel].
 signal item_choice_offered(items: Array[PassiveItemData])
-## La racha (el power-up) cambió: su multiplicador de ahora y los segundos que le quedan. Con
-## [param multiplier] 0, se acabó.
-signal streak_changed(multiplier: float, seconds_left: float)
+## El Día de paga (el power-up) cambió: su multiplicador del oro de ahora y los segundos que le
+## quedan. Con [param multiplier] 0, se acabó.
+signal payday_changed(multiplier: float, seconds_left: float)
+## Un power-up con tiempo ([param reward]: el de la bebida energética, el modo diablo) sigue: le quedan
+## [param seconds_left] de [param total]. Con 0, se acabó.
+signal power_up_timer(reward: StringName, seconds_left: float, total: float)
+## Avanza un paso algo que gira en el HUD (un rodillo que para, la luz del cofre): el tic.
+signal reel_ticked
 ## El jugador empezó o dejó de apuntar con el clic derecho (la mira del HUD).
 signal aim_changed(aiming: bool)
 ## El jugador fijó a [param target] como objetivo con el clic central (null: lo soltó).

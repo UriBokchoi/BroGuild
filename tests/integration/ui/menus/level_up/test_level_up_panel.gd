@@ -1,7 +1,8 @@
 extends GutTest
 ## Panel de subir de nivel con la ruleta: las cartas de mejora giran y se paran una tras otra; un
 ## clic las para todas; mientras giran no se puede volver a tirar, y luego sí si se puede pagar.
-## Prepararlo al cargar lo dibuja un momento sin abrirlo, y una subida de verdad lo cancela.
+## Prepararlo al cargar lo dibuja un momento sin abrirlo, y una subida de verdad lo cancela. La carta
+## elegida vuela a su ranura del color de su rareza (lo nuevo, del suyo).
 
 const PanelScene := preload("res://ui/menus/level_up/level_up_panel.tscn")
 const SWORD := preload("res://data/weapons/sword.tres")
@@ -18,6 +19,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	get_tree().paused = false
+	InputDevice.use(false)
 
 
 func test_cards_stop_one_after_another() -> void:
@@ -68,7 +70,8 @@ func test_big_cards_shrink_to_fit_the_screen() -> void:
 	]
 	_panel.open(options, 3, &"", 10, true)
 	_panel.stop_spins()
-	await get_tree().create_timer(UiMotion.DATA.appear_time + 0.1, true).timeout
+	# Tras aparecer y tras la sacudida de las de leyenda.
+	await get_tree().create_timer(maxf(UiMotion.DATA.appear_time, UiMotion.DATA.shake_time) + 0.1, true).timeout
 	var content := _panel.appear_root
 	var screen := content.get_viewport_rect()
 	var xform := content.get_global_transform_with_canvas()
@@ -76,6 +79,47 @@ func test_big_cards_shrink_to_fit_the_screen() -> void:
 	assert_true(screen.grow(1.0).encloses(drawn), "se ve entero: %s en %s" % [drawn, screen])
 	if content.size.y > screen.size.y:
 		assert_lt(_panel.get_fit(), 1.0, "más alto que la pantalla: encogido")
+
+
+func test_with_a_pad_the_first_card_gets_the_focus_when_they_stop() -> void:
+	InputDevice.use(true)
+	_panel.open(_options(), 3, &"", 10, true)
+	await wait_process_frames(1)
+	assert_string_contains((_panel.get_node(^"%Subtitle") as Label).text, tr(&"PAD_BUTTON_0"), "«Pulsa A para parar»")
+	assert_null(_panel.get_viewport().gui_get_focus_owner(), "mientras giran, nada")
+	_panel.stop_spins()
+	assert_true(_panel.get_cards()[0].has_focus(), "al pararse, la primera")
+
+
+func test_with_the_keyboard_nothing_gets_the_focus() -> void:
+	_panel.open(_options(), 3, &"", 10, true)
+	_panel.stop_spins()
+	await wait_process_frames(1)
+	assert_null(_panel.get_viewport().gui_get_focus_owner(), "Espacio no elige sin querer")
+	assert_eq((_panel.get_node(^"%Subtitle") as Label).text, "LEVEL_UP_CHOOSE")
+
+
+func test_the_chosen_card_flies_off_in_its_rarity_color() -> void:
+	_panel.open(_options(), 3, &"", 10, true)
+	_panel.stop_spins()
+	watch_signals(EventBus)
+	_panel.get_cards()[1].pressed.emit()
+	var taken: Array = get_signal_parameters(EventBus, "upgrade_taken")
+	var item: Resource = taken[0]
+	var icon: Texture2D = taken[1]
+	var color: Color = taken[2]
+	assert_eq(item, STAFF)
+	assert_eq(icon, STAFF.icon)
+	assert_eq(color, RARE.color)
+
+
+func test_something_new_flies_off_in_its_own_color() -> void:
+	var options: Array[LevelUpOption] = [LevelUpOption.create(STAFF, 1)]
+	_panel.open(options, 3, &"", 10, true)
+	watch_signals(EventBus)
+	_panel.get_cards()[0].pressed.emit()
+	var color: Color = get_signal_parameters(EventBus, "upgrade_taken")[2]
+	assert_eq(color, _panel.new_color)
 
 
 func _options() -> Array[LevelUpOption]:

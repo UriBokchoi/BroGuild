@@ -5,6 +5,9 @@ extends Node3D
 ## punto de aparición, y elige aquí sus oleadas, su jefe y sus mensajes (en un nivel con tiers se los
 ## pone LevelStages, mapa a mapa).
 
+## Grupo donde está (el panel de depuración lo busca ahí).
+const GROUP := &"run_systems"
+
 ## Oleadas de este nivel.
 @export var waves: WaveData
 ## Si las oleadas empiezan al cargar el nivel (en el gimnasio las empieza la campana).
@@ -33,6 +36,7 @@ extends Node3D
 
 
 func _enter_tree() -> void:
+	add_to_group(GROUP)
 	# Antes de que entren sus hijos: el jugador y el director arrancan ya con lo de este nivel.
 	if default_character:
 		player.character = default_character

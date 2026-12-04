@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://ui/menus/quests/quests_panel.gd" id="1_panel"]
 [ext_resource type="Resource" path="res://data/meta/quests.tres" id="2_catalog"]
+[ext_resource type="Resource" path="res://data/content.tres" id="3_content"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/ui/lock.svg" id="4_lock"]
 
 [node name="QuestsPanel" type="PanelContainer"]
 custom_minimum_size = Vector2(600, 0)
@@ -9,6 +11,8 @@ size_flags_horizontal = 4
 size_flags_vertical = 3
 script = ExtResource("1_panel")
 catalog = ExtResource("2_catalog")
+content = ExtResource("3_content")
+secret_icon = ExtResource("4_lock")
 
 [node name="Content" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -19,6 +23,13 @@ theme_type_variation = &"MenuList"
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 text = "QUESTS_TITLE"
+
+[node name="Notice" type="Label" parent="Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"GoldLabel"
+autowrap_mode = 3
 
 [node name="Tabs" type="HBoxContainer" parent="Content"]
 layout_mode = 2

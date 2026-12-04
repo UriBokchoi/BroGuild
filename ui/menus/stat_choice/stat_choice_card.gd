@@ -14,7 +14,8 @@ func _init(given: StatOffer, stats: StatsComponent = null) -> void:
 	offer = given
 	theme_type_variation = &"CardButton"
 	custom_minimum_size = Vector2(WIDTH, HEIGHT)
-	focus_mode = Control.FOCUS_NONE
+	# Con foco, para el mando; con teclado, el panel no se lo da (Espacio elegiría sin querer).
+	focus_mode = Control.FOCUS_ALL
 	var column := CardParts.column(self)
 	var rarity_label := CardParts.label(column, offer.rarity.name_key, &"StatGroupLabel")
 	rarity_label.add_theme_color_override(&"font_color", offer.rarity.color)

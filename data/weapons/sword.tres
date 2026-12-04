@@ -32,7 +32,7 @@ whole_numbers = true
 script = ExtResource("90_upgrade")
 stat = &"area"
 kind = 1
-value = 0.08
+value = 0.05
 
 [sub_resource type="Resource" id="Upgrade_cooldown"]
 script = ExtResource("90_upgrade")

@@ -1,18 +1,18 @@
-[gd_resource type="Resource" script_class="QuestCatalog" format=3]
+[gd_resource type="Resource" script_class="QuestCatalog" format=3 uid="uid://cf1e3y5mvmn81"]
 
-[ext_resource type="Script" path="res://systems/meta/quest_catalog.gd" id="1_catalog"]
-[ext_resource type="Script" path="res://systems/meta/quest_data.gd" id="2_quest"]
-[ext_resource type="Resource" path="res://data/weapons/sword.tres" id="3_sword"]
-[ext_resource type="Resource" path="res://data/weapons/hammer.tres" id="4_hammer"]
-[ext_resource type="Resource" path="res://data/weapons/axe.tres" id="5_axe"]
-[ext_resource type="Resource" path="res://data/characters/warrior.tres" id="6_warrior"]
-[ext_resource type="Resource" path="res://data/characters/mage.tres" id="7_mage"]
-[ext_resource type="Resource" path="res://data/weapons/evil_eye.tres" id="8_evil_eye"]
-[ext_resource type="Resource" path="res://data/runes/keen_eye.tres" id="9_keen_eye"]
-[ext_resource type="Resource" path="res://data/characters/paladin.tres" id="10_paladin"]
-[ext_resource type="Resource" path="res://data/characters/barbarian.tres" id="11_barbarian"]
-[ext_resource type="Resource" path="res://data/characters/warlock.tres" id="12_warlock"]
-[ext_resource type="Resource" path="res://data/runes/bloodlust.tres" id="13_bloodlust"]
+[ext_resource type="Script" uid="uid://dfgsymxghect0" path="res://systems/meta/quest_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" uid="uid://c0bj6bsy2mgpe" path="res://systems/meta/quest_data.gd" id="2_quest"]
+[ext_resource type="Resource" uid="uid://d3gftqdyp8ot8" path="res://data/weapons/sword.tres" id="3_sword"]
+[ext_resource type="Resource" uid="uid://bi83gvtxk11fx" path="res://data/weapons/hammer.tres" id="4_hammer"]
+[ext_resource type="Resource" uid="uid://b5j3k1spgipqb" path="res://data/weapons/axe.tres" id="5_axe"]
+[ext_resource type="Resource" uid="uid://bo1h0wxfvqesi" path="res://data/characters/warrior.tres" id="6_warrior"]
+[ext_resource type="Resource" uid="uid://bnbf3vkh7m48a" path="res://data/characters/mage.tres" id="7_mage"]
+[ext_resource type="Resource" uid="uid://44sb2jog5res" path="res://data/weapons/evil_eye.tres" id="8_evil_eye"]
+[ext_resource type="Resource" uid="uid://08xgy28t5ymq" path="res://data/runes/keen_eye.tres" id="9_keen_eye"]
+[ext_resource type="Resource" uid="uid://brnpk7j82t84x" path="res://data/characters/paladin.tres" id="10_paladin"]
+[ext_resource type="Resource" uid="uid://cs2anm6lxlxol" path="res://data/characters/barbarian.tres" id="11_barbarian"]
+[ext_resource type="Resource" uid="uid://doqdefbia1rfn" path="res://data/characters/warlock.tres" id="12_warlock"]
+[ext_resource type="Resource" uid="uid://4inrehako7wg" path="res://data/runes/bloodlust.tres" id="13_bloodlust"]
 
 [sub_resource type="Resource" id="Quest_hammer"]
 script = ExtResource("2_quest")
@@ -30,21 +30,6 @@ description_key = &"QUEST_AXE_DESC"
 rewards = Array[Resource]([ExtResource("5_axe")])
 character = ExtResource("6_warrior")
 player_level = 30
-
-[sub_resource type="Resource" id="Quest_warlock"]
-script = ExtResource("2_quest")
-id = &"warlock"
-description_key = &"QUEST_WARLOCK_DESC"
-rewards = Array[Resource]([ExtResource("12_warlock"), ExtResource("8_evil_eye")])
-character = ExtResource("7_mage")
-player_level = 30
-
-[sub_resource type="Resource" id="Quest_keen_eye"]
-script = ExtResource("2_quest")
-id = &"keen_eye"
-description_key = &"QUEST_KEEN_EYE_DESC"
-rewards = Array[Resource]([ExtResource("9_keen_eye")])
-kills = 2500
 
 [sub_resource type="Resource" id="Quest_paladin"]
 script = ExtResource("2_quest")
@@ -64,6 +49,29 @@ item = ExtResource("5_axe")
 item_level = 10
 needs_win = true
 
+[sub_resource type="Resource" id="Quest_warlock"]
+script = ExtResource("2_quest")
+id = &"warlock"
+description_key = &"QUEST_WARLOCK_DESC"
+rewards = Array[Resource]([ExtResource("12_warlock")])
+character = ExtResource("7_mage")
+player_level = 30
+
+[sub_resource type="Resource" id="Quest_evil_eye"]
+script = ExtResource("2_quest")
+id = &"evil_eye"
+description_key = &"QUEST_EVIL_EYE_DESC"
+rewards = Array[Resource]([ExtResource("8_evil_eye")])
+character = ExtResource("12_warlock")
+kills = 3000
+
+[sub_resource type="Resource" id="Quest_keen_eye"]
+script = ExtResource("2_quest")
+id = &"keen_eye"
+description_key = &"QUEST_KEEN_EYE_DESC"
+rewards = Array[Resource]([ExtResource("9_keen_eye")])
+kills = 2500
+
 [sub_resource type="Resource" id="Quest_bloodlust"]
 script = ExtResource("2_quest")
 id = &"bloodlust"
@@ -74,4 +82,4 @@ player_level = 50
 
 [resource]
 script = ExtResource("1_catalog")
-quests = Array[ExtResource("2_quest")]([SubResource("Quest_hammer"), SubResource("Quest_axe"), SubResource("Quest_paladin"), SubResource("Quest_barbarian"), SubResource("Quest_warlock"), SubResource("Quest_keen_eye"), SubResource("Quest_bloodlust")])
+quests = Array[ExtResource("2_quest")]([SubResource("Quest_hammer"), SubResource("Quest_axe"), SubResource("Quest_paladin"), SubResource("Quest_barbarian"), SubResource("Quest_warlock"), SubResource("Quest_evil_eye"), SubResource("Quest_keen_eye"), SubResource("Quest_bloodlust")])

@@ -2,7 +2,8 @@ class_name ResultsPanel
 extends CanvasLayer
 ## La pantalla del final de la partida: al morir o al ganar enseña lo que pasó (tiempo, nivel,
 ## enemigos, oro, daño y, si toca, el puesto en los récords) con una frase de muerte o el título de
-## la victoria. «Reintentar» empieza otra partida y «Salir» vuelve al menú.
+## la victoria. «Reintentar» empieza otra partida y «Salir» vuelve al menú. Si la partida desbloqueó
+## algo, encima sale el aviso llamativo ([UnlockPopup]).
 ##
 ## La muerte se atiende al final del fotograma: si esa muerte cuenta como victoria (en la prórroga,
 ## con el jefe vencido), la victoria llega antes y manda.
@@ -32,6 +33,7 @@ var _death_tint: Color = Color.BLACK
 @onready var _rows: GridContainer = %Rows
 @onready var _retry: Button = %Retry
 @onready var _quit: Button = %Quit
+@onready var _unlock_popup: UnlockPopup = %UnlockPopup
 
 
 func _ready() -> void:
@@ -105,9 +107,27 @@ func _show(title: String, style: StringName, tint: Color) -> void:
 	_title.theme_type_variation = style
 	_tint_material().set_shader_parameter(&"tint", tint)
 	_fill(recorder.stats if recorder else RunStats.new())
-	_retry.text = tr(&"RESULTS_RETRY") % InteractionPrompt.key_text(InputActions.RETRY)
+	_retry.text = tr(&"RESULTS_RETRY") % KeyBindings.label(InputActions.RETRY)
 	_set_open(true)
 	_retry.grab_focus()
+	_unlock_popup.show_unlocks(unlocked())
+	if _unlock_popup.visible:
+		_unlock_popup.closed.connect(_retry.grab_focus, CONNECT_ONE_SHOT)
+
+
+## Lo que desbloqueó la partida (lo de las misiones que cumplió), en orden.
+func unlocked() -> Array[Resource]:
+	var rewards: Array[Resource] = []
+	for quest: QuestData in recorder.completed_quests if recorder else []:
+		for reward: Resource in quest.rewards:
+			if reward:
+				rewards.append(reward)
+	return rewards
+
+
+## El aviso de lo desbloqueado (para tests).
+func get_unlock_popup() -> UnlockPopup:
+	return _unlock_popup
 
 
 func _fill(stats: RunStats) -> void:

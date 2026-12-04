@@ -1,6 +1,7 @@
 extends GutTest
-## El Trolleador Cara (miniboss del Brosque, raíz Boss) con física real: es jefe, trepa y tiene sus dos
-## ataques. El Porrazo marca en el suelo hasta dónde llega, levanta la porra mientras el aviso se
+## El Trolleador Cara (miniboss del Brosque, raíz Boss) con física real: es jefe, trepa, tiene sus tres
+## ataques (Porrazo, Salto y la bola roja) y dispara bolas de fuego. La bola roja va al suelo bajo el
+## objetivo aunque salte. El Porrazo marca en el suelo hasta dónde llega, levanta la porra mientras el aviso se
 ## abre y, al caer, daña una vez a lo que está dentro (su contacto × su factor), no a lo de fuera; al
 ## cortarlo, quita los avisos y baja la porra. Su modelo es el mismo que el de los trolls de piedra.
 
@@ -20,11 +21,13 @@ func before_each() -> void:
 	await wait_physics_frames(2)
 
 
-func test_is_a_boss_that_climbs_with_its_two_attacks() -> void:
+func test_is_a_boss_that_climbs_with_its_attacks_and_shoots() -> void:
 	assert_not_null(_boss, "su escena tiene raíz Boss")
 	assert_true(_boss.is_boss())
 	assert_true(_boss.get_node(^"Porrazo") is SlamAttack)
 	assert_true(_boss.get_node(^"Salto") is LeapAttack)
+	assert_true(_boss.get_node(^"BolaRoja") is ChargedOrbAttack, "también la bola roja")
+	assert_eq(TROLLEADOR.weapons.size(), 1, "dispara")
 	var stats := _boss.stats.get_resolved(EnemyStats) as EnemyStats
 	assert_gt(stats.climb_speed, 0.0, "trepa por las pesas")
 	assert_gt(_boss.wall_probe_reach, 1.15, "su sonda sale de su cuerpo")
@@ -109,3 +112,13 @@ func _add_ground() -> void:
 	shape.position = Vector3(0.0, -0.5, 0.0)
 	ground.add_child(shape)
 	add_child_autofree(ground)
+
+
+func test_the_red_orb_stays_on_the_ground_under_a_jumping_target() -> void:
+	var orb := _boss.get_node(^"BolaRoja") as ChargedOrbAttack
+	var target := _boss.global_position + Vector3(6.0, 3.0, 0.0)
+	orb.begin(target)
+	assert_almost_eq(orb.get_point().y, 0.0, 0.05, "en el suelo, no en el aire")
+	assert_gt(orb.orb.global_position.y, orb.get_point().y + orb.orb_height, "la bola flota encima")
+	orb.cancel()
+	assert_false(orb.charge_marker.visible, "al cortarlo, sin avisos")

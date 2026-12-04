@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://ui/hud/stamina_bar.gd" id="1_stamina"]
 [ext_resource type="Script" path="res://ui/hud/health_bar.gd" id="2_health"]
-[ext_resource type="Script" path="res://ui/hud/interaction_prompt.gd" id="3_prompt"]
+[ext_resource type="PackedScene" path="res://ui/hud/interaction_prompt.tscn" id="3_prompt"]
 [ext_resource type="Script" path="res://ui/hud/xp_bar.gd" id="4_xp"]
 [ext_resource type="Script" path="res://ui/hud/gold_counter.gd" id="5_gold"]
 [ext_resource type="Script" path="res://ui/hud/run_clock.gd" id="6_clock"]
@@ -21,14 +21,72 @@
 [ext_resource type="PackedScene" path="res://ui/hud/boss_bar.tscn" id="19_boss_bar"]
 [ext_resource type="Script" path="res://ui/hud/announcement_feed.gd" id="20_feed"]
 [ext_resource type="Script" path="res://ui/hud/crosshair.gd" id="21_crosshair"]
-[ext_resource type="Script" path="res://ui/hud/streak_meter.gd" id="22_streak"]
+[ext_resource type="Script" path="res://ui/hud/payday_meter.gd" id="22_payday"]
 [ext_resource type="Script" path="res://ui/hud/stage_label.gd" id="23_stage"]
 [ext_resource type="Script" path="res://ui/hud/kill_counter.gd" id="24_kills"]
 [ext_resource type="Texture2D" path="res://assets/textures/icons/ui/kills.svg" id="25_kills_icon"]
 [ext_resource type="Script" path="res://ui/hud/compass.gd" id="26_compass"]
+[ext_resource type="Script" path="res://ui/hud/bro_coin_counter.gd" id="27_bro_coins"]
+[ext_resource type="Script" path="res://ui/widgets/ui_element.gd" id="95_ui_element"]
+[ext_resource type="Script" path="res://ui/hud/devil_mode_meter.gd" id="97_devil_meter"]
+[ext_resource type="Script" path="res://ui/hud/power_up_aura.gd" id="98_aura"]
+[ext_resource type="Texture2D" path="res://assets/textures/fx/coin.svg" id="99_coin"]
+[ext_resource type="Script" path="res://ui/hud/hud_flights.gd" id="100_flights"]
+[ext_resource type="Script" path="res://ui/hud/ability_slot.gd" id="101_ability"]
 
 [node name="HUD" type="CanvasLayer"]
 layer = 10
+
+[node name="PaydayAura" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("98_aura")
+vignette_color = Color(1, 0.75, 0.2, 1)
+vignette_strength = 0.32
+vignette_pulse = 0.08
+strength_per_level = 0.06
+pulse_rate = 1.2
+particle_texture = ExtResource("99_coin")
+particle_amount = 18
+particles_per_level = 14
+particle_lifetime = 3.0
+particle_speed = Vector2(60, 160)
+particle_gravity = 260.0
+particle_size = Vector2(0.5, 0.9)
+burst_coins = 26
+
+[node name="DevilAura" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("98_aura")
+source = 1
+reward = &"energy"
+vignette_color = Color(0.9, 0.08, 0.02, 1)
+vignette_strength = 0.4
+vignette_pulse = 0.25
+pulse_rate = 1.6
+heartbeat = true
+punch_strength = 0.5
+particle_colors = Array[Color]([Color(1, 0.55, 0.1, 1), Color(1, 0.2, 0.05, 1), Color(1, 0.85, 0.3, 1)])
+particle_amount = 50
+particles_per_level = 0
+from_top = false
+particle_lifetime = 1.6
+particle_speed = Vector2(120, 260)
+particle_gravity = 120.0
+particle_size = Vector2(3, 6)
 
 [node name="Margin" type="MarginContainer" parent="."]
 anchors_preset = 15
@@ -49,7 +107,33 @@ theme_type_variation = &"HudTop"
 layout_mode = 2
 mouse_filter = 2
 
-[node name="GoldCounter" type="HBoxContainer" parent="Margin/Top/InfoRow"]
+[node name="Left" type="VBoxContainer" parent="Margin/Top/InfoRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"HudRight"
+
+[node name="BroCoinCounter" type="HBoxContainer" parent="Margin/Top/InfoRow/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"GoldRow"
+script = ExtResource("27_bro_coins")
+
+[node name="BroCoinIcon" type="PanelContainer" parent="Margin/Top/InfoRow/Left/BroCoinCounter"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"BroCoinIcon"
+
+[node name="BroCoinLabel" type="Label" parent="Margin/Top/InfoRow/Left/BroCoinCounter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BroCoinLabel"
+text = "0"
+
+[node name="GoldCounter" type="HBoxContainer" parent="Margin/Top/InfoRow/Left"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -57,14 +141,14 @@ mouse_filter = 2
 theme_type_variation = &"GoldRow"
 script = ExtResource("5_gold")
 
-[node name="CoinIcon" type="PanelContainer" parent="Margin/Top/InfoRow/GoldCounter"]
+[node name="CoinIcon" type="PanelContainer" parent="Margin/Top/InfoRow/Left/GoldCounter"]
 custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 theme_type_variation = &"CoinIcon"
 
-[node name="GoldLabel" type="Label" parent="Margin/Top/InfoRow/GoldCounter"]
+[node name="GoldLabel" type="Label" parent="Margin/Top/InfoRow/Left/GoldCounter"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"GoldLabel"
@@ -73,6 +157,7 @@ text = "0"
 [node name="RunClock" type="Label" parent="Margin/Top/InfoRow"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 0
 theme_type_variation = &"ClockLabel"
 text = "0:00"
 horizontal_alignment = 1
@@ -223,14 +308,21 @@ theme_type_variation = &"MiniBossValueLabel"
 custom_minimum_size = Vector2(320, 7)
 theme_type_variation = &"MiniBossHealthBar"
 
-[node name="StreakMeter" type="Label" parent="Margin/TopCenter/Column"]
+[node name="PaydayMeter" type="VBoxContainer" parent="Margin/TopCenter/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-theme_type_variation = &"BossNameLabel"
-theme_override_colors/font_color = Color(1, 0.6, 0.2, 1)
-horizontal_alignment = 1
-script = ExtResource("22_streak")
+mouse_filter = 2
+script = ExtResource("22_payday")
+color = Color(1, 0.78, 0.2, 1)
+
+[node name="DevilModeMeter" type="VBoxContainer" parent="Margin/TopCenter/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+script = ExtResource("97_devil_meter")
+color = Color(1, 0.22, 0.12, 1)
 
 [node name="AnnouncementFrame" type="PanelContainer" parent="Margin/TopCenter/Column"]
 layout_mode = 2
@@ -355,35 +447,10 @@ layout_mode = 2
 theme_type_variation = &"SlotResultLabel"
 horizontal_alignment = 1
 
-[node name="InteractionPrompt" type="PanelContainer" parent="Margin/Bottom/Column"]
+[node name="InteractionPrompt" parent="Margin/Bottom/Column" instance=ExtResource("3_prompt")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-mouse_filter = 2
-theme_type_variation = &"PromptPanel"
-script = ExtResource("3_prompt")
-
-[node name="Row" type="HBoxContainer" parent="Margin/Bottom/Column/InteractionPrompt"]
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"PromptRow"
-
-[node name="KeyCap" type="PanelContainer" parent="Margin/Bottom/Column/InteractionPrompt/Row"]
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_type_variation = &"KeyCap"
-
-[node name="PromptKey" type="Label" parent="Margin/Bottom/Column/InteractionPrompt/Row/KeyCap"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"KeyCapLabel"
-horizontal_alignment = 1
-
-[node name="PromptText" type="Label" parent="Margin/Bottom/Column/InteractionPrompt/Row"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"PromptLabel"
 
 [node name="HealthBar" type="ProgressBar" parent="Margin/Bottom/Column"]
 unique_name_in_owner = true
@@ -476,3 +543,132 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("21_crosshair")
+
+[node name="FloatingPrompt" parent="." instance=ExtResource("3_prompt")]
+unique_name_in_owner = true
+floating = true
+
+[node name="AbilitySlot" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -190.0
+offset_right = -28.0
+offset_bottom = -66.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+script = ExtResource("101_ability")
+
+[node name="AbilityRing" type="Control" parent="AbilitySlot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="AbilityKey" type="Label" parent="AbilitySlot"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LoadoutLevelLabel"
+horizontal_alignment = 1
+
+[node name="HudFlights" type="Control" parent="." node_paths=PackedStringArray("gold_target", "loadout", "passives")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("100_flights")
+gold_target = NodePath("../Margin/Top/InfoRow/Left/GoldCounter/CoinIcon")
+loadout = NodePath("../Margin/Top/LoadoutBar")
+passives = NodePath("../Margin/Top/PassiveBar")
+coin_texture = ExtResource("99_coin")
+
+[node name="UiElements" type="Node" parent="."]
+
+[node name="Currency" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_currency"
+target = NodePath("../../Margin/Top/InfoRow/Left")
+pivot = Vector2(0, 0)
+
+[node name="Clock" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_clock"
+target = NodePath("../../Margin/Top/InfoRow/RunClock")
+pivot = Vector2(0.5, 0)
+
+[node name="Counters" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_counters"
+target = NodePath("../../Margin/Top/InfoRow/Right")
+pivot = Vector2(1, 0)
+
+[node name="Stage" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_stage"
+target = NodePath("../../Margin/Top/StageLabel")
+pivot = Vector2(1, 0)
+
+[node name="Keys" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_keys"
+target = NodePath("../../Margin/Top/BossKeyCounter")
+pivot = Vector2(0, 0)
+
+[node name="Loadout" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_loadout"
+target = NodePath("../../Margin/Top/LoadoutBar")
+pivot = Vector2(0, 0)
+
+[node name="Items" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_items"
+target = NodePath("../../Margin/Top/PassiveBar")
+pivot = Vector2(0, 0)
+
+[node name="Boss" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_boss"
+target = NodePath("../../Margin/TopCenter/Column")
+pivot = Vector2(0.5, 0)
+
+[node name="Vitals" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_vitals"
+target = NodePath("../../Margin/Bottom/Column")
+pivot = Vector2(0.5, 1)
+
+[node name="Xp" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_xp"
+target = NodePath("../../Margin/Bottom/XpBar")
+pivot = Vector2(0.5, 1)
+
+[node name="Compass" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_compass"
+target = NodePath("../../Compass")
+pivot = Vector2(0, 1)
+
+[node name="Crosshair" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_crosshair"
+target = NodePath("../../Crosshair")
+pivot = Vector2(0.5, 0.5)
+
+[node name="Ability" type="Node" parent="UiElements" node_paths=PackedStringArray("target")]
+script = ExtResource("95_ui_element")
+id = &"hud_ability"
+target = NodePath("../../AbilitySlot")
+pivot = Vector2(1, 1)

@@ -7,7 +7,9 @@ extends Resource
 
 ## Identificador estable (el perfil guarda las cumplidas por él).
 @export var id: StringName = &""
-## Clave de traducción de lo que hay que hacer.
+## Clave de traducción de lo que hay que hacer. Los números y nombres salen de la condición
+## ([method describe]): [code]{level}[/code], [code]{character}[/code], [code]{item}[/code],
+## [code]{item_level}[/code] y [code]{kills}[/code].
 @export var description_key: StringName = &""
 ## Lo que desbloquea: [WeaponData] o [CharacterData] (el primero es el que se ve en «Misiones»).
 @export var rewards: Array[Resource] = []
@@ -39,6 +41,18 @@ func is_met_by(record: RunRecord) -> bool:
 	return record.won or not needs_win
 
 
+## Lo que hay que hacer, traducido y con los números y nombres de la condición. Los nombres que
+## [param is_hidden] diga (lo secreto aún bloqueado: recibe el recurso) salen como «???».
+func describe(is_hidden: Callable = Callable()) -> String:
+	return tr(description_key).format({
+		"level": player_level,
+		"item_level": item_level,
+		"kills": kills,
+		"character": _shown_name(character, is_hidden),
+		"item": _shown_name(item, is_hidden),
+	})
+
+
 ## ¿Desbloquea [param content]? (El mismo recurso o uno del mismo tipo con su id.)
 func unlocks(content: Resource) -> bool:
 	if content == null:
@@ -50,6 +64,15 @@ func unlocks(content: Resource) -> bool:
 		if same_kind and reward.get(&"id") == content.get(&"id"):
 			return true
 	return false
+
+
+## El nombre de [param content] traducido, o «???» si [param is_hidden] lo dice (vacío sin nada).
+static func _shown_name(content: Resource, is_hidden: Callable) -> String:
+	if content == null:
+		return ""
+	if is_hidden.is_valid() and is_hidden.call(content):
+		return TranslationServer.translate(&"QUESTS_SECRET")
+	return TranslationServer.translate(content.get(&"name_key") as StringName)
 
 
 ## Los nombres de lo que desbloquea, traducidos y juntos («Brujo y Mal de ojo»).

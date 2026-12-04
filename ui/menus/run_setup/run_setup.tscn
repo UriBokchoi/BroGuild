@@ -10,9 +10,13 @@
 [ext_resource type="PackedScene" path="res://entities/player/characters/model/character_model.tscn" id="8_model"]
 [ext_resource type="Script" path="res://vfx/juice/spin_bob.gd" id="9_spin"]
 [ext_resource type="Resource" path="res://data/meta/quests.tres" id="10_quests"]
+[ext_resource type="Resource" path="res://data/content.tres" id="14_content"]
 [ext_resource type="Resource" path="res://data/characters/paladin.tres" id="11_paladin"]
 [ext_resource type="Resource" path="res://data/characters/barbarian.tres" id="12_barbarian"]
 [ext_resource type="Resource" path="res://data/characters/warlock.tres" id="13_warlock"]
+[ext_resource type="Script" path="res://ui/menus/run_setup/character_sheet.gd" id="15_sheet"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/ui/lock.svg" id="16_lock"]
+[ext_resource type="Texture2D" path="res://assets/textures/icons/ui/random.svg" id="17_random"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.32, 0.45, 0.68, 1)
@@ -39,15 +43,23 @@ material = SubResource("StandardMaterial3D_ground")
 top_radius = 1.4
 bottom_radius = 1.6
 height = 0.3
-radial_segments = 32
+radial_segments = 6
 rings = 1
 
-[node name="RunSetup" type="Node3D" node_paths=PackedStringArray("model")]
+[node name="RunSetup" type="Node3D" node_paths=PackedStringArray("model", "camera")]
 script = ExtResource("1_setup")
 characters = Array[Resource]([ExtResource("2_warrior"), ExtResource("3_mage"), ExtResource("4_rogue"), ExtResource("11_paladin"), ExtResource("12_barbarian"), ExtResource("13_warlock")])
 quests = ExtResource("10_quests")
+content = ExtResource("14_content")
 levels = Array[Resource]([ExtResource("5_brosque"), ExtResource("6_tower"), ExtResource("7_dungeon")])
 model = NodePath("Model")
+camera = NodePath("Camera")
+camera_x_characters = 0.35
+camera_x_levels = 2.2
+tile_size = 80.0
+card_size = Vector2(170, 96)
+lock_icon = ExtResource("16_lock")
+random_icon = ExtResource("17_random")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_setup")
@@ -90,9 +102,8 @@ layout_mode = 2
 
 [node name="Side" type="VBoxContainer" parent="UI/Margin/Layout"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
-size_flags_vertical = 4
 theme_type_variation = &"MenuList"
 
 [node name="Title" type="Label" parent="UI/Margin/Layout/Side"]
@@ -100,14 +111,22 @@ layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 text = "SELECT_CHARACTER_TITLE"
 
-[node name="CharacterList" type="VBoxContainer" parent="UI/Margin/Layout/Side"]
+[node name="GridScroll" type="ScrollContainer" parent="UI/Margin/Layout/Side"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="CharacterGrid" type="GridContainer" parent="UI/Margin/Layout/Side/GridScroll"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"MenuList"
+theme_type_variation = &"TileGrid"
+columns = 4
 
 [node name="Back" type="Button" parent="UI/Margin/Layout/Side"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 theme_type_variation = &"SmallButton"
 text = "SELECT_BACK"
 
@@ -117,6 +136,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="UI/Margin/Layout"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -124,71 +144,122 @@ size_flags_vertical = 3
 [node name="Content" type="VBoxContainer" parent="UI/Margin/Layout/Panel"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_type_variation = &"MenuList"
 
 [node name="Info" type="VBoxContainer" parent="UI/Margin/Layout/Panel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("15_sheet")
+
+[node name="InfoScroll" type="ScrollContainer" parent="UI/Margin/Layout/Panel/Content/Info"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Sheet" type="VBoxContainer" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_type_variation = &"CardColumn"
 
-[node name="CharacterName" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="CharacterName" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 
-[node name="CharacterDescription" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="CharacterDescription" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatBaseLabel"
 autowrap_mode = 3
 
-[node name="StatsHeader" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="StatsHeader" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatGroupLabel"
 text = "SELECT_STATS"
 
-[node name="CharacterStats" type="VBoxContainer" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="CharacterStats" type="VBoxContainer" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatList"
 
-[node name="WeaponHeader" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="WeaponHeader" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatGroupLabel"
 text = "SELECT_WEAPON"
 
-[node name="WeaponRow" type="HBoxContainer" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="WeaponRow" type="HBoxContainer" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"GoldRow"
 
-[node name="WeaponIcon" type="TextureRect" parent="UI/Margin/Layout/Panel/Content/Info/WeaponRow"]
+[node name="WeaponIcon" type="TextureRect" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet/WeaponRow"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="WeaponName" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/WeaponRow"]
+[node name="WeaponName" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet/WeaponRow"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatNameLabel"
 
-[node name="PassiveHeader" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="PassiveHeader" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatGroupLabel"
 text = "SELECT_PASSIVE"
 
-[node name="PassiveName" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="PassiveName" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatNameLabel"
 
-[node name="PassiveDescription" type="Label" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="PassiveDescription" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StatBaseLabel"
 autowrap_mode = 3
 
-[node name="Choose" type="Button" parent="UI/Margin/Layout/Panel/Content/Info"]
+[node name="AbilityHeader" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatGroupLabel"
+
+[node name="AbilityRow" type="HBoxContainer" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"GoldRow"
+
+[node name="AbilityIcon" type="TextureRect" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet/AbilityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AbilityName" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet/AbilityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatNameLabel"
+
+[node name="AbilityDescription" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatBaseLabel"
+autowrap_mode = 3
+
+[node name="CharacterRecord" type="Label" parent="UI/Margin/Layout/Panel/Content/Info/InfoScroll/Sheet"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"StatValueLabel"
+autowrap_mode = 3
+
+[node name="Choose" type="Button" parent="UI/Margin/Layout/Panel/Content"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "SELECT_CHOOSE"
@@ -200,15 +271,34 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"MenuList"
 
+[node name="ChosenRow" type="HBoxContainer" parent="UI/Margin/Layout/Panel/Content/LevelPanel"]
+layout_mode = 2
+theme_type_variation = &"GoldRow"
+
+[node name="ChosenLabel" type="Label" parent="UI/Margin/Layout/Panel/Content/LevelPanel/ChosenRow"]
+layout_mode = 2
+theme_type_variation = &"StatGroupLabel"
+text = "SELECT_PLAYING_AS"
+
+[node name="ChosenName" type="Label" parent="UI/Margin/Layout/Panel/Content/LevelPanel/ChosenRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StatNameLabel"
+
 [node name="LevelTitle" type="Label" parent="UI/Margin/Layout/Panel/Content/LevelPanel"]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 text = "SELECT_LEVEL_TITLE"
 
-[node name="LevelList" type="VBoxContainer" parent="UI/Margin/Layout/Panel/Content/LevelPanel"]
+[node name="CardScroll" type="ScrollContainer" parent="UI/Margin/Layout/Panel/Content/LevelPanel"]
+custom_minimum_size = Vector2(0, 116)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="LevelCards" type="HBoxContainer" parent="UI/Margin/Layout/Panel/Content/LevelPanel/CardScroll"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_type_variation = &"MenuList"
+theme_type_variation = &"CardRow"
 
 [node name="LevelScroll" type="ScrollContainer" parent="UI/Margin/Layout/Panel/Content/LevelPanel"]
 layout_mode = 2
@@ -231,12 +321,6 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"CardRow"
 
-[node name="LevelGoal" type="Label" parent="UI/Margin/Layout/Panel/Content/LevelPanel/LevelScroll/LevelInfo"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_type_variation = &"ChestEffectLabel"
-autowrap_mode = 3
-
 [node name="LevelStrength" type="Label" parent="UI/Margin/Layout/Panel/Content/LevelPanel/LevelScroll/LevelInfo"]
 unique_name_in_owner = true
 visible = false
@@ -246,9 +330,15 @@ autowrap_mode = 3
 
 [node name="LevelLore" type="Label" parent="UI/Margin/Layout/Panel/Content/LevelPanel/LevelScroll/LevelInfo"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 theme_type_variation = &"ChestDescriptionLabel"
+autowrap_mode = 3
+
+[node name="LevelRecord" type="Label" parent="UI/Margin/Layout/Panel/Content/LevelPanel/LevelScroll/LevelInfo"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"StatValueLabel"
 autowrap_mode = 3
 
 [node name="LevelPlay" type="Button" parent="UI/Margin/Layout/Panel/Content/LevelPanel"]

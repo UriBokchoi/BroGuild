@@ -126,3 +126,15 @@ func test_movement_synergies_sound_by_their_damage_stat() -> void:
 	Sfx.reset()
 	EventBus.synergy_released.emit(&"dash_wave_damage", Vector3.ZERO)
 	assert_eq(Sfx.last_cue, _bank.synergies[&"dash_wave_damage"], "la onda del dash")
+
+
+func test_each_payday_level_rings_higher() -> void:
+	EventBus.payday_changed.emit(1.5, 30.0)
+	Sfx.reset()
+	EventBus.payday_changed.emit(2.5, 28.0)
+	assert_eq(Sfx.last_cue, _bank.payday_level)
+	var first := Sfx.last_pitch
+	Sfx.reset()
+	EventBus.payday_changed.emit(4.0, 20.0)
+	assert_gt(Sfx.last_pitch, first, "más agudo cada vez")
+	EventBus.payday_changed.emit(0.0, 0.0)

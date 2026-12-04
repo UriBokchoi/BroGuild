@@ -36,6 +36,11 @@ func show_item(item: PassiveItemData, count: int) -> void:
 		UiMotion.pop(slot)
 
 
+## La casilla de [param item] (o [code]null[/code]).
+func slot_of(item: PassiveItemData) -> Control:
+	return _slots.get(item.id)
+
+
 ## Ids de los objetos que se ven, en orden.
 func get_shown() -> Array[StringName]:
 	var shown: Array[StringName] = []

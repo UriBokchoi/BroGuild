@@ -69,6 +69,12 @@ func test_scaling_multiplies_each_stat_by_its_curve() -> void:
 	assert_almost_eq(modifiers.stat_modifiers[1].value, 2.0, 0.01)
 
 
+func test_an_enemy_that_scales_better_raises_the_multipliers() -> void:
+	_data.stat_scaling = [_scaling(&"max_health", 2.0, 6.0)]
+	var modifiers := _data.scaling_at(5.0, 1.5)
+	assert_almost_eq(modifiers.stat_modifiers[0].value, 8.0, 0.01, "4 elevado a 1,5")
+
+
 func test_no_scaling_gives_null() -> void:
 	assert_null(_data.scaling_at(5.0))
 

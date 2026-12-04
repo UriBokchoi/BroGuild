@@ -15,6 +15,9 @@ extends Resource
 @export var player_hurt: SoundCue
 @export var player_died: SoundCue
 @export var level_up: SoundCue
+## La habilidad otra vez lista, y lo que suena al lanzar cada una (por su id).
+@export var ability_ready: SoundCue
+@export var abilities: Dictionary[StringName, SoundCue] = {}
 
 @export_group("combat")
 @export var enemy_hit: SoundCue
@@ -33,6 +36,8 @@ extends Resource
 @export_group("pickups")
 ## Por la recompensa del recogible ([member PickupData.reward]: experience, gold, heal…).
 @export var pickups: Dictionary[StringName, SoundCue] = {}
+## Recogibles que no suenan a propósito (las bro-monedas: salen muchas a la vez de un jefe).
+@export var silent_pickups: Array[StringName] = []
 ## Recompensa que sube de tono si se recoge seguida (la experiencia).
 @export var streak_reward: StringName = &""
 ## Segundos entre una recogida y la siguiente para que cuente como seguida.
@@ -56,6 +61,8 @@ extends Resource
 @export var slot_results: Dictionary[StringName, SoundCue] = {}
 @export var slot_won: SoundCue
 @export var slot_jackpot: SoundCue
+## El aviso de lo desbloqueado en los resultados.
+@export var unlocks_shown: SoundCue
 
 @export_group("hordes")
 ## Aviso de que viene una horda (un cuerno de guerra).
@@ -72,6 +79,9 @@ extends Resource
 @export var double_lost: SoundCue
 ## Cada paso de una carta de la ruleta al girar (el tic-tic).
 @export var upgrade_spin_tick: SoundCue
+## Cada vez que sube el Día de paga, y cuántos semitonos más agudo suena en cada nivel.
+@export var payday_level: SoundCue
+@export_range(0, 12, 1) var payday_pitch_step: int = 0
 ## Una carta de la ruleta se para en su rareza.
 @export var upgrade_revealed: SoundCue
 ## Tono de [member upgrade_revealed] por rareza (su id): cuanto más rara, más agudo.

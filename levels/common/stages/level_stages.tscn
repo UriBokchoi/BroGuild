@@ -8,6 +8,7 @@ fade = NodePath("FadeLayer/Fade")
 fade_time = 0.4
 enter_time = 0.45
 enter_scale = 0.05
+tier_jump = 3.0
 
 [node name="FadeLayer" type="CanvasLayer" parent="."]
 layer = 60

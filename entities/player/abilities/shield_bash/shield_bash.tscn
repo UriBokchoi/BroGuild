@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player/abilities/shield_bash/shield_bash_ability.gd" id="1_ability"]
+[ext_resource type="Script" path="res://entities/player/abilities/shield_bash/charge_state.gd" id="2_charge"]
+[ext_resource type="Script" path="res://vfx/juice/power_up_fx/fx_burst.gd" id="3_burst"]
+[ext_resource type="Shader" path="res://vfx/shaders/ground_ring.gdshader" id="4_ring"]
+[ext_resource type="QuadMesh" path="res://vfx/particles/soft_dot_quad.tres" id="5_dot"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+render_priority = 0
+shader = ExtResource("4_ring")
+shader_parameter/color = Color(0.55, 0.75, 1, 1)
+shader_parameter/intensity = 1.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ring"]
+material = SubResource("ShaderMaterial_ring")
+size = Vector2(2, 2)
+
+[sub_resource type="Gradient" id="Gradient_sparks"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.9, 0.95, 1, 1, 0.45, 0.65, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sparks"]
+gradient = SubResource("Gradient_sparks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 0.4, 0)
+spread = 180.0
+flatness = 0.5
+initial_velocity_min = 5.0
+initial_velocity_max = 9.0
+gravity = Vector3(0, -6, 0)
+damping_min = 4.0
+damping_max = 6.0
+scale_min = 0.15
+scale_max = 0.28
+color_ramp = SubResource("GradientTexture1D_sparks")
+
+[node name="ShieldBash" type="Node3D" node_paths=PackedStringArray("movement_state")]
+script = ExtResource("1_ability")
+id = &"shield_bash"
+movement_state = NodePath("Charge")
+health_fraction = 0.2
+boss_health_fraction = 0.02
+reach = 1.8
+knockback = 18.0
+hit_mask = 16
+max_results = 128
+
+[node name="Charge" type="Node" parent="."]
+script = ExtResource("2_charge")
+committed = true
+speed = 24.0
+duration = 0.45
+
+[node name="Burst" type="Node3D" parent="." node_paths=PackedStringArray("rings")]
+script = ExtResource("3_burst")
+rings = [NodePath("Ring")]
+ring_radius = 2.5
+ring_time = 0.3
+ring_band = 0.15
+
+[node name="Ring" type="MeshInstance3D" parent="Burst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ring")
+
+[node name="Sparks" type="GPUParticles3D" parent="Burst"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+cast_shadow = 0
+emitting = false
+amount = 30
+lifetime = 0.5
+one_shot = true
+explosiveness = 1
+fixed_fps = 0
+interpolate = false
+visibility_aabb = AABB(-5, -2, -5, 10, 5, 10)
+process_material = SubResource("ParticleProcessMaterial_sparks")
+draw_pass_1 = ExtResource("5_dot")
+
+[connection signal="used" from="." to="Burst" method="play"]

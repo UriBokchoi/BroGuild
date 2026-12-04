@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud/interaction_prompt.gd" id="1_prompt"]
+
+[node name="InteractionPrompt" type="PanelContainer"]
+mouse_filter = 2
+theme_type_variation = &"PromptPanel"
+script = ExtResource("1_prompt")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"PromptRow"
+
+[node name="KeyCap" type="PanelContainer" parent="Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"KeyCap"
+
+[node name="PromptKey" type="Label" parent="Row/KeyCap"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"KeyCapLabel"
+horizontal_alignment = 1
+
+[node name="PromptText" type="Label" parent="Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PromptLabel"

@@ -1,6 +1,7 @@
 extends GutTest
 ## Personajes en el jugador: la base de stats del personaje, su arma inicial, su pasiva y su aspecto;
-## cambiar de personaje en el momento quita lo del anterior; RunState guarda la elección.
+## cambiar de personaje en el momento quita lo del anterior; RunState guarda la elección. Todos tienen
+## su habilidad: escena, icono y textos.
 
 const PlayerScene := preload("res://entities/player/player.tscn")
 const WARRIOR := preload("res://data/characters/warrior.tres")
@@ -18,6 +19,24 @@ func before_each() -> void:
 func after_each() -> void:
 	# La elección sobrevive a recargar el nivel: que no pase de un test a otro.
 	RunState.character = null
+
+
+func test_every_character_has_its_ability() -> void:
+	var ids: Array[StringName] = []
+	for resource: Resource in ResourceDir.load_all("res://data/characters", CharacterData):
+		var character := resource as CharacterData
+		var label := String(character.id)
+		assert_not_null(character.ability, "%s: sin habilidad" % label)
+		assert_not_null(character.ability_icon, "%s: sin icono" % label)
+		for key: StringName in [character.ability_name_key, character.ability_description_key]:
+			assert_ne(tr(key), String(key), "%s: falta «%s»" % [label, key])
+		if character.ability:
+			var ability := character.ability.instantiate() as CharacterAbility
+			assert_not_null(ability, "%s: su raíz no es una CharacterAbility" % label)
+			if ability:
+				assert_false(ids.has(ability.id), "%s: id repetido" % label)
+				ids.append(ability.id)
+				ability.free()
 
 
 func test_starts_with_its_character() -> void:

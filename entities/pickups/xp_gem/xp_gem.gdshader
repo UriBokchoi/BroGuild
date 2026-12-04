@@ -2,6 +2,8 @@ shader_type spatial;
 // Gema de experiencia: gira y flota sola (en el shader, sin coste por nodo), cada una con su desfase
 // según dónde está, y brilla: su brillo late y sus bordes destellan en blanco, para que se vea entre
 // la horda.
+// Marca sus píxeles en el stencil (1, RetroMaterials.STENCIL_MARK): el estilo retro no la pixela.
+stencil_mode write, compare_always, 1;
 
 // De instancia: cada gema toma el color de su nivel (PickupTier) sin material propio.
 instance uniform vec4 color : source_color = vec4(0.3, 0.75, 1.0, 1.0);

@@ -116,3 +116,14 @@ func test_a_long_description_never_spills_out_of_the_card() -> void:
 	await wait_process_frames(3)
 	var column := card.get_child(0) as Control
 	assert_lte(column.get_combined_minimum_size().y, card.size.y, "la carta crece hasta que cabe")
+
+
+func test_only_new_items_show_their_description() -> void:
+	var sword := preload("res://data/weapons/sword.tres") as WeaponData
+	var new_card := LevelUpCard.new(LevelUpOption.create(sword, 1))
+	add_child_autofree(new_card)
+	assert_true(_has_label(new_card, sword.description_key), "la nueva, con su descripción")
+	var upgrade := LevelUpOption.create_upgrade(sword, 2, sword.default_upgrade())
+	var upgrade_card := LevelUpCard.new(upgrade)
+	add_child_autofree(upgrade_card)
+	assert_false(_has_label(upgrade_card, sword.description_key), "la que ya tienes, sin ella")

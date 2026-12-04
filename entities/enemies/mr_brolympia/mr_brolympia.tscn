@@ -47,8 +47,8 @@ emission_energy_multiplier = 0.25
 material = SubResource("Mat_gold")
 inner_radius = 0.98
 outer_radius = 1.22
-rings = 24
-ring_segments = 8
+rings = 10
+ring_segments = 4
 
 [sub_resource type="BoxMesh" id="Mesh_plate"]
 material = SubResource("Mat_gold")
@@ -59,15 +59,15 @@ material = ExtResource("6_iron")
 top_radius = 0.11
 bottom_radius = 0.11
 height = 2.4
-radial_segments = 8
+radial_segments = 6
 rings = 1
 
 [sub_resource type="SphereMesh" id="Mesh_weight"]
 material = ExtResource("5_rock")
 radius = 0.6
 height = 1.1
-radial_segments = 10
-rings = 6
+radial_segments = 6
+rings = 4
 
 [sub_resource type="ShaderMaterial" id="Mat_edge"]
 render_priority = 0
@@ -94,6 +94,7 @@ size = Vector2(2, 2)
 center_offset = Vector3(0, 0.06, 0)
 
 [node name="MrBrolympia" instance=ExtResource("1_base")]
+boss_size = 1.3
 mass = 70.0
 attack_interval = 2.8
 enraged_attack_interval = 1.7
@@ -182,6 +183,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.4, 0)
 
 [node name="Burpee" parent="."]
 max_distance = 26.0
+orb_radius = 1.6
 damage_factor = 1.4
 
 [node name="Shockwave" parent="Burpee"]

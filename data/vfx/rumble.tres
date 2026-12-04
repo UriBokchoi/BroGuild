@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="RumbleData" format=3]
+
+[ext_resource type="Script" path="res://vfx/juice/rumble/rumble_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://vfx/juice/rumble/rumble_cue.gd" id="2_cue"]
+
+[sub_resource type="Resource" id="Cue_hurt"]
+script = ExtResource("2_cue")
+weak = 0.5
+strong = 0.25
+duration = 0.12
+
+[sub_resource type="Resource" id="Cue_level_up"]
+script = ExtResource("2_cue")
+weak = 0.35
+strong = 0.15
+duration = 0.2
+
+[sub_resource type="Resource" id="Cue_death"]
+script = ExtResource("2_cue")
+weak = 0.6
+strong = 1.0
+duration = 0.6
+
+[sub_resource type="Resource" id="Cue_ability"]
+script = ExtResource("2_cue")
+weak = 0.5
+strong = 0.7
+duration = 0.35
+
+[sub_resource type="Resource" id="Cue_jackpot"]
+script = ExtResource("2_cue")
+weak = 0.7
+strong = 0.5
+duration = 0.5
+
+[sub_resource type="Resource" id="Cue_boss"]
+script = ExtResource("2_cue")
+weak = 0.6
+strong = 0.8
+duration = 0.7
+
+[sub_resource type="Resource" id="Cue_bomb"]
+script = ExtResource("2_cue")
+weak = 0.8
+strong = 1.0
+duration = 0.45
+
+[resource]
+script = ExtResource("1_data")
+hurt = SubResource("Cue_hurt")
+level_up = SubResource("Cue_level_up")
+death = SubResource("Cue_death")
+ability = SubResource("Cue_ability")
+jackpot = SubResource("Cue_jackpot")
+boss_defeated = SubResource("Cue_boss")
+pickups = Dictionary[StringName, ExtResource("2_cue")]({
+&"bomb": SubResource("Cue_bomb")
+})

@@ -16,6 +16,8 @@ extends Resource
 @export_range(0.0, 3.0, 0.05, "or_greater", "suffix:m") var pivot_height: float = 0.0
 ## Campo de visión vertical.
 @export_range(30.0, 120.0, 0.1, "suffix:°") var fov: float = 0.0
+## Hasta dónde dibuja si el mapa no dice otra cosa (su niebla: ver [method LevelMap.view_distance]).
+@export_range(10.0, 10000.0, 1.0, "suffix:m") var view_distance: float = 0.0
 ## Grados que se suman al FOV según la velocidad horizontal del objetivo (eje X: m/s).
 @export var fov_by_speed: Curve
 ## Rapidez con la que el FOV sigue a la velocidad (más alto, más inmediato).
@@ -24,6 +26,10 @@ extends Resource
 @export_group("control")
 ## Grados que gira la cámara por cada píxel que se mueve el ratón.
 @export_range(0.01, 1.0, 0.01, "or_greater", "suffix:°/px") var mouse_sensitivity: float = 0.0
+## Grados por segundo que gira con el stick derecho a fondo (x: de lado; y: arriba y abajo).
+@export var stick_speed: Vector2 = Vector2.ZERO
+## Curva del stick: lo que se empuja se eleva a esto (1: igual; más, más fino al empujar poco).
+@export_range(0.0, 4.0, 0.1) var stick_curve: float = 0.0
 ## Inclinación mínima: mirando hacia abajo, con la cámara por encima del personaje.
 @export_range(-89.0, 0.0, 0.1, "radians_as_degrees") var pitch_min: float = 0.0
 ## Inclinación máxima: mirando hacia arriba, con la cámara por debajo.

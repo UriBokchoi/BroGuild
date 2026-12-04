@@ -1,11 +1,12 @@
 class_name CharacterData
 extends StatModifierSet
 ## Un personaje. Todos parten de las mismas stats (data/player/) y sus modificadores dicen en qué se
-## diferencia; cuentan como su base, no como una mejora. También lleva su arma inicial, su pasiva y
-## su aspecto.
+## diferencia; cuentan como su base, no como una mejora. También lleva su arma inicial, su pasiva, su
+## habilidad y su aspecto.
 ##
 ## Para añadir uno: un .tres en data/characters/ con sus textos traducidos (y, si su pasiva es nueva,
-## su escena en entities/player/characters/passives/).
+## su escena en entities/player/characters/passives/; si su habilidad es nueva, la suya en
+## entities/player/abilities/).
 
 ## Identificador estable (récords, Archivo).
 @export var id: StringName = &""
@@ -27,6 +28,15 @@ extends StatModifierSet
 @export var passive_name_key: StringName = &""
 ## Clave de traducción de lo que hace la pasiva.
 @export var passive_description_key: StringName = &""
+
+@export_group("ability")
+## Habilidad única (se lanza con «Habilidad» y luego se recarga): escena cuya raíz es una
+## [CharacterAbility] (sus números van en ella). Vacía: no tiene.
+@export var ability: PackedScene
+@export var ability_icon: Texture2D
+## Claves de traducción de su nombre y de lo que hace.
+@export var ability_name_key: StringName = &""
+@export var ability_description_key: StringName = &""
 
 @export_group("model")
 ## Piezas que lleva encima su modelo ([CharacterModel]): espada y escudo, bastón y sombrero…

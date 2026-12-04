@@ -2,12 +2,11 @@
 
 [ext_resource type="Material" path="res://levels/brosque/materials/snow.tres" id="1_snow"]
 [ext_resource type="Material" path="res://levels/brosque/materials/bark.tres" id="2_bark"]
-[ext_resource type="Material" path="res://levels/brosque/materials/iron.tres" id="3_iron"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_snow"]
 material = ExtResource("1_snow")
-radial_segments = 12
-rings = 6
+radial_segments = 6
+rings = 4
 
 [sub_resource type="StandardMaterial3D" id="Mat_carrot"]
 albedo_color = Color(0.95, 0.5, 0.12, 1)
@@ -36,22 +35,6 @@ top_radius = 0.015
 bottom_radius = 0.025
 height = 0.55
 radial_segments = 5
-rings = 1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_bar"]
-material = ExtResource("3_iron")
-top_radius = 0.02
-bottom_radius = 0.02
-height = 0.42
-radial_segments = 6
-rings = 1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_plate"]
-material = ExtResource("3_iron")
-top_radius = 0.08
-bottom_radius = 0.08
-height = 0.05
-radial_segments = 10
 rings = 1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
@@ -97,21 +80,6 @@ mesh = SubResource("CylinderMesh_arm")
 transform = Transform3D(0.5, -0.866, 0, 0.866, 0.5, 0, 0, 0, 1, 0.5, 1.05, 0)
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_arm")
-
-[node name="DumbbellBar" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.74, 1.2, 0)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_bar")
-
-[node name="PlateTop" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.56, 1.2, 0)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_plate")
-
-[node name="PlateBottom" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.92, 1.2, 0)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_plate")
 
 [node name="BodyShape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)

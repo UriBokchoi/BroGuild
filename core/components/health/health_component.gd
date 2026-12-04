@@ -65,24 +65,32 @@ func is_dead() -> bool:
 	return _dead
 
 
-## ¿Está en sus segundos sin recibir daño tras un golpe?
+## ¿Está en sus segundos sin recibir daño (tras un golpe o por [method make_invulnerable])?
 func is_invulnerable() -> bool:
 	return PhysicsClock.now() < _invulnerable_until
+
+
+## No recibe daño durante [param seconds] (si ya no lo recibía más tiempo, se queda con ese). No avisa
+## por [signal invulnerability_started]: el parpadeo es de los golpes; quien lo pide enseña lo suyo.
+func make_invulnerable(seconds: float) -> void:
+	_invulnerable_until = maxf(_invulnerable_until, PhysicsClock.now() + seconds)
 
 
 ## Recibe un golpe. Devuelve la vida que quitó de verdad (0 si lo esquiva, si ya estaba muerto, si
 ## es inmortal o si está en sus segundos de invulnerabilidad tras otro golpe).
 func take_damage(info: DamageInfo) -> float:
+	info.dealt = 0.0
 	if _dead or is_invulnerable():
 		return 0.0
 	if DamageCalc.evades(_data.evasion, rng):
 		evaded.emit(info)
 		return 0.0
-	var amount := DamageCalc.after_armor(info.amount, _data.armor, rules)
+	var amount := DamageCalc.after_armor(info.amount * (1.0 + _data.vulnerability / 100.0), _data.armor, rules)
 	var removed := 0.0 if immortal else minf(amount, _current)
 	if not immortal and removed >= _current - floor_health and _spares_death(removed):
 		removed = maxf(_current - maxf(floor_health, 1.0), 0.0)
 	_current -= removed
+	info.dealt = removed
 	damaged.emit(amount, info)
 	if removed > 0.0:
 		health_changed.emit(_current, _data.max_health)

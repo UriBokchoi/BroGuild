@@ -1,11 +1,20 @@
 class_name LevelUpCard
 extends Button
-## Una carta al subir de nivel: icono, tipo (arma o runa), nombre, «Nuevo» o el nivel al que sube,
-## descripción y lo que mejora («Daño 18 → 22»). Las mejoras se pintan del color de su rareza.
+## Una carta al subir de nivel: icono, tipo (arma o runa), nombre, «Nuevo» o el nivel al que sube y
+## lo que mejora («Daño 18 → 22»). Solo las nuevas llevan su descripción (las que ya tienes, ya se
+## saben). Las mejoras se pintan del color de su rareza.
 ##
 ## Con spin, una carta de mejora gira por las rarezas y frena hasta caer en la suya; mientras gira
 ## no se puede elegir ni se ve lo que mejora. Avisa de cada paso y de dónde cae para el sonido.
 
+## Se paró en su rareza (para celebrarlo).
+signal revealed
+
+## Ancho de la carta y su alto sin icono, descripción ni líneas de más (crece si no cabe).
+const CARD_WIDTH := 260.0
+const BASE_HEIGHT := 260.0
+## Alto que se deja a la descripción (solo en las nuevas).
+const DESCRIPTION_HEIGHT := 80.0
 ## Alto del icono.
 const ICON_HEIGHT := 72.0
 ## Alto de cada línea de más (rareza, mejoras de varias stats).
@@ -38,9 +47,13 @@ func _init(offered: LevelUpOption) -> void:
 	theme_type_variation = &"CardButton"
 	var effects := ModifierFormat.describe_changes(option.modifiers(), option.stats)
 	var extra_lines := maxi(effects.size() - 1, 0) + (1 if option.rarity() else 0)
-	var height := 340.0 + (ICON_HEIGHT if option.item.icon else 0.0) + LINE_HEIGHT * extra_lines
-	custom_minimum_size = Vector2(260.0, height)
-	focus_mode = Control.FOCUS_NONE
+	var shows_description := option.is_new()
+	var height := BASE_HEIGHT + LINE_HEIGHT * extra_lines
+	height += ICON_HEIGHT if option.item.icon else 0.0
+	height += DESCRIPTION_HEIGHT if shows_description else 0.0
+	custom_minimum_size = Vector2(CARD_WIDTH, height)
+	# Con foco, para el mando; con teclado, el panel no se lo da (Espacio elegiría sin querer).
+	focus_mode = Control.FOCUS_ALL
 	var column := CardParts.column(self)
 	if option.item.icon:
 		CardParts.icon(column, option.item.icon, ICON_HEIGHT)
@@ -52,7 +65,8 @@ func _init(offered: LevelUpOption) -> void:
 	CardParts.label(column, option.item.name_key, &"HeaderLabel")
 	var level_text := tr(&"LEVEL_UP_NEW") if option.is_new() else tr(&"LEVEL_UP_LEVEL") % [option.level - 1, option.level]
 	CardParts.label(column, level_text, &"StatValueLabel")
-	CardParts.label(column, option.item.description_key, &"StatBaseLabel")
+	if shows_description:
+		CardParts.label(column, option.item.description_key, &"StatBaseLabel")
 	for effect: String in effects:
 		_effects.append(CardParts.label(column, effect, &"StatModifiedLabel"))
 	# Una descripción larga no se sale de la carta: crece.
@@ -66,6 +80,9 @@ func _ready() -> void:
 	var rarity := option.rarity()
 	if rarity and not _spinning:
 		CardParts.rarity_border(self, rarity)
+	# Con el foco (el mando) crece un poco, como los demás botones con el ratón encima.
+	focus_entered.connect(_on_focus_changed.bind(true))
+	focus_exited.connect(_on_focus_changed.bind(false))
 
 
 func _exit_tree() -> void:
@@ -147,6 +164,12 @@ func _reveal() -> void:
 	_pop = create_tween()
 	_pop.tween_property(self, ^"scale", Vector2.ONE, REVEAL_POP_TIME)
 	EventBus.upgrade_revealed.emit(rarity)
+	revealed.emit()
+
+
+func _on_focus_changed(focused: bool) -> void:
+	if not _spinning:
+		UiMotion.scale_to(self, UiMotion.DATA.hover_scale if focused else 1.0)
 
 
 func _show_rarity(rarity: Rarity) -> void:

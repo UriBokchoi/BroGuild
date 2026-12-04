@@ -9,5 +9,6 @@ currency_gain = 100.0
 bro_coin_gain = 100.0
 pickup_range = 3.0
 drop_chance = 0.5
+ability_cooldown = 180.0
 weapon_slots = 2
 rune_slots = 2

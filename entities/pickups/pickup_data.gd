@@ -1,6 +1,6 @@
 class_name PickupData
 extends Resource
-## Un tipo de recogible (gema de experiencia, oro; más adelante curas…): su escena, qué da al
+## Un tipo de recogible (gema de experiencia, oro, bro-moneda, power-up…): su escena, qué da al
 ## recogerlo y cómo vuela hacia quien lo recoge. Los valores viven en [code]data/pickups/[/code];
 ## aquí todo vale 0 o vacío a propósito.
 

@@ -13,8 +13,8 @@
 material = ExtResource("3_bone")
 radius = 0.32
 height = 0.6
-radial_segments = 12
-rings = 6
+radial_segments = 6
+rings = 4
 
 [sub_resource type="BoxMesh" id="BoxMesh_jaw"]
 material = ExtResource("3_bone")
@@ -24,7 +24,7 @@ size = Vector3(0.38, 0.16, 0.3)
 material = ExtResource("4_shadow")
 radius = 0.085
 height = 0.17
-radial_segments = 8
+radial_segments = 6
 rings = 4
 
 [sub_resource type="PrismMesh" id="PrismMesh_nose"]

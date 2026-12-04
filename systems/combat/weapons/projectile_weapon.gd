@@ -32,6 +32,22 @@ func projectile_speed() -> float:
 	return own * _percent(_offense.projectile_speed if _offense else 100.0)
 
 
+## Grosor de sus proyectiles al chocar ([member ProjectileStats.hit_radius]; 0: un rayo).
+func hit_radius() -> float:
+	return (_weapon as ProjectileStats).hit_radius
+
+
+## Lanza un proyectil recto hacia [param direction] desde donde dispara, sin objetivo (la lluvia de
+## dagas). Devuelve si salió.
+func fire_toward(direction: Vector3) -> bool:
+	var projectile := _acquire()
+	if projectile == null:
+		return false
+	projectile.chase_target = null
+	projectile.launch(self, aim_origin(), direction.normalized())
+	return true
+
+
 func _fire(target: Node3D, _index: int) -> void:
 	var projectile := _acquire()
 	if projectile == null:

@@ -1,5 +1,6 @@
 extends GutTest
-## CameraRig: sigue al objetivo, gira dentro de sus límites y se aleja con el nivel.
+## CameraRig: sigue al objetivo, gira dentro de sus límites (con el ratón o con el stick derecho) y se
+## aleja con el nivel.
 
 const RigScene := preload("res://entities/player/camera/camera_rig.tscn")
 const TARGET_YAW := 0.5
@@ -78,3 +79,16 @@ func test_the_options_scale_and_invert_the_mouse() -> void:
 	assert_lt(_rig.rotation.x, pitch, "ratón arriba con el eje invertido: mira abajo")
 	settings.mouse_sensitivity = sensitivity
 	settings.invert_y = invert
+
+
+func test_the_right_stick_turns_the_view() -> void:
+	var yaw := _rig.get_yaw()
+	Input.action_press(InputActions.LOOK_RIGHT, 1.0)
+	await wait_process_frames(5)
+	Input.action_release(InputActions.LOOK_RIGHT)
+	assert_lt(_rig.get_yaw(), yaw, "stick a la derecha: gira a la derecha")
+	var pitch := _rig.rotation.x
+	Input.action_press(InputActions.LOOK_UP, 1.0)
+	await wait_process_frames(5)
+	Input.action_release(InputActions.LOOK_UP)
+	assert_gt(_rig.rotation.x, pitch, "stick arriba: mira arriba")

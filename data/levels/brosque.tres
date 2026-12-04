@@ -11,7 +11,6 @@
 script = ExtResource("1_data")
 id = &"brosque"
 name_key = &"LEVEL_BROSQUE_NAME"
-goal_key = &"LEVEL_BROSQUE_GOAL"
 lore_key = &"LEVEL_BROSQUE_LORE"
 scene = ExtResource("2_scene")
 tiers = Array[ExtResource("3_stage")]([ExtResource("4_tier_1"), ExtResource("5_tier_2"), ExtResource("6_tier_3")])

@@ -21,6 +21,13 @@ func quest_for(content: Resource) -> QuestData:
 	return null
 
 
+## Lo que hay que hacer en [param quest] ([method QuestData.describe]): lo secreto de
+## [param content] que [param profile] aún no ha desbloqueado sale como «???».
+func describe(quest: QuestData, content: ContentCatalog, profile: PlayerProfile) -> String:
+	return quest.describe(func(entry: Resource) -> bool:
+		return content != null and profile != null and content.is_secret(entry) and is_locked(entry, profile))
+
+
 ## Lo que sigue bloqueado para [param profile].
 func locked_content(profile: PlayerProfile) -> Array[Resource]:
 	var locked: Array[Resource] = []

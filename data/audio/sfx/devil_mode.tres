@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SfxRecipe" format=3]
+
+[ext_resource type="Script" path="res://systems/audio/sfx_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+wave = 1
+start_frequency = 240.0
+end_frequency = 55.0
+vibrato_depth = 0.08
+vibrato_speed = 22.0
+attack = 0.02
+sustain = 0.25
+punch = 0.5
+decay = 0.4
+decay_curve = 1.5
+noise = 0.35
+low_pass = 1500.0
+volume = 0.32
+noise_seed = 63

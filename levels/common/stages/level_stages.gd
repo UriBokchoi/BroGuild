@@ -3,7 +3,9 @@ extends Node3D
 ## Las fases de una partida en un nivel con tiers: juega los tiers en orden hasta el elegido y, tras
 ## el último tier del nivel, la arena del jefe final. Al cruzar el portal de una fase que no es la
 ## última, funde a negro y cambia el mapa: el jugador sigue con todo lo suyo (nivel, armas, objetos,
-## oro y pactos), el reloj vuelve a 0 y la dificultad sube.
+## oro y pactos) y el reloj vuelve a 0. La dificultad no: sigue donde estaba y sube de golpe
+## [member tier_jump]. Las oleadas de cada fase cuentan desde lo que se trae
+## ([member WaveDirector.difficulty_offset]): empiezan en su sitio más el salto.
 ##
 ## Va antes que RunSystems en la escena del nivel: le pone las oleadas, el jefe y el punto de
 ## aparición del primer mapa antes de que arranque.
@@ -27,14 +29,19 @@ const GROUP := &"level_stages"
 @export_range(0.0, 3.0, 0.05, "suffix:s") var enter_time: float = 0.0
 ## Tamaño al que encoge el jugador al entrar en el portal.
 @export_range(0.01, 1.0, 0.01) var enter_scale: float = 1.0
+## Dificultad que sube de golpe al pasar a la fase siguiente, sobre la que se trae. Las oleadas de
+## esas fases tienen el codo de la prórroga corrido esto mismo (minuto 10 = dificultad 10 + salto).
+@export_range(0.0, 20.0, 0.5) var tier_jump: float = 0.0
 
 ## Las fases de esta partida, en orden.
 var _plan: Array[StageData] = []
 var _index: int = -1
 var _map: LevelMap
 var _changing: bool = false
-## Dificultad de la fase, sobre las stats del jugador.
+## Dificultad de la fase, sobre las stats del jugador: la que se trae, el salto y la de la fase.
 var _difficulty := StatModifier.create(&"difficulty", StatModifier.Kind.FLAT, 0.0)
+## Dificultad que se trae de las fases anteriores (la suya y la del tiempo jugado en ellas).
+var _carried: float = 0.0
 
 
 func _enter_tree() -> void:
@@ -137,6 +144,8 @@ func advance_now() -> void:
 ## botín), y se van los minibosses, el heraldo y los recogibles (la experiencia y el oro del suelo se
 ## dan).
 func _retire_stage(vanish_time: float) -> void:
+	# Antes de parar: al parar se quita la parte del tiempo.
+	_carried = _difficulty.value + systems.director.get_elapsed() / 60.0
 	systems.director.stop(false)
 	systems.director.swarm.vanish_all(vanish_time)
 	systems.mini_bosses.reset()
@@ -209,9 +218,11 @@ func _configure_systems() -> void:
 func _start_stage() -> void:
 	var stats := systems.player.stats
 	stats.remove_modifiers_from(self)
-	_difficulty.value = _plan[_index].difficulty
+	var jump := tier_jump if _index > 0 else 0.0
+	_difficulty.value = _carried + jump + _plan[_index].difficulty
 	if _difficulty.value != 0.0:
 		stats.add_modifier(_difficulty, self)
+	systems.director.difficulty_offset = _carried
 	systems.director.strength = _plan[_index].strength
 	# Antes de que arranque su reloj: quien cuenta el tiempo de la partida suma la fase nueva.
 	EventBus.stage_started.emit(_plan[_index].name_key, _index, _plan.size())

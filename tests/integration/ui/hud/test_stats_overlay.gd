@@ -44,7 +44,7 @@ func test_not_while_paused() -> void:
 func test_over_a_choice_panel_even_paused() -> void:
 	var panel := (load("res://ui/menus/item_choice/item_choice_panel.tscn") as PackedScene).instantiate() as ModalPanel
 	add_child_autofree(panel)
-	assert_eq(panel.stats_hint.text, tr(&"HUD_STATS_HINT") % InteractionPrompt.key_text(InputActions.SHOW_STATS))
+	assert_eq(panel.stats_hint.text, tr(&"HUD_STATS_HINT") % KeyBindings.label(InputActions.SHOW_STATS))
 	panel.visible = true
 	get_tree().paused = true
 	Input.action_press(InputActions.SHOW_STATS)

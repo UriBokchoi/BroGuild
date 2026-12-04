@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AmbientData" format=3]
+
+[ext_resource type="Script" path="res://systems/audio/ambient_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://systems/audio/sound_cue.gd" id="2_cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ambient_wind_cold.wav" id="3_wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ambient_howl.wav" id="4_howl"]
+
+[sub_resource type="Resource" id="Cue_howl"]
+script = ExtResource("2_cue")
+stream = ExtResource("4_howl")
+volume_db = -8.0
+pitch_variation = 0.1
+
+[resource]
+script = ExtResource("1_data")
+wind = ExtResource("3_wind")
+wind_volume_db = -28.0
+gust_depth_db = 4.0
+gust_period = 5.0
+calls = Array[ExtResource("2_cue")]([SubResource("Cue_howl")])
+call_interval = Vector2(8, 18)
+call_repeats = Vector2i(1, 1)
+repeat_spacing = 0.5
+call_pitch_spread = 0.12

@@ -39,6 +39,7 @@ func _ready() -> void:
 	settings.apply_locale()
 	settings.apply_audio()
 	settings.apply_display(get_window())
+	settings.apply_bindings()
 	if OS.get_cmdline_user_args().has(NO_SAVE_ARG):
 		use_scratch_files("validate")
 	else:
@@ -204,6 +205,16 @@ func complete_quests(catalog: QuestCatalog, record: RunRecord) -> Array[QuestDat
 	if not met.is_empty():
 		save_profile()
 	return met
+
+
+## Las misiones cumplidas ya se han visto (se abrió la ventana de misiones); lo guarda si había alguna.
+func mark_quests_seen() -> void:
+	if profile == null:
+		load_profile()
+	if profile.unseen_quests.is_empty():
+		return
+	profile.mark_quests_seen()
+	save_profile()
 
 
 ## Guarda el perfil en [member profile_path].

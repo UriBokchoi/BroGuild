@@ -13,6 +13,8 @@ extends Node3D
 @export var charge_ring: GeometryInstance3D
 ## Lo que se ve mientras se puede usar (aros y columna de luz).
 @export var glow: Node3D
+## Alto de la zona de carga (cuenta también saltando por encima).
+@export_range(0.5, 20.0, 0.5, "suffix:m") var zone_height: float = 4.0
 
 ## Azar de lo que ofrece. Si no se asigna antes de entrar en el árbol, el flujo de apuestas de
 ## Rng.
@@ -28,7 +30,7 @@ func _ready() -> void:
 		rng = Rng.stream(Rng.Stream.GAMBLE)
 	var shape := CylinderShape3D.new()
 	shape.radius = data.reach
-	shape.height = 4.0
+	shape.height = zone_height
 	(zone.get_child(0) as CollisionShape3D).shape = shape
 	edge_ring.scale = Vector3(data.reach, 1.0, data.reach)
 	charge_ring.scale = edge_ring.scale

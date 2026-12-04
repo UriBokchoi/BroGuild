@@ -9,6 +9,9 @@ extends Node
 ## [br]- Si varios estados responden a la misma acción, entra el de más prioridad.
 ## [br]- Un estado comprometido no se corta, salvo por los que cancelan o lo interrumpen.
 ## [br]- Lo pedido al final de un estado comprometido se guarda; lo pedido antes, se pierde.
+##
+## Con la máquina en marcha se le pueden añadir y quitar estados que trae otra cosa (add_state,
+## remove_state): la carga de la habilidad del Guerrero.
 
 ## Cambió el estado activo. [param previous] es null al arrancar.
 signal state_changed(previous: State, current: State)
@@ -29,10 +32,13 @@ var _states_by_action: Dictionary[StringName, Array] = {}
 var _pending: Array[PendingAction] = []
 var _clock: float = 0.0
 var _transitioning: bool = false
+## Lo que se entregó a los estados al arrancar (para los que se añaden luego).
+var _context: Object
 
 
 ## Arranca la máquina: entrega [param context] a cada estado y entra en [member initial_state].
 func start(context: Object) -> void:
+	_context = context
 	for child: Node in get_children():
 		var state := child as State
 		if state:
@@ -66,6 +72,24 @@ func get_trigger_actions() -> Array[StringName]:
 	var actions: Array[StringName] = []
 	actions.assign(_states_by_action.keys())
 	return actions
+
+
+## Añade [param state] (lo saca de donde esté) con la máquina ya en marcha, con el mismo contexto.
+func add_state(state: State) -> void:
+	if state.get_parent():
+		state.get_parent().remove_child(state)
+	add_child(state)
+	_register(state, _context)
+
+
+## Quita [param state] (si es el activo, vuelve al inicial). No lo borra: es de quien lo añadió.
+func remove_state(state: State) -> void:
+	for action: StringName in _states_by_action:
+		_states_by_action[action].erase(state)
+	if current == state:
+		transition_to(initial_state)
+	if state.get_parent() == self:
+		remove_child(state)
 
 
 ## Cambia a [param next]; si ya es el activo, sale y vuelve a entrar. No se puede llamar desde

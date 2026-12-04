@@ -5,6 +5,12 @@ extends RefCounted
 ## (write_to, read_from); lo carga y lo guarda Save.
 
 const SECTION := "profile"
+## Claves de lo que guarda.
+const KEY_COINS := "bro_coins"
+const KEY_UPGRADES := "upgrades"
+const KEY_COMPLETED := "completed_quests"
+const KEY_DATES := "quest_dates"
+const KEY_UNSEEN := "unseen_quests"
 
 ## Bro-monedas que tiene para gastar.
 var bro_coins: int = 0
@@ -14,6 +20,8 @@ var upgrades: Dictionary[StringName, int] = {}
 var completed_quests: Array[StringName] = []
 ## Cuándo se cumplió cada una (segundos desde 1970, UTC; sin entrada, no se sabe).
 var quest_dates: Dictionary[StringName, float] = {}
+## Cumplidas que aún no se han visto en la ventana de misiones (para avisar de ellas).
+var unseen_quests: Array[StringName] = []
 
 
 ## Suma [param amount] bro-monedas (nunca resta).
@@ -33,7 +41,18 @@ func complete_quest(id: StringName, when: float = -1.0) -> bool:
 		return false
 	completed_quests.append(id)
 	quest_dates[id] = when if when >= 0.0 else Time.get_unix_time_from_system()
+	unseen_quests.append(id)
 	return true
+
+
+## Las cumplidas ya se han visto: no hay de qué avisar.
+func mark_quests_seen() -> void:
+	unseen_quests.clear()
+
+
+## ¿Está [param id] cumplida y aún sin ver?
+func is_unseen(id: StringName) -> bool:
+	return unseen_quests.has(id)
 
 
 ## Cuándo se cumplió la misión [param id] (segundos desde 1970; 0 si no se cumplió o no se sabe).
@@ -75,36 +94,58 @@ func refund(catalog: MetaUpgradeCatalog) -> int:
 
 
 func write_to(config: ConfigFile) -> void:
-	config.set_value(SECTION, "bro_coins", bro_coins)
-	var saved := {}
-	for id: StringName in upgrades:
-		saved[String(id)] = upgrades[id]
-	config.set_value(SECTION, "upgrades", saved)
-	var quests := PackedStringArray()
-	for id: StringName in completed_quests:
-		quests.append(id)
-	config.set_value(SECTION, "completed_quests", quests)
-	var dates := {}
-	for id: StringName in quest_dates:
-		dates[String(id)] = quest_dates[id]
-	config.set_value(SECTION, "quest_dates", dates)
+	config.set_value(SECTION, KEY_COINS, bro_coins)
+	config.set_value(SECTION, KEY_UPGRADES, _to_plain(upgrades))
+	config.set_value(SECTION, KEY_COMPLETED, PackedStringArray(completed_quests))
+	config.set_value(SECTION, KEY_DATES, _to_plain(quest_dates))
+	config.set_value(SECTION, KEY_UNSEEN, PackedStringArray(unseen_quests))
 
 
 func read_from(config: ConfigFile) -> void:
-	var saved: Variant = config.get_value(SECTION, "bro_coins", 0)
+	var saved: Variant = config.get_value(SECTION, KEY_COINS, 0)
 	bro_coins = maxi(saved as int, 0) if saved is int else 0
 	upgrades.clear()
-	var levels: Variant = config.get_value(SECTION, "upgrades", {})
-	if levels is Dictionary:
-		for key: Variant in levels:
-			var level: Variant = (levels as Dictionary)[key]
-			if (key is String or key is StringName) and level is int and level > 0:
-				upgrades[StringName(str(key))] = level
+	var levels := _read_dictionary(config, KEY_UPGRADES)
+	for id: StringName in levels:
+		if levels[id] is int and levels[id] > 0:
+			upgrades[id] = levels[id]
 	completed_quests.clear()
 	quest_dates.clear()
-	var dates: Variant = config.get_value(SECTION, "quest_dates", {})
-	var quests: Variant = config.get_value(SECTION, "completed_quests", PackedStringArray())
-	if quests is PackedStringArray:
-		for id: String in quests:
-			var when: Variant = (dates as Dictionary).get(id, 0.0) if dates is Dictionary else 0.0
-			complete_quest(StringName(id), (when as float) if (when is float or when is int) else 0.0)
+	var dates := _read_dictionary(config, KEY_DATES)
+	for id: StringName in _read_names(config, KEY_COMPLETED):
+		var when: Variant = dates.get(id, 0.0)
+		complete_quest(id, (when as float) if (when is float or when is int) else 0.0)
+	# Las que no se han visto (sin la lista, de antes de guardarla: todas vistas).
+	unseen_quests.clear()
+	for id: StringName in _read_names(config, KEY_UNSEEN):
+		if has_completed(id):
+			unseen_quests.append(id)
+
+
+## [param source] con las claves como texto (lo que guarda un ConfigFile).
+static func _to_plain(source: Dictionary) -> Dictionary:
+	var plain := {}
+	for key: Variant in source:
+		plain[str(key)] = source[key]
+	return plain
+
+
+## El diccionario guardado en [param key], con las claves como ids (vacío si no hay o no es uno).
+static func _read_dictionary(config: ConfigFile, key: String) -> Dictionary[StringName, Variant]:
+	var read: Dictionary[StringName, Variant] = {}
+	var saved: Variant = config.get_value(SECTION, key, {})
+	if saved is Dictionary:
+		for entry: Variant in saved:
+			if entry is String or entry is StringName:
+				read[StringName(str(entry))] = (saved as Dictionary)[entry]
+	return read
+
+
+## La lista de ids guardada en [param key] (vacía si no hay o no es una).
+static func _read_names(config: ConfigFile, key: String) -> Array[StringName]:
+	var names: Array[StringName] = []
+	var saved: Variant = config.get_value(SECTION, key, PackedStringArray())
+	if saved is PackedStringArray:
+		for id: String in saved:
+			names.append(StringName(id))
+	return names

@@ -10,15 +10,16 @@
 
 [sub_resource type="Resource" id="Resource_health"]
 script = ExtResource("2_health")
-max_health = 37.0
+max_health = 46.0
 
 [sub_resource type="Resource" id="Resource_stats"]
 script = ExtResource("3_stats")
-move_speed = 2.8
+move_speed = 3.0
 acceleration = 20.0
 contact_damage = 6.0
 contact_interval = 0.8
 knockback = 3.0
+knockback_resistance = 15.0
 separation_radius = 1.4
 separation_weight = 0.6
 approach_spread = 40.0
